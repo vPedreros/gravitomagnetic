@@ -1,0 +1,1760 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,bm,mathrsfs}
+\usepackage[margin=24mm]{geometry}
+\usepackage{microtype,booktabs,longtable,enumitem,xcolor,listings}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setcounter{tocdepth}{1}
+\newcommand{\ph}{\varphi}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ord}{\mathcal O}
+\newcommand{\err}{\mathscr E}
+\newcommand{\lap}{\nabla^2}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\bD}{\bar D}
+\newcommand{\bR}{\bar R}
+\newcommand{\bG}{\bar G}
+\newcommand{\hc}{\mathfrak h}
+\newcommand{\pb}[1]{\left[#1\right]_{y=\ph}}
+\newcommand{\ev}[1]{\left.#1\right|_{y=0}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\keep}[1]{\left\{#1\right\}_{\leq 2}}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,frame=single,rulecolor=\color{black!20}}
+\title{Israel's junction condition in nDGP\\[4pt]\large A step-by-step derivation for a bent brane}
+\author{Worked calculation for Vicente Pedreros}
+\date{28 September 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+This is a separate, expanded derivation of the calculation in
+\texttt{ndgp\_israel\_junction.tex}. The aim is to make the intermediate
+algebra reproducible: the normal is normalized explicitly, the embedding is
+projected, each component of the extrinsic junction tensor is reduced, and
+the intrinsic curvature is evaluated with both differential and Gauss-equation
+methods. The calculation retains linear bulk metric perturbations and
+quadratic brane displacement, discarding their mixed products. It keeps
+powers of $c$ visible and explains separately how to impose a post-Friedmann
+ordering. Results concern the stated metric ansatz and truncation; a bulk
+solution is still needed to close the brane dynamics.
+\end{abstract}
+\tableofcontents
+
+\section{State precisely what is being calculated}\label{sec:setup}
+We want both geometrical terms in
+\begin{equation}\boxed{
+G_{\mu\nu}[\gamma]-\frac{1}{r_c}
+\underbrace{(K_{\mu\nu}-\gamma_{\mu\nu}K)}_{\Q_{\mu\nu}}
+=\frac{8\pi G_4}{c^4}T_{\mu\nu}.}
+\label{eq:junction-start}
+\end{equation}
+The factor $c^{-4}$ is required for physical stress-energy when $x^0=ct$.
+The shorthand equation without this factor assumes $c=1$ or a rescaled
+stress-energy tensor. The sign and the one-sided extrinsic curvature in
+\eqref{eq:junction-start} will be checked against the normal-branch
+Friedmann equation in Step~\ref{sec:background}.
+
+Use $X^A=(x^0,x^1,x^2,x^3,y)$, $x^0=ct$, and signature $(-++++)$.
+Greek indices run over the four brane coordinates; Latin $i,j$ are spatial.
+The bulk ansatz is
+\begin{align}
+\dd s_5^2&=q_{\mu\nu}(x,y)\dd x^\mu\dd x^\nu+\dd y^2,\\
+q_{\mu\nu}&=\bar q_{\mu\nu}+h_{\mu\nu},\qquad
+\bar q_{\mu\nu}=\operatorname{diag}(-N^2,A^2,A^2,A^2),\\
+h_{00}&=-\frac{2N^2\Phi}{c^2},\qquad
+h_{0i}=\frac{A^2B_i}{c^3},\qquad
+h_{ij}=-\frac{2A^2\Psi}{c^2}\delta_{ij}.
+\label{eq:metric}
+\end{align}
+The background functions depend on $t,y$; the perturbations may also depend
+on $\bm x$. We use the positive $A^2B_i$ convention in the question.
+For the vector formulas take $\partial_iB_i=0$.
+
+Throughout the derivation,
+\begin{equation}
+\partial_0=\frac1c\partial_t,\quad
+\dot U=\left.\partial_tU\right|_y,\quad
+U'=\left.\partial_yU\right|_t,\quad
+\lap=\delta^{ij}\partial_i\partial_j.
+\end{equation}
+The scale factors are dimensionless; $x^i,y,\ph,r_c$ have length units.
+The field $\ph$ is a geometric displacement, not yet a normalized DGP
+scalar potential.
+
+\subsection{The truncation is a rule for products}
+To avoid silently changing the approximation, introduce
+\begin{equation}
+h\mapsto\epsilon h,\qquad\ph\mapsto\lambda\ph,
+\qquad\text{retain }1,\epsilon,\lambda,\lambda^2.
+\end{equation}
+We discard
+\begin{equation}
+\err=\ord(h^2,h\ph,\ph^3).
+\label{eq:err}
+\end{equation}
+Here $h\ph$ includes products of \emph{derivatives} of either field. For
+example, $\Phi'\ph$, $B_i\dot\ph$, and $\partial_i\Phi\partial_j\ph$
+are all omitted. Derivatives do not change this amplitude counting.
+It is not yet a $1/c$ counting. We will make that distinction explicit in
+Step~\ref{sec:pf}.
+
+Our Riemann convention is
+\begin{equation}
+R^\rho{}_{\sigma\mu\nu}
+=\partial_\mu\Gamma^\rho_{\nu\sigma}
+-\partial_\nu\Gamma^\rho_{\mu\sigma}
++\Gamma^\rho_{\mu\alpha}\Gamma^\alpha_{\nu\sigma}
+-\Gamma^\rho_{\nu\alpha}\Gamma^\alpha_{\mu\sigma},\qquad
+R_{\mu\nu}=R^\rho{}_{\mu\rho\nu}.
+\end{equation}
+
+\section{Invert the bulk metric}
+For a small matrix perturbation, multiply the proposed inverse by the
+original matrix:
+\begin{align}
+(\bar q^{-1}-\bar q^{-1}h\bar q^{-1})(\bar q+h)
+&=I+\bar q^{-1}h-\bar q^{-1}h+\ord(h^2)\\
+&=I+\ord(h^2).
+\end{align}
+Thus $\delta q^{\mu\nu}=-\bar q^{\mu\alpha}h_{\alpha\beta}
+\bar q^{\beta\nu}$. Evaluate each component:
+\begin{align}
+\delta q^{00}
+&=-\left(-\frac1{N^2}\right)
+\left(-\frac{2N^2\Phi}{c^2}\right)
+\left(-\frac1{N^2}\right)
+=\frac{2\Phi}{N^2c^2},\\
+\delta q^{0i}
+&=-\left(-\frac1{N^2}\right)
+\frac{A^2B_j}{c^3}\frac{\delta^{ji}}{A^2}
+=\frac{B^i}{N^2c^3},\\
+\delta q^{ij}
+&=-\frac{\delta^{ik}}{A^2}
+\left(-\frac{2A^2\Psi}{c^2}\delta_{k\ell}\right)
+\frac{\delta^{\ell j}}{A^2}
+=\frac{2\Psi}{A^2c^2}\delta^{ij}.
+\end{align}
+Adding the background inverse gives
+\begin{equation}\boxed{\begin{aligned}
+q^{00}&=-\frac1{N^2}\left(1-\frac{2\Phi}{c^2}\right),&
+q^{0i}&=\frac{B^i}{N^2c^3},\\
+q^{ij}&=\frac1{A^2}\left(1+\frac{2\Psi}{c^2}\right)\delta^{ij},&
+g^{yy}&=1,\qquad g^{y\mu}=0.
+\end{aligned}}\end{equation}
+All equalities in this box are through linear metric order. In particular,
+the positive sign of $q^{0i}$ is correct for the metric in the question.
+
+\section{Construct the tangent vectors and induced metric}\label{sec:induced}
+The brane is a graph, with embedding
+\begin{equation}
+X^A(x^\mu)=(x^\mu,\ph(x)),\qquad
+p_\mu:=\partial_\mu\ph,\qquad
+e^A_\mu=\frac{\partial X^A}{\partial x^\mu}
+=\delta^A_\mu+\delta^A_y p_\mu.
+\end{equation}
+In particular $p_0=\dot\ph/c$ and $p_i=\ph_{,i}$.
+Pull back the bulk metric explicitly:
+\begin{align}
+\gamma_{\mu\nu}
+&=g_{AB}e^A_\mu e^B_\nu\\
+&=g_{\mu\nu}+g_{\mu y}p_\nu+g_{y\nu}p_\mu+g_{yy}p_\mu p_\nu\\
+&=q_{\mu\nu}(x,\ph(x))+p_\mu p_\nu.
+\label{eq:induced}
+\end{align}
+The two cross terms vanish because $g_{y\mu}=0$; the last term remains
+because $g_{yy}=1$.
+
+\subsection{Why the location of evaluation matters}
+Set $N(t,0)=1$, $A(t,0)=a(t)$, and define
+\begin{equation}
+b_{\mu\nu}:=\ev{\bar q_{\mu\nu}}
+=\operatorname{diag}(-1,a^2,a^2,a^2),\qquad
+L_{\mu\nu}(t,y):=\frac12\bar q'_{\mu\nu}(t,y).
+\end{equation}
+Taylor-expand before dropping terms:
+\begin{align}
+\bar q_{\mu\nu}(x,\ph)
+&=b_{\mu\nu}+2\ph L_{\mu\nu}|_0
++\ph^2L'_{\mu\nu}|_0+\ord(\ph^3),\\
+h_{\mu\nu}(x,\ph)
+&=h_{\mu\nu}(x,0)+\underbrace{\ph h'_{\mu\nu}(x,0)}_{\text{discarded }h\ph}
++\cdots.
+\end{align}
+Hence
+\begin{equation}\boxed{\begin{aligned}
+\gamma_{\mu\nu}&=b_{\mu\nu}+h_{\mu\nu}(x,0)
++f^{(1)}_{\mu\nu}+f^{(2)}_{\mu\nu}+\err,\\
+f^{(1)}_{\mu\nu}&=2\ph L_{\mu\nu}|_0,\qquad
+f^{(2)}_{\mu\nu}=\ph^2L'_{\mu\nu}|_0+p_\mu p_\nu.
+\end{aligned}}\label{eq:f12}\end{equation}
+The first bending correction is generally linear. Keeping only $p_\mu p_\nu$
+would omit the change of the background metric between $y=0$ and $y=\ph$.
+
+For later differentiations, write the chain rule explicitly:
+\begin{align}
+\partial_\mu[U(x,\ph)]
+&=\pb{U_{,\mu}+U'p_\mu},\\
+\partial_\nu\partial_\mu[U(x,\ph)]
+&=\pb{U_{,\mu\nu}+U'_{,\mu}p_\nu+U'_{,\nu}p_\mu
++U''p_\mu p_\nu+U'p_{\mu,\nu}}.
+\label{eq:chain}
+\end{align}
+The derivatives on the right are bulk derivatives at fixed $y$.
+
+\subsection{Invert the induced metric by direct multiplication}
+At the moving brane temporarily use $q$ to raise indices and set
+$s=q^{\mu\nu}p_\mu p_\nu$. Try an inverse
+$q^{\mu\nu}-C p^\mu p^\nu$. Its product with $q_{\nu\rho}+p_\nu p_\rho$ is
+\begin{equation}
+\delta^\mu_\rho+[1-C-Cs]p^\mu p_\rho.
+\end{equation}
+The coefficient vanishes for $C=(1+s)^{-1}$, so
+\begin{equation}\boxed{
+\gamma^{\mu\nu}=q^{\mu\nu}-\frac{p^\mu p^\nu}{1+s}.}
+\label{eq:inverse-exact}\end{equation}
+In pure bending, through quadratic order,
+\begin{equation}
+\gamma^{\mu\nu}=\bar q^{\mu\nu}-p^\mu p^\nu+\ord(\ph^4)
+\quad\text{before Taylor-expanding the evaluation point}.
+\end{equation}
+The inverse metric needed for the trace of $K$ is therefore not just the
+inverse of the constant-$y$ slice metric.
+
+\section{Normalize the normal vector}\label{sec:normal}
+Choose the level set $F(X)=y-\ph(x)$. Its gradient is
+\begin{equation}
+m_A=\partial_AF=(-p_\mu,1).
+\end{equation}
+Its squared length is
+\begin{equation}
+g^{AB}m_Am_B=q^{\mu\nu}p_\mu p_\nu+1=1+s.
+\end{equation}
+For a timelike graph $1+s>0$. Choose the unit normal pointing to increasing
+$y$:
+\begin{equation}\boxed{
+n_A=\frac{(-p_\mu,1)}{W},\qquad
+n^A=\frac{(-q^{\mu\nu}p_\nu,1)}{W},\qquad W=\sqrt{1+s}.}
+\end{equation}
+Two direct checks are
+\begin{equation}
+n_Ae^A_\mu=\frac{-p_\mu+p_\mu}{W}=0,\qquad
+n_An^A=\frac{1+s}{W^2}=1.
+\end{equation}
+In pure bending,
+\begin{equation}
+s=\frac{v^2}{A^2}-\frac{u^2}{N^2},\qquad
+u:=\frac{\dot\ph}{c},\quad v_i:=\ph_{,i},\quad v^2=v_iv_i.
+\label{eq:s}
+\end{equation}
+Expanding for small slopes gives
+\begin{equation}
+W^{-1}=1-\frac{s}{2}+\ord(s^2).
+\end{equation}
+This affects $n_y$ at second order, but $n_\mu$ only at third order:
+\begin{align}
+n_y&=1-\frac{s}{2}+\cdots,\\
+n_\mu&=-p_\mu+\underbrace{\frac{s}{2}p_\mu}_{\ord(\ph^3)}+\cdots.
+\end{align}
+Thus the unnormalized-looking $n_0,n_i$ in the starting notes happen to be
+valid at the retained amplitude order. The exact definition still requires
+division of \emph{all} components by $W$.
+
+The contravariant components are $n^0=u/(N^2W)$ and
+$n^i=-v_i/(A^2W)$. Their background coefficients are evaluated at $y=\ph$.
+For example,
+\begin{equation}
+n^0=\frac{u}{N_0^2}-\frac{2\alpha_0\ph u}{N_0^2}+\ord(\ph^3,h\ph),
+\qquad\alpha:=N'/N.
+\end{equation}
+The second term is quadratic; it comes from evaluating the background on
+the displaced brane, not from the normalization.
+
+\section{Calculate the bulk Christoffel symbols}\label{sec:connection}
+For the exact Gaussian-normal metric introduce
+$\ell_{\mu\nu}:=q'_{\mu\nu}/2$. Substitution in the Christoffel definition
+gives
+\begin{align}
+{}^{(5)}\Gamma^y_{\mu\nu}
+&=\tfrac12g^{yy}(-\partial_yq_{\mu\nu})=-\ell_{\mu\nu},\\
+{}^{(5)}\Gamma^\rho_{y\mu}
+&=\tfrac12q^{\rho\sigma}\partial_yq_{\sigma\mu}
+=\ell^\rho{}_{\mu},\\
+{}^{(5)}\Gamma^y_{yy}&={} ^{(5)}\Gamma^y_{y\mu}
+={} ^{(5)}\Gamma^\rho_{yy}=0,\\
+{}^{(5)}\Gamma^\rho_{\mu\nu}
+&={} ^{(q)}\Gamma^\rho_{\mu\nu}.
+\label{eq:GNconnection}
+\end{align}
+The last connection is obtained by differentiating at \emph{fixed} $y$.
+It is not yet the connection of $\gamma$.
+
+For the diagonal background define
+\begin{equation}
+\alpha=\frac{N'}N,\quad\beta=\frac{A'}A,\quad
+\mathcal H=\frac{\dot A}A,\quad J=\frac{\dot N}N,\quad S=\alpha+3\beta.
+\label{eq:short}
+\end{equation}
+Then
+\begin{equation}
+L_{00}=-N^2\alpha,\quad L_{0i}=0,\quad
+L_{ij}=A^2\beta\delta_{ij},\quad
+L^0{}_0=\alpha,\quad L^i{}_j=\beta\delta^i_j.
+\end{equation}
+The nonzero background slice Christoffel symbols follow as
+\begin{align}
+\bar\Gamma^0_{00}
+&=\frac12\left(-\frac1{N^2}\right)\left(-\frac{2N\dot N}c\right)=\frac Jc,\\
+\bar\Gamma^0_{ij}
+&=\frac12\left(-\frac1{N^2}\right)
+\left(-\frac{2A\dot A}c\delta_{ij}\right)
+=\frac{A^2\mathcal H}{N^2c}\delta_{ij},\\
+\bar\Gamma^i_{0j}
+&=\frac12\frac{\delta^{ik}}{A^2}
+\frac{2A\dot A}c\delta_{kj}=\frac{\mathcal H}{c}\delta^i_j.
+\end{align}
+Spatial derivatives of $A,N$ vanish at fixed $y$.
+
+\subsection{Use these symbols to evaluate the bending Hessian}
+Write $F_{\mu\nu}:=D^{(y)}_\mu D^{(y)}_\nu\ph
+=\partial_\mu\partial_\nu\ph-\bar\Gamma^\rho_{\mu\nu}p_\rho$.
+The individual terms are
+\begin{align}
+F_{00}&=\frac{\ddot\ph}{c^2}-\frac Jc\frac{\dot\ph}c
+=\frac{\ddot\ph-J\dot\ph}{c^2},\\
+F_{0i}&=\frac{\dot\ph_{,i}}c-\frac{\mathcal H}c\ph_{,i}
+=\frac{\dot\ph_{,i}-\mathcal H\ph_{,i}}c,\\
+F_{ij}&=\ph_{,ij}-\frac{A^2\mathcal H}{N^2c}\frac{\dot\ph}c\delta_{ij}
+=\ph_{,ij}-\frac{A^2\mathcal H\dot\ph}{N^2c^2}\delta_{ij}.
+\label{eq:Fcomponents}
+\end{align}
+Contracting gives
+\begin{align}
+F:=\bar q^{\mu\nu}F_{\mu\nu}
+&=-\frac{F_{00}}{N^2}+\frac{\delta^{ij}F_{ij}}{A^2}\\
+&=\frac{\lap\ph}{A^2}
+-\frac{\ddot\ph+(3\mathcal H-J)\dot\ph}{N^2c^2}
+\equiv\Box_y\ph.
+\label{eq:Ftrace}
+\end{align}
+This Hessian contains time-connection terms even when $\ph$ is a scalar.
+
+\section{Derive the exact extrinsic curvature from the embedding}\label{sec:Kexact}
+Our convention is
+\begin{equation}
+K_{\mu\nu}=e^A_\mu e^B_\nu\nabla_A n_B.
+\end{equation}
+Differentiate $n_Ae^A_\nu=0$ along $e_\mu$:
+\begin{equation}
+0=(e^B_\mu\nabla_Bn_A)e^A_\nu
++n_A\left(\partial_\mu e^A_\nu
++\Gamma^A_{BC}e^B_\mu e^C_\nu\right).
+\end{equation}
+The first term is $K_{\mu\nu}$, so
+\begin{equation}
+K_{\mu\nu}=-n_A\left(\partial_\mu\partial_\nu X^A
++\Gamma^A_{BC}e^B_\mu e^C_\nu\right).
+\label{eq:Kembed}
+\end{equation}
+We can now evaluate the two values of the upper bulk index separately.
+For $A=y$,
+\begin{equation}
+-n_y\left(\partial_\mu\partial_\nu\ph+\Gamma^y_{\mu\nu}\right)
+=\frac1W\left(\ell_{\mu\nu}-\partial_\mu\partial_\nu\ph\right).
+\end{equation}
+For $A=\rho$, $\partial_\mu\partial_\nu X^\rho=0$ and
+\begin{align}
+-n_\rho\Gamma^\rho_{BC}e^B_\mu e^C_\nu
+&=\frac{p_\rho}{W}
+\left(\Gamma^\rho_{\mu\nu}
++\Gamma^\rho_{\mu y}p_\nu+\Gamma^\rho_{y\nu}p_\mu
++\underbrace{\Gamma^\rho_{yy}}_{0}p_\mu p_\nu\right)\\
+&=\frac1W\left(p_\rho\Gamma^\rho_{\mu\nu}
++\ell^\rho{}_{\mu}p_\rho p_\nu
++\ell^\rho{}_{\nu}p_\rho p_\mu\right).
+\end{align}
+Adding the two parts yields the exact graph formula
+\begin{equation}\boxed{
+K_{\mu\nu}=\frac1W\pb{\ell_{\mu\nu}
+-D^{(y,q)}_\mu D^{(y,q)}_\nu\ph
++\ell^\rho{}_{\mu}p_\rho p_\nu
++\ell^\rho{}_{\nu}p_\rho p_\mu}.}
+\label{eq:Kexact}\end{equation}
+The $q$ in $D^{(y,q)}$ means the full slice connection in this exact formula.
+For pure bending it becomes the background Hessian already computed.
+For $\ph=0$, the formula reduces to $K=q'/2$, as it should.
+
+\section{Expand each component of the extrinsic curvature}\label{sec:Kcomponents}
+First set $h=0$. Since $F_{\mu\nu}$ is linear in $\ph$ and $s$ is quadratic,
+\begin{align}
+K^{\mathrm b}_{\mu\nu}
+&=\left(1-\frac s2\right)
+\left(L_{\mu\nu}-F_{\mu\nu}
++L^\rho{}_{\mu}p_\rho p_\nu+L^\rho{}_{\nu}p_\rho p_\mu\right)\\
+&=L_{\mu\nu}-F_{\mu\nu}+E_{\mu\nu}+\ord(\ph^3),\label{eq:Kexpanded}\\
+E_{\mu\nu}
+&:=L^\rho{}_{\mu}p_\rho p_\nu+L^\rho{}_{\nu}p_\rho p_\mu
+-\frac s2L_{\mu\nu}.
+\label{eq:E}
+\end{align}
+The product $sF$ is cubic and has been dropped. The product $sL$ is quadratic
+and must be retained. The superscript $\mathrm b$ includes the background
+and bending.
+
+\subsection{Time-time component}
+Both slope products have $L^0{}_0=\alpha$:
+\begin{equation}
+L^\rho{}_0p_\rho p_0+L^\rho{}_0p_\rho p_0=2\alpha u^2.
+\end{equation}
+The normalization term is $-(s/2)L_{00}=+(N^2\alpha/2)s$.
+Therefore
+\begin{equation}\boxed{
+K^{\mathrm b}_{00}=-N^2\alpha
+-\frac{\ddot\ph-J\dot\ph}{c^2}
++\frac{2\alpha\dot\ph^2}{c^2}+\frac{N^2\alpha}{2}s.}
+\end{equation}
+
+\subsection{Time-space component}
+The background and its normalization term vanish because $L_{0i}=0$.
+The two slope products are different:
+\begin{equation}
+L^\rho{}_0p_\rho p_i=\alpha uv_i,\qquad
+L^\rho{}_ip_\rho p_0=\beta uv_i.
+\end{equation}
+Consequently
+\begin{equation}\boxed{
+K^{\mathrm b}_{0i}
+=-\frac{\dot\ph_{,i}-\mathcal H\ph_{,i}}c
++\frac{\alpha+\beta}{c}\dot\ph\ph_{,i}.}
+\end{equation}
+
+\subsection{Space-space component}
+Here the slope sum is $2\beta v_iv_j$, so
+\begin{equation}\boxed{\begin{aligned}
+K^{\mathrm b}_{ij}={}&A^2\beta\delta_{ij}-\ph_{,ij}
++\frac{A^2\mathcal H\dot\ph}{N^2c^2}\delta_{ij}
++2\beta\ph_{,i}\ph_{,j}-\frac{A^2\beta}{2}s\delta_{ij}.
+\end{aligned}}\label{eq:Kij}\end{equation}
+All background coefficients here are evaluated at $y=\ph$ and subsequently
+Taylor-expanded to total bending degree two. Step~\ref{sec:taylor} shows this
+operation explicitly.
+
+\subsection{Restore the independent metric sector}
+In terms linear in $h$ we set $\ph=0$, because mixed products are excluded.
+Thus $\delta K^h_{\mu\nu}=h'_{\mu\nu}/2$. For example,
+\begin{equation}
+\frac12\partial_y\left(-\frac{2N^2\Phi}{c^2}\right)
+=-\frac{N^2}{c^2}(2\alpha\Phi+\Phi').
+\end{equation}
+The complete set is
+\begin{align}
+\delta K^h_{00}&=-\frac{N^2}{c^2}(2\alpha\Phi+\Phi'),\\
+\delta K^h_{0i}&=\frac{A^2}{c^3}\left(\beta B_i+\frac12B_i'\right),\\
+\delta K^h_{ij}&=-\frac{A^2}{c^2}(2\beta\Psi+\Psi')\delta_{ij}.
+\label{eq:Kh}
+\end{align}
+Every coefficient in this metric sector is evaluated at $y=0$.
+
+\section{Take the trace with the correct inverse metric}\label{sec:trace}
+We need $K=\gamma^{\mu\nu}K_{\mu\nu}$. Using
+$\gamma^{\mu\nu}=\bar q^{\mu\nu}-p^\mu p^\nu$ in pure bending,
+\begin{align}
+K^{\mathrm b}
+&=(\bar q^{\mu\nu}-p^\mu p^\nu)
+(L_{\mu\nu}-F_{\mu\nu}+E_{\mu\nu})\\
+&=\underbrace{\bar q^{\mu\nu}L_{\mu\nu}}_{S}
+-\underbrace{\bar q^{\mu\nu}F_{\mu\nu}}_{F}
++\bar q^{\mu\nu}E_{\mu\nu}
+-p^\mu p^\nu L_{\mu\nu}+\ord(\ph^3).
+\end{align}
+The omitted $p^\mu p^\nu F_{\mu\nu}$ is cubic. Define
+\begin{equation}
+\ell_p:=L_{\mu\nu}p^\mu p^\nu
+=-\frac{\alpha u^2}{N^2}+\frac{\beta v^2}{A^2}.
+\end{equation}
+Tracing \eqref{eq:E} gives $\bar q^{\mu\nu}E_{\mu\nu}=2\ell_p-Ss/2$.
+Hence one of the two $\ell_p$ terms is removed by the induced inverse:
+\begin{equation}
+K^{\mathrm b}=S-F+\underbrace{\ell_p-\frac S2s}_{d}.
+\label{eq:tracecompact}
+\end{equation}
+Collect the coefficients of $u^2/N^2$ and $v^2/A^2$:
+\begin{align}
+d&=\left(-\alpha+\frac S2\right)\frac{u^2}{N^2}
++\left(\beta-\frac S2\right)\frac{v^2}{A^2}\\
+&=\frac{-\alpha+3\beta}{2N^2}u^2
+-\frac{\alpha+\beta}{2A^2}v^2.
+\end{align}
+Substituting $F$ from \eqref{eq:Ftrace},
+\begin{equation}\boxed{\begin{aligned}
+K^{\mathrm b}={}&\alpha+3\beta-\frac{\lap\ph}{A^2}
++\frac{\ddot\ph+(3\mathcal H-J)\dot\ph}{N^2c^2}\\
+&-\frac{\alpha+\beta}{2A^2}v^2
++\frac{-\alpha+3\beta}{2N^2c^2}\dot\ph^2.
+\end{aligned}}\label{eq:Ktrace}\end{equation}
+
+\subsection{Trace of the linear metric contribution}
+There are again two terms, not one:
+\begin{equation}
+\delta K^h=\frac12\bar q^{\mu\nu}h'_{\mu\nu}
+-h^{\mu\nu}L_{\mu\nu}.
+\end{equation}
+Their values are
+\begin{align}
+\tfrac12\bar q^{\mu\nu}h'_{\mu\nu}
+&=\frac{2\alpha\Phi+\Phi'-6\beta\Psi-3\Psi'}{c^2},\\
+h^{\mu\nu}L_{\mu\nu}
+&=\frac{2\alpha\Phi-6\beta\Psi}{c^2}.
+\end{align}
+The undifferentiated potentials cancel:
+\begin{equation}\boxed{\delta K^h=\frac{\Phi'-3\Psi'}{c^2}.}\end{equation}
+
+\section{Calculate the junction combination component by component}\label{sec:Q}
+Using $K^{\mathrm b}=S-F+d$ and $\gamma^{\mathrm b}=\bar q+pp$,
+\begin{align}
+\Q^{\mathrm b}_{\mu\nu}
+&=(L_{\mu\nu}-F_{\mu\nu}+E_{\mu\nu})
+-(\bar q_{\mu\nu}+p_\mu p_\nu)(S-F+d)\\
+&=\underbrace{L_{\mu\nu}-\bar q_{\mu\nu}S}_{\text{background}}
++\underbrace{(-F_{\mu\nu}+\bar q_{\mu\nu}F)}_{\text{linear bending}}
++\underbrace{E_{\mu\nu}-\bar q_{\mu\nu}d-Sp_\mu p_\nu}_{\text{quadratic bending}}.
+\label{eq:Qsplit}
+\end{align}
+Terms such as $ppF$ and $ppd$ are respectively cubic and quartic.
+
+\subsection{The 00 component: cancellation of the second time derivative}
+The background is $-N^2\alpha+N^2S=3N^2\beta$.
+The linear term is
+\begin{align}
+-F_{00}-N^2F
+&=-\frac{\ddot\ph-J\dot\ph}{c^2}
+-\frac{N^2}{A^2}\lap\ph
++\frac{\ddot\ph+(3\mathcal H-J)\dot\ph}{c^2}\\
+&=-\frac{N^2}{A^2}\lap\ph+\frac{3\mathcal H\dot\ph}{c^2}.
+\end{align}
+The $\ddot\ph$ and $J\dot\ph$ terms cancel separately.
+For the quadratic term use $d=\ell_p-Ss/2$:
+\begin{align}
+E_{00}+N^2d-Su^2
+&=2\alpha u^2+\frac{N^2\alpha s}{2}
++N^2\ell_p-\frac{N^2Ss}{2}-Su^2\\
+&=(2\alpha-S)u^2+N^2\ell_p-\frac{3N^2\beta}{2}s\\
+&=(2\alpha-S-\alpha+\tfrac32\beta)u^2
++\left(\beta-\tfrac32\beta\right)\frac{N^2v^2}{A^2}\\
+&=-\frac{3\beta}{2}u^2-\frac{N^2\beta}{2A^2}v^2.
+\end{align}
+Therefore
+\begin{equation}\boxed{
+\Q^{\mathrm b}_{00}=3N^2\beta-\frac{N^2}{A^2}\lap\ph
++\frac{3\mathcal H\dot\ph}{c^2}
+-\frac\beta2\left(\frac{N^2v^2}{A^2}+\frac{3\dot\ph^2}{c^2}\right).}
+\label{eq:Q00}\end{equation}
+
+\subsection{The 0i component: the trace subtraction changes the coefficient}
+Because $\bar q_{0i}=0$, but $\gamma^{\mathrm b}_{0i}=uv_i$,
+\begin{align}
+\Q^{\mathrm b}_{0i}
+&=-F_{0i}+(\alpha+\beta)uv_i-Suv_i\\
+&=-F_{0i}+\underbrace{(\alpha+\beta-\alpha-3\beta)}_{-2\beta}uv_i.
+\end{align}
+Thus
+\begin{equation}\boxed{
+\Q^{\mathrm b}_{0i}=-\frac{\dot\ph_{,i}-\mathcal H\ph_{,i}}c
+-\frac{2\beta}{c}\dot\ph\ph_{,i}.}
+\label{eq:Q0i}\end{equation}
+The background value of $K$ multiplies a \emph{quadratic} induced shift, so
+it contributes at the very order being retained.
+
+\subsection{The ij component: separate anisotropic and diagonal terms}
+The background is
+$A^2(\beta-S)\delta_{ij}=-A^2(\alpha+2\beta)\delta_{ij}$.
+For the linear piece,
+\begin{align}
+-F_{ij}+A^2F\delta_{ij}
+&=-\ph_{,ij}+\delta_{ij}\lap\ph\\
+&\quad-\frac{A^2}{N^2c^2}
+\bigl[\ddot\ph+(2\mathcal H-J)\dot\ph\bigr]\delta_{ij}.
+\end{align}
+For the quadratic piece,
+\begin{align}
+E_{ij}-A^2d\delta_{ij}-Sv_iv_j
+&=(2\beta-S)v_iv_j
++\left[-A^2\ell_p+\frac{A^2(S-\beta)}2s\right]\delta_{ij}\\
+&=-(\alpha+\beta)v_iv_j
++\left[\frac\alpha2v^2
++\frac{A^2}{N^2}\left(\frac\alpha2-\beta\right)u^2\right]\delta_{ij}.
+\end{align}
+Putting these three orders together,
+\begin{equation}\boxed{\begin{aligned}
+\Q^{\mathrm b}_{ij}={}&-A^2(\alpha+2\beta)\delta_{ij}
+-\ph_{,ij}+\delta_{ij}\lap\ph\\
+&-\frac{A^2}{N^2c^2}\bigl[\ddot\ph+(2\mathcal H-J)\dot\ph\bigr]\delta_{ij}
+-(\alpha+\beta)\ph_{,i}\ph_{,j}\\
+&+\left[\frac\alpha2v^2
++\frac{A^2}{N^2c^2}\left(\frac\alpha2-\beta\right)\dot\ph^2\right]\delta_{ij}.
+\end{aligned}}\label{eq:Qij}\end{equation}
+
+\subsection{The linear bulk metric terms}
+At $y=0$,
+\begin{equation}
+\delta\Q^h_{\mu\nu}=\delta K^h_{\mu\nu}
+-\bar q_{\mu\nu}\delta K^h-h_{\mu\nu}S.
+\end{equation}
+For example, the 00 terms combine as
+\begin{align}
+\delta\Q^h_{00}
+&=\frac{N^2}{c^2}\left[-2\alpha\Phi-\Phi'
++\Phi'-3\Psi'+2S\Phi\right]\\
+&=\frac{N^2}{c^2}(6\beta\Phi-3\Psi').
+\end{align}
+The 0i coefficient is $(\beta-S)B_i+B_i'/2$.
+The ij coefficient is
+$-(2\beta\Psi+\Psi')-(\Phi'-3\Psi')+2S\Psi$.
+The results are
+\begin{equation}\boxed{\begin{aligned}
+\delta\Q^h_{00}&=\frac{N^2}{c^2}(6\beta\Phi-3\Psi'),\\
+\delta\Q^h_{0i}&=\frac{A^2}{c^3}
+\left[\frac12B_i'-(\alpha+2\beta)B_i\right],\\
+\delta\Q^h_{ij}&=\frac{A^2}{c^2}
+\left[2(\alpha+2\beta)\Psi+2\Psi'-\Phi'\right]\delta_{ij}.
+\end{aligned}}\label{eq:Qh}\end{equation}
+
+\section{Taylor-expand the evaluation point explicitly}\label{sec:taylor}
+An expression evaluated at $y=\ph$ is compact but can conceal terms. For an
+expression with explicit bending degrees $0,1,2$, write
+\begin{equation}
+\pb{E_0(y)+E_1(y)+E_2(y)}
+=E_0|_0+\ph E'_0|_0+\frac{\ph^2}{2}E''_0|_0
++E_1|_0+\ph E'_1|_0+E_2|_0+\ord(\ph^3).
+\label{eq:Taylor-rule}
+\end{equation}
+When taking $E'_1$, do not differentiate $\ph(t,\bm x)$ with respect to $y$:
+it is a brane displacement, not an independently specified bulk field.
+
+In the following explicit equations all $\alpha,\beta$ and their derivatives
+are at $y=0$, $H=\dot a/a$, $N_0=1$, and $J_0=0$.
+Since mixed partial derivatives commute,
+\begin{equation}
+\mathcal H'_0=\dot\beta_0,\qquad J'_0=\dot\alpha_0,
+\qquad
+\left(\frac{N^2}{A^2}\right)'_0=\frac{2(\alpha-\beta)}{a^2}.
+\end{equation}
+For the momentum component, \eqref{eq:Taylor-rule} gives
+\begin{equation}\boxed{
+\Q^{\mathrm b}_{0i}
+=\frac{H\ph_{,i}-\dot\ph_{,i}}c
++\frac{\dot\beta}{c}\ph\ph_{,i}
+-\frac{2\beta}{c}\dot\ph\ph_{,i}.}
+\label{eq:Q0fixed}\end{equation}
+Only the coefficient $\mathcal H$ of the linear term is expanded; the
+coefficient $\beta$ of the quadratic term is kept at $y=0$.
+
+The same operation on \eqref{eq:Q00} yields
+\begin{align}
+\Q^{\mathrm b}_{00}={}&3\beta+3\ph(2\alpha\beta+\beta')\notag\\
+&+\frac{3\ph^2}{2}
+\left[(2\alpha'+4\alpha^2)\beta+4\alpha\beta'+\beta''\right]\notag\\
+&-\frac{\lap\ph}{a^2}+\frac{3H\dot\ph}{c^2}
+-\frac{2(\alpha-\beta)}{a^2}\ph\lap\ph
++\frac{3\dot\beta}{c^2}\ph\dot\ph\notag\\
+&-\frac\beta2\left(\frac{v^2}{a^2}+\frac{3\dot\ph^2}{c^2}\right).
+\label{eq:Q00fixed}
+\end{align}
+For the spatial component define only for this formula $T=\alpha+2\beta$.
+Then
+\begin{align}
+\Q^{\mathrm b}_{ij}={}&-a^2\delta_{ij}
+\left[T+\ph(T'+2\beta T)
++\frac{\ph^2}{2}\{T''+4\beta T'+(2\beta'+4\beta^2)T\}\right]\notag\\
+&-\ph_{,ij}+\delta_{ij}\lap\ph
+-\frac{a^2}{c^2}(\ddot\ph+2H\dot\ph)\delta_{ij}\notag\\
+&-\frac{a^2\ph}{c^2}
+\left[2(\beta-\alpha)(\ddot\ph+2H\dot\ph)
++(2\dot\beta-\dot\alpha)\dot\ph\right]\delta_{ij}\notag\\
+&-(\alpha+\beta)\ph_{,i}\ph_{,j}
++\left[\frac\alpha2v^2
++\frac{a^2}{c^2}\left(\frac\alpha2-\beta\right)\dot\ph^2\right]\delta_{ij}.
+\label{eq:Qijfixed}
+\end{align}
+These longer formulas and the shorter moving-brane formulas are the same
+answer. Comparing them is a useful way to detect a missing evaluation term.
+
+\subsection{A tensor-level version for Mathematica}
+Expanding \eqref{eq:Kexpanded} about $b$ gives
+\begin{align}
+K_{\mu\nu}&=L_{\mu\nu}+\tfrac12h'_{\mu\nu}
++k^{(1)}_{\mu\nu}+k^{(2)}_{\mu\nu},\\
+k^{(1)}_{\mu\nu}&=\ph L'_{\mu\nu}-\bD_\mu\bD_\nu\ph,\\
+k^{(2)}_{\mu\nu}&=\tfrac12\ph^2L''_{\mu\nu}
++\ph\Gamma'^\rho_{\mu\nu}p_\rho
++L^\rho{}_{\mu}p_\rho p_\nu+L^\rho{}_{\nu}p_\rho p_\mu
+-\tfrac12s_0L_{\mu\nu},\\
+\Gamma'^\rho_{\mu\nu}&=b^{\rho\sigma}
+(\bD_\mu L_{\sigma\nu}+\bD_\nu L_{\sigma\mu}-\bD_\sigma L_{\mu\nu}),
+\qquad s_0=b^{\mu\nu}p_\mu p_\nu.
+\label{eq:Kfixed}
+\end{align}
+All quantities on the right are now at $y=0$. The connection derivative in
+$k^{(2)}$ is the Taylor correction to the slice Hessian; it must not be
+discarded just because $F_{\mu\nu}$ is linear in $\ph$.
+
+\section{Construct the intrinsic curvature without assuming a flat bulk}\label{sec:intrinsic}
+The extrinsic side is now known. We still need $G[\gamma]$.
+In this step every index and derivative uses the fixed metric $b$; in
+particular $\bD$ is its covariant derivative.
+
+\subsection{Expand the inverse before forming the connection}
+From \eqref{eq:f12}, in pure bending,
+\begin{align}
+\gamma^{\mu\nu}={}&b^{\mu\nu}-f^{(1)\mu\nu}-f^{(2)\mu\nu}
++f^{(1)\mu}{}_{\rho}f^{(1)\rho\nu}+\ord(\ph^3).
+\label{eq:ginv12}
+\end{align}
+The positive last term is the second term of the inverse-matrix series.
+It is quadratic even though $f^{(1)}$ is only linear.
+
+Subtract the background connection from the induced connection. Metric
+compatibility $\bD b=0$ gives the exact identity
+\begin{equation}
+C^\rho{}_{\mu\nu}:=\Gamma[\gamma]^\rho{}_{\mu\nu}-\Gamma[b]^\rho{}_{\mu\nu}
+=\frac12\gamma^{\rho\sigma}
+(\bD_\mu\gamma_{\sigma\nu}+\bD_\nu\gamma_{\sigma\mu}
+-\bD_\sigma\gamma_{\mu\nu}).
+\end{equation}
+Define the linear operator
+\begin{equation}
+\mathcal C[z]^\rho{}_{\mu\nu}
+=\frac12b^{\rho\sigma}
+(\bD_\mu z_{\sigma\nu}+\bD_\nu z_{\sigma\mu}-\bD_\sigma z_{\mu\nu}).
+\end{equation}
+Collecting terms of each degree gives
+\begin{align}
+C_1{}^\rho{}_{\mu\nu}&=\mathcal C[f^{(1)}]^\rho{}_{\mu\nu},\\
+C_2{}^\rho{}_{\mu\nu}&=\mathcal C[f^{(2)}]^\rho{}_{\mu\nu}
+-f^{(1)\rho}{}_{\sigma}C_1{}^\sigma{}_{\mu\nu}.
+\label{eq:C12}
+\end{align}
+The second term in $C_2$ comes from the first-order inverse multiplying the
+first-order metric derivative.
+
+\subsection{Differentiate the displacement tensors explicitly}
+For $f^{(1)}=2\ph L$,
+\begin{equation}
+\bD_\mu f^{(1)}_{\sigma\nu}
+=2p_\mu L_{\sigma\nu}+2\ph\bD_\mu L_{\sigma\nu}.
+\end{equation}
+Therefore
+\begin{equation}\boxed{
+C_1{}^\rho{}_{\mu\nu}
+=b^{\rho\sigma}(p_\mu L_{\sigma\nu}+p_\nu L_{\sigma\mu}
+-p_\sigma L_{\mu\nu})+\ph\Gamma'^\rho_{\mu\nu}.}
+\end{equation}
+For the rank-one part of $f^{(2)}$, use symmetry of the scalar Hessian:
+\begin{align}
+&\bD_\mu(p_\sigma p_\nu)+\bD_\nu(p_\sigma p_\mu)
+-\bD_\sigma(p_\mu p_\nu)\notag\\
+&\quad=(\bD_\mu p_\sigma)p_\nu+p_\sigma\bD_\mu p_\nu
++(\bD_\nu p_\sigma)p_\mu+p_\sigma\bD_\nu p_\mu
+-(\bD_\sigma p_\mu)p_\nu-p_\mu\bD_\sigma p_\nu\notag\\
+&\quad=2p_\sigma\bD_\mu\bD_\nu\ph.
+\end{align}
+The first and fifth terms cancel, as do the third and sixth terms.
+Combining this with $\bD(\ph^2L')=2\ph p L'+\ph^2\bD L'$ gives
+\begin{align}
+C_2{}^\rho{}_{\mu\nu}={}&p^\rho\bD_\mu\bD_\nu\ph
++\ph b^{\rho\sigma}(p_\mu L'_{\sigma\nu}+p_\nu L'_{\sigma\mu}
+-p_\sigma L'_{\mu\nu})\notag\\
+&+\frac{\ph^2}{2}b^{\rho\sigma}
+(\bD_\mu L'_{\sigma\nu}+\bD_\nu L'_{\sigma\mu}-\bD_\sigma L'_{\mu\nu})
+-2\ph L^\rho{}_{\sigma}C_1{}^\sigma{}_{\mu\nu}.
+\label{eq:C2explicit}
+\end{align}
+Every term is now expressed in $\ph$, the background extrinsic curvature,
+and their derivatives.
+
+\subsection{Insert the connection difference in the Ricci tensor}
+Starting with $\Gamma[\gamma]=\bar\Gamma+C$, expand the definition of Ricci.
+The terms linear in $C$ combine into covariant derivatives with respect to
+$b$, while two products of $C$ remain:
+\begin{equation}
+R_{\mu\nu}[\gamma]=\bR_{\mu\nu}
++\bD_\rho C^\rho{}_{\mu\nu}-\bD_\nu C^\rho{}_{\mu\rho}
++C^\rho{}_{\rho\sigma}C^\sigma{}_{\mu\nu}
+-C^\rho{}_{\nu\sigma}C^\sigma{}_{\mu\rho}.
+\end{equation}
+Consequently, if $R_{\mu\nu}=\bR_{\mu\nu}+r^{(1)}_{\mu\nu}+r^{(2)}_{\mu\nu}$,
+\begin{align}
+r^{(1)}_{\mu\nu}
+&=\bD_\rho C_1{}^\rho{}_{\mu\nu}-\bD_\nu C_1{}^\rho{}_{\mu\rho},\\
+r^{(2)}_{\mu\nu}
+&=\bD_\rho C_2{}^\rho{}_{\mu\nu}-\bD_\nu C_2{}^\rho{}_{\mu\rho}
++C_1{}^\rho{}_{\rho\sigma}C_1{}^\sigma{}_{\mu\nu}
+-C_1{}^\rho{}_{\nu\sigma}C_1{}^\sigma{}_{\mu\rho}.
+\end{align}
+Products $C_1C_2$ are cubic and $C_2C_2$ are quartic, but $C_1C_1$ is
+quadratic and survives.
+
+\subsection{Contract Ricci and then form Einstein}
+Multiply \eqref{eq:ginv12} by the Ricci expansion. The scalar coefficients are
+\begin{align}
+\mathcal R_1&=b^{\mu\nu}r^{(1)}_{\mu\nu}-f^{(1)\mu\nu}\bR_{\mu\nu},\\
+\mathcal R_2&=b^{\mu\nu}r^{(2)}_{\mu\nu}-f^{(1)\mu\nu}r^{(1)}_{\mu\nu}
++\left(f^{(1)\mu}{}_{\rho}f^{(1)\rho\nu}-f^{(2)\mu\nu}\right)\bR_{\mu\nu}.
+\end{align}
+Finally expand $(b+f^{(1)}+f^{(2)})(\bR+\mathcal R_1+\mathcal R_2)/2$:
+\begin{equation}\boxed{\begin{aligned}
+\mathcal G^{(1)}_{\mu\nu}
+&=r^{(1)}_{\mu\nu}-\tfrac12b_{\mu\nu}\mathcal R_1
+-\tfrac12f^{(1)}_{\mu\nu}\bR,\\
+\mathcal G^{(2)}_{\mu\nu}
+&=r^{(2)}_{\mu\nu}-\tfrac12b_{\mu\nu}\mathcal R_2
+-\tfrac12f^{(1)}_{\mu\nu}\mathcal R_1
+-\tfrac12f^{(2)}_{\mu\nu}\bR.
+\end{aligned}}\label{eq:G12}\end{equation}
+These steps are valid for arbitrary $A,N$ in the supplied ansatz. They are
+also an independent way to check the shorter flat-bulk calculation below.
+
+\subsection{Where the simpler rank-one calculation is valid}
+If one writes $\gamma=g+pp$, treating the pullback $g=q(x,\ph(x))$ separately,
+then $pp$ is already quadratic. In that particular variation,
+\begin{align}
+\Delta\Gamma^\rho{}_{\mu\nu}&=p^\rho\nabla_\mu\nabla_\nu\ph,\\
+\Delta R_{\mu\nu}
+&=\nabla_\rho(p^\rho F_{\mu\nu})-\nabla_\nu(p^\rho F_{\mu\rho})\\
+&=(\Box\ph)F_{\mu\nu}-F_\nu{}^\rho F_{\mu\rho}
++p^\rho(\nabla_\rho F_{\mu\nu}-\nabla_\nu F_{\mu\rho}),\\
+\Delta R&=g^{\mu\nu}\Delta R_{\mu\nu}-p^\mu p^\nu R_{\mu\nu}[g].
+\end{align}
+Here $\nabla$ and $F$ refer to $g$ in this paragraph. The curvature in the
+last term may be evaluated on the background at this order. However,
+$R[g]$ itself still contains the displacement terms from the pullback.
+Moreover, the third-derivative difference above vanishes for commuting
+partial derivatives in a Cartesian flat metric, but cannot simply be
+discarded on a curved background: after one differentiation $\nabla_\mu\ph$
+is a covector. This explains both the valid part and the limitation of the
+earlier $g+f$ argument.
+
+\section{Derive the linear metric contribution to Einstein}\label{sec:linearG}
+This sector sets $\ph=0$ and retains one power of $h$. To make intermediate
+expressions readable, only in this step define
+\begin{equation}
+P=\frac\Phi{c^2},\qquad Z=\frac\Psi{c^2},\qquad
+\sigma_i=\frac{B_i}{c^3},\qquad \hc=\frac Hc,
+\qquad {}_{,0}=\frac1c\partial_t.
+\end{equation}
+Thus $a_{,0}=a\hc$, $h_{00}=-2P$, $h_{0i}=a^2\sigma_i$, and
+$h_{ij}=-2a^2Z\delta_{ij}$. The background connection is
+$\bar\Gamma^0_{ij}=a^2\hc\delta_{ij}$,
+$\bar\Gamma^i_{0j}=\hc\delta^i_j$.
+
+\subsection{Compute every independent connection perturbation}
+Use $C_h=\mathcal C[h]$ from Step~\ref{sec:intrinsic}, or expand the
+Christoffel definition directly. The results are
+\begin{align}
+C^0{}_{00}&=P_{,0},\\
+C^0{}_{0i}&=P_{,i}+a^2\hc\sigma_i,\\
+C^0{}_{ij}&=-a^2[Z_{,0}+2\hc(P+Z)]\delta_{ij}
+-\frac{a^2}{2}(\sigma_{i,j}+\sigma_{j,i}),\\
+C^i{}_{00}&=\sigma_{i,0}+2\hc\sigma_i+\frac{P_{,i}}{a^2},\\
+C^i{}_{0j}&=-Z_{,0}\delta^i_j
++\frac12(\sigma_{i,j}-\sigma_{j,i}),\\
+C^i{}_{jk}&=-\delta^i_jZ_{,k}-\delta^i_kZ_{,j}
++\delta_{jk}Z_{,i}-a^2\hc\sigma_i\delta_{jk}.
+\label{eq:Ch-components}
+\end{align}
+For example, the two contributions to $C^0{}_{0i}$ are
+\begin{equation}
+\frac12(-1)\partial_i(-2P)=P_{,i},\qquad
+\frac12\delta g^{0j}\partial_0\bar g_{ji}
+=\frac12\sigma_j(2a^2\hc\delta_{ji})=a^2\hc\sigma_i.
+\end{equation}
+Contracting \eqref{eq:Ch-components} gives the useful check
+\begin{equation}
+C^\rho{}_{\mu\rho}=\partial_\mu(P-3Z).
+\label{eq:Ctrace}
+\end{equation}
+The vector terms cancel in this trace, as required by the linear determinant
+variation.
+
+\subsection{Work through the Ricci 00 component in full}
+At linear order in $C$,
+\begin{align}
+\delta R_{\mu\nu}={}&\partial_\rho C^\rho{}_{\mu\nu}
+-\partial_\nu C^\rho{}_{\mu\rho}
++\bar\Gamma^\rho_{\rho\lambda}C^\lambda{}_{\mu\nu}
++C^\rho{}_{\rho\lambda}\bar\Gamma^\lambda_{\mu\nu}\notag\\
+&-\bar\Gamma^\rho_{\nu\lambda}C^\lambda{}_{\mu\rho}
+-C^\rho{}_{\nu\lambda}\bar\Gamma^\lambda_{\mu\rho}.
+\label{eq:dRicci}
+\end{align}
+For $\mu=\nu=0$ and $\partial_i\sigma_i=0$, the derivative terms are
+\begin{equation}
+\partial_\rho C^\rho{}_{00}-\partial_0C^\rho{}_{0\rho}
+=P_{,00}+\frac{\lap P}{a^2}-(P_{,00}-3Z_{,00})
+=\frac{\lap P}{a^2}+3Z_{,00}.
+\end{equation}
+The background trace term gives $3\hc C^0{}_{00}=3\hc P_{,0}$.
+The term containing $\bar\Gamma^\lambda_{00}$ vanishes.
+The last two products give
+\begin{equation}
+-2\hc\delta^i_j C^j{}_{0i}
+=-2\hc(-3Z_{,0})=6\hc Z_{,0}.
+\end{equation}
+Therefore
+\begin{equation}
+\delta R_{00}=\frac{\lap P}{a^2}+3Z_{,00}
++3\hc P_{,0}+6\hc Z_{,0}.
+\label{eq:dR00}
+\end{equation}
+
+\subsection{The remaining Ricci components and the scalar contraction}
+Substitute the same connection list into \eqref{eq:dRicci}. Grouping the
+spatial derivatives, time derivatives, and vector terms gives
+\begin{align}
+\delta R_{0i}&=2\partial_i(Z_{,0}+\hc P)-\frac12\lap\sigma_i
++a^2(\hc_{,0}+3\hc^2)\sigma_i,\\
+\delta R_{ij}&=\partial_i\partial_j(Z-P)+\delta_{ij}\lap Z\notag\\
+&\quad-a^2\delta_{ij}
+[Z_{,00}+\hc P_{,0}+6\hc Z_{,0}+2(\hc_{,0}+3\hc^2)(P+Z)]\notag\\
+&\quad-\frac{a^2}{2}
+[\sigma_{i,j0}+\sigma_{j,i0}+3\hc(\sigma_{i,j}+\sigma_{j,i})].
+\label{eq:dRother}
+\end{align}
+The background curvatures are
+\begin{equation}
+\bR_{00}=-3(\hc_{,0}+\hc^2),\qquad
+\bR_{ij}=a^2(\hc_{,0}+3\hc^2)\delta_{ij},\qquad
+\bR=6(\hc_{,0}+2\hc^2).
+\end{equation}
+The inverse correction gives
+\begin{equation}
+h^{\mu\nu}\bR_{\mu\nu}
+=6P(\hc_{,0}+\hc^2)-6Z(\hc_{,0}+3\hc^2).
+\end{equation}
+Hence $\delta R=b^{\mu\nu}\delta R_{\mu\nu}-h^{\mu\nu}\bR_{\mu\nu}$ is
+\begin{equation}
+\delta R=\frac{-2\lap P+4\lap Z}{a^2}
+-6Z_{,00}-6\hc P_{,0}-24\hc Z_{,0}
+-12P(\hc_{,0}+2\hc^2).
+\label{eq:dRscalar}
+\end{equation}
+There is no transverse vector contribution to this scalar at linear order.
+
+\subsection{Form Einstein and exhibit the cancellations}
+The general linear variation is
+\begin{equation}
+\delta G^h_{\mu\nu}=\delta R_{\mu\nu}
+-\frac12b_{\mu\nu}\delta R-\frac12h_{\mu\nu}\bR.
+\end{equation}
+For 00 this reads $\delta R_{00}+\delta R/2+P\bR$.
+Using \eqref{eq:dR00} and \eqref{eq:dRscalar}, the $\lap P$, $Z_{,00}$,
+$\hc P_{,0}$, and background-times-$P$ terms cancel, leaving
+\begin{equation}
+\delta G^h_{00}=\frac{2\lap Z}{a^2}-6\hc Z_{,0}.
+\end{equation}
+For 0i, $b_{0i}=0$ but $h_{0i}=a^2\sigma_i$. The vector coefficient is
+\begin{equation}
+a^2[(\hc_{,0}+3\hc^2)-3(\hc_{,0}+2\hc^2)]
+=-a^2(2\hc_{,0}+3\hc^2).
+\end{equation}
+For ij, subtracting $a^2\delta_{ij}\delta R/2$ changes $\delta_{ij}\lap Z$
+into $\delta_{ij}\lap(P-Z)$. The time coefficients combine to
+\begin{equation}
+a^2\delta_{ij}
+[2Z_{,00}+6\hc Z_{,0}+2\hc P_{,0}
++2(2\hc_{,0}+3\hc^2)(P+Z)].
+\end{equation}
+Restoring the original fields and physical time produces
+\begin{align}
+\delta G^h_{00}
+&=\frac{2\lap\Psi}{a^2c^2}-\frac{6H\dot\Psi}{c^4},\label{eq:Gh00}\\
+\delta G^h_{0i}
+&=\frac{2}{c^3}\partial_i(\dot\Psi+H\Phi)
+-\frac{\lap B_i}{2c^3}-\frac{a^2(2\dot H+3H^2)}{c^5}B_i,\label{eq:Gh0i}\\
+\delta G^h_{ij}
+&=\frac{\partial_i\partial_j(\Psi-\Phi)+\delta_{ij}\lap(\Phi-\Psi)}{c^2}\notag\\
+&\quad+\frac{a^2\delta_{ij}}{c^4}
+[2\ddot\Psi+6H\dot\Psi+2H\dot\Phi+2(2\dot H+3H^2)(\Phi+\Psi)]\notag\\
+&\quad-\frac{a^2}{2c^4}
+[\partial_i\dot B_j+\partial_j\dot B_i+3H(\partial_iB_j+\partial_jB_i)].
+\label{eq:Ghij}
+\end{align}
+These are the linear responses of the supplied metric, not a complete
+higher-order PF metric expansion. In particular, the displayed $c^{-4}$
+terms do not include new scalar or tensor potentials that a full calculation
+at that PF order would require.
+
+\section{Select the nDGP background and check the sign}\label{sec:background}
+For a spatially flat reference FLRW brane in a flat five-dimensional bulk,
+use the one-sided background chart\cite{KoyamaSilva}
+\begin{equation}
+A=a\left(1+\varepsilon\frac Hc y\right),\qquad
+N=1+\varepsilon\frac{H+\dot H/H}{c}y.
+\label{eq:background}
+\end{equation}
+Here $H\ne0$ and the chart is local, away from zeros of $A,N$.
+The static Cartesian flat limit is checked separately. With the chosen
+normal and junction sign, $\varepsilon=-1$ is nDGP and $\varepsilon=+1$
+is the self-accelerating embedding.
+
+For example,
+\begin{equation}
+A'=\varepsilon\frac{\dot a}{c},\qquad
+\dot A=\dot a\,N,\qquad A''=N''=0.
+\end{equation}
+It follows that, throughout this background chart,
+\begin{equation}
+\frac{\mathcal H^2}{N^2c^2}=\beta^2,
+\qquad\alpha'=-\alpha^2,\qquad\beta'=-\beta^2.
+\end{equation}
+At $y=0$,
+\begin{equation}
+\beta_0=\varepsilon\frac Hc,\qquad
+\alpha_0=\varepsilon\frac{H+\dot H/H}{c}.
+\end{equation}
+The background junction gives
+\begin{align}
+\bG_{00}-\frac{\bar\Q_{00}}{r_c}
+&=\frac{3H^2}{c^2}-\frac{3\beta_0}{r_c}
+=\frac{8\pi G_4}{c^4}\rho c^2,\\
+H^2-\varepsilon\frac{cH}{r_c}&=\frac{8\pi G_4}{3}\rho.
+\end{align}
+Therefore
+\begin{equation}\boxed{H^2+\frac{cH}{r_c}=\frac{8\pi G_4}{3}\rho
+\quad\text{on the normal branch}.}\end{equation}
+This check fixes the sign convention more reliably than comparing the sign
+of an isolated $K_{\mu\nu}$ with another author's definition.
+Here $\rho$ includes the actual homogeneous brane sources. Prescribing a
+$\Lambda$CDM expansion requires choosing an appropriate additional brane
+component; it is not implied by the branch name.
+
+For the ordinary reflection-symmetric DGP normalization,
+$r_c=\kappa_5^2/(2\kappa_4^2)$ in $c=1$ action units. A genuinely asymmetric
+two-sided problem requires its jump equation and specified normals, rather
+than importing the same factor of two automatically.
+
+\section{Evaluate all bending Einstein components using Gauss}\label{sec:Gauss}
+This is an alternative to Step~\ref{sec:intrinsic}, now using the flat bulk
+background \eqref{eq:background}. We set $h=0$ while calculating this sector.
+The Gauss equation for a spacelike unit normal is
+\begin{equation}
+R^{(4)}_{\mu\nu\rho\sigma}
+=e^A_\mu e^B_\nu e^C_\rho e^D_\sigma R^{(5)}_{ABCD}
++K_{\mu\rho}K_{\nu\sigma}-K_{\mu\sigma}K_{\nu\rho}.
+\end{equation}
+The bulk Riemann tensor is zero in this sector. Contracting yields
+\begin{align}
+R^{\mathrm b}_{\mu\nu}&=K^{\mathrm b}K^{\mathrm b}_{\mu\nu}
+-K^{\mathrm b}_{\mu\rho}(\gamma_{\mathrm b}^{-1})^{\rho\sigma}K^{\mathrm b}_{\sigma\nu},\\
+R^{\mathrm b}&=(K^{\mathrm b})^2-K^{\mathrm b}_{\mu\nu}K_{\mathrm b}^{\mu\nu},\\
+G^{\mathrm b}_{\mu\nu}&=R^{\mathrm b}_{\mu\nu}-\tfrac12\gamma^{\mathrm b}_{\mu\nu}R^{\mathrm b}.
+\label{eq:Gauss}
+\end{align}
+Flatness is being used for the background bulk, not for the four-dimensional
+brane. The full perturbed bulk is generally curved; its linear metric
+contribution is instead added from Step~\ref{sec:linearG}.
+
+\subsection{Expand the two Ricci contractions before simplifying}
+Use the already derived quantities $K_{\mu\nu}=L_{\mu\nu}-F_{\mu\nu}+E_{\mu\nu}$,
+$K=S-F+d$, and $\gamma^{-1}=\bar q^{-1}-p^\mu p^\nu$.
+Then
+\begin{align}
+KK_{\mu\nu}
+={}&SL_{\mu\nu}-SF_{\mu\nu}-FL_{\mu\nu}
++SE_{\mu\nu}+dL_{\mu\nu}+FF_{\mu\nu},\\
+K_{\mu\rho}\gamma^{\rho\sigma}K_{\sigma\nu}
+={}&L_{\mu\rho}L^\rho{}_{\nu}
+-L_{\mu\rho}F^\rho{}_{\nu}-F_{\mu\rho}L^\rho{}_{\nu}\notag\\
+&+L_{\mu\rho}E^\rho{}_{\nu}+E_{\mu\rho}L^\rho{}_{\nu}
++F_{\mu\rho}F^\rho{}_{\nu}
+-(Lp)_\mu(Lp)_\nu,
+\end{align}
+where $(Lp)_\mu=L_{\mu\rho}p^\rho$. All raising in these intermediate products
+uses $\bar q$; the induced-inverse correction is the last term explicitly.
+
+For the scalar contraction, let
+\begin{equation}
+Z_p=p^\mu L_{\mu\rho}L^\rho{}_{\nu}p^\nu
+=-\frac{\alpha^2u^2}{N^2}+\frac{\beta^2v^2}{A^2}.
+\end{equation}
+The background scalar is $\mathcal R_0=S^2-L_{\mu\nu}L^{\mu\nu}$.
+At each bending degree, direct expansion gives
+\begin{align}
+\mathcal R_0&=6\beta(\alpha+\beta),\\
+\mathcal R_1&=-2SF+2L_{\mu\nu}F^{\mu\nu},\\
+\mathcal R_2&=F^2-F_{\mu\nu}F^{\mu\nu}+r_s,\\
+r_s&=2S\ell_p-2Z_p-s\mathcal R_0
+=\frac{6\beta^2u^2}{N^2}
+-\frac{2\beta(2\alpha+\beta)v^2}{A^2}.
+\label{eq:rSlope}
+\end{align}
+For example, the coefficient of $u^2/N^2$ in $r_s$ is
+$-2S\alpha+2\alpha^2+6\beta(\alpha+\beta)=6\beta^2$.
+
+\subsection{Separate linear bending, quadratic Hessians, and quadratic slopes}
+After forming $G=R-\gamma R/2$, the linear tensor is
+\begin{align}
+G^{\mathrm b}_{(1)\mu\nu}={}&-SF_{\mu\nu}-FL_{\mu\nu}
++L_{\mu\rho}F^\rho{}_{\nu}+F_{\mu\rho}L^\rho{}_{\nu}\notag\\
+&+\bar q_{\mu\nu}(SF-L_{\rho\sigma}F^{\rho\sigma}).
+\label{eq:Glinear-bending}
+\end{align}
+The quadratic part divides into two explicitly known tensors:
+\begin{align}
+\mathsf H_{\mu\nu}
+&=FF_{\mu\nu}-F_{\mu\rho}F^\rho{}_{\nu}
+-\tfrac12\bar q_{\mu\nu}(F^2-F_{\rho\sigma}F^{\rho\sigma}),\label{eq:Htensor}\\
+\mathsf V_{\mu\nu}
+&=SE_{\mu\nu}+dL_{\mu\nu}
+-L_{\mu\rho}E^\rho{}_{\nu}-E_{\mu\rho}L^\rho{}_{\nu}
++(Lp)_\mu(Lp)_\nu\notag\\
+&\quad-\tfrac12\bar q_{\mu\nu}r_s
+-\tfrac12p_\mu p_\nu\mathcal R_0.
+\label{eq:Vtensor}
+\end{align}
+This separation is algebraic: $\mathsf H$ contains two Hessians and
+$\mathsf V$ contains two slopes multiplying background curvature coefficients.
+There is no missing $pF$ term at this order; such a term does not occur in
+$K=L-F+E$ or in the inverse correction at a fixed evaluation point.
+
+\subsection{List the Hessian contractions once}
+Set
+\begin{equation}
+U=F_{00},\quad w_i=F_{0i},\quad M_{ij}=F_{ij},\quad
+M=\delta^{ij}M_{ij},\quad \mathcal I=M^2-M_{ij}M_{ij}.
+\label{eq:UM}
+\end{equation}
+These are shorthand for the explicit derivatives in \eqref{eq:Fcomponents},
+not new independent fields. The needed contractions are
+\begin{align}
+F&=-\frac{U}{N^2}+\frac{M}{A^2},\\
+F_{0\rho}F^\rho{}_0&=-\frac{U^2}{N^2}+\frac{w_iw_i}{A^2},\\
+F_{0\rho}F^\rho{}_i&=-\frac{Uw_i}{N^2}+\frac{w_jM_{ji}}{A^2},\\
+F_{i\rho}F^\rho{}_j&=-\frac{w_iw_j}{N^2}+\frac{M_{ik}M_{kj}}{A^2},\\
+F_{\rho\sigma}F^{\rho\sigma}
+&=\frac{U^2}{N^4}-\frac{2w_iw_i}{N^2A^2}+\frac{M_{ij}M_{ij}}{A^4},\\
+F^2-F_{\rho\sigma}F^{\rho\sigma}
+&=-\frac{2UM}{N^2A^2}+\frac{2w_iw_i}{N^2A^2}+\frac{\mathcal I}{A^4}.
+\label{eq:Fcontractions}
+\end{align}
+The factor two in the time-space contraction comes from the 0i and i0
+components. The minus sign comes from raising one time index.
+
+\subsection{Reduce the linear bending terms}
+For 00, \eqref{eq:Glinear-bending} becomes
+\begin{align}
+G^{\mathrm b}_{(1)00}
+&=-3\beta U-3N^2\beta\left(-\frac U{N^2}+\frac M{A^2}\right)
++\frac{N^2\beta M}{A^2}
+=-\frac{2N^2\beta M}{A^2}.
+\end{align}
+For 0i, only three coefficients multiply $w_i$:
+\begin{equation}
+G^{\mathrm b}_{(1)0i}=(-S+\alpha+\beta)w_i=-2\beta w_i.
+\end{equation}
+For ij, collect the $M_{ij}$ and diagonal pieces separately:
+\begin{equation}
+G^{\mathrm b}_{(1)ij}
+=(\alpha+\beta)(M\delta_{ij}-M_{ij})
+-\frac{2A^2\beta U}{N^2}\delta_{ij}.
+\end{equation}
+
+\subsection{Reduce all quadratic Hessian terms}
+The cancellation in the 00 component is worth displaying:
+\begin{align}
+\mathsf H_{00}
+&=\left(-\frac U{N^2}+\frac M{A^2}\right)U
+-\left(-\frac{U^2}{N^2}+\frac{w^2}{A^2}\right)\notag\\
+&\quad+\frac{N^2}{2}
+\left(-\frac{2UM}{N^2A^2}+\frac{2w^2}{N^2A^2}+\frac{\mathcal I}{A^4}\right)\\
+&=\frac{N^2}{2A^4}\mathcal I.
+\end{align}
+All terms involving $U$ or $w^2$ cancel. The other components are
+\begin{align}
+\mathsf H_{0i}
+&=\left(-\frac U{N^2}+\frac M{A^2}\right)w_i
+-\left(-\frac{Uw_i}{N^2}+\frac{w_jM_{ji}}{A^2}\right)
+=\frac{Mw_i-M_{ij}w_j}{A^2},\\
+\mathsf H_{ij}
+&=\frac{MM_{ij}-M_{ik}M_{kj}-\tfrac12\delta_{ij}\mathcal I}{A^2}\notag\\
+&\quad+\frac{w_iw_j-UM_{ij}+\delta_{ij}(UM-w^2)}{N^2}.
+\label{eq:Hcomponents}
+\end{align}
+
+\subsection{Reduce all quadratic slope terms}
+Use
+\begin{equation}
+E_{00}=2\alpha u^2+\frac{N^2\alpha s}{2},\quad
+E_{0i}=(\alpha+\beta)uv_i,\quad
+E_{ij}=2\beta v_iv_j-\frac{A^2\beta s}{2}\delta_{ij}.
+\end{equation}
+For the momentum component, \eqref{eq:Vtensor} has coefficient
+\begin{align}
+\mathsf V_{0i}
+&=\left[2\beta(\alpha+\beta)+\alpha\beta
+-3\beta(\alpha+\beta)\right]uv_i
+=-\beta^2uv_i.
+\end{align}
+For 00, the unsubstituted expression is
+\begin{equation}
+\mathsf V_{00}=(S-2\alpha)E_{00}-N^2\alpha d
++\alpha^2u^2+\frac{N^2}{2}r_s-\frac{u^2}{2}\mathcal R_0.
+\end{equation}
+After substituting $d,r_s$, its $u^2$ coefficient is
+\begin{equation}
+\tfrac32\alpha(-\alpha+3\beta)
+-\tfrac12\alpha(-\alpha+3\beta)+\alpha^2+3\beta^2
+-3\beta(\alpha+\beta)=0.
+\end{equation}
+Its $N^2v^2/A^2$ coefficient is
+\begin{equation}
+\tfrac12\alpha(-\alpha+3\beta)
++\tfrac12\alpha(\alpha+\beta)-\beta(2\alpha+\beta)=-\beta^2.
+\end{equation}
+For ij, use
+\begin{align}
+\mathsf V_{ij}
+&=(S-2\beta)E_{ij}
++\left(\beta^2-\tfrac12\mathcal R_0\right)v_iv_j
++A^2\left(\beta d-\tfrac12r_s\right)\delta_{ij}.
+\end{align}
+The $v_iv_j$ coefficient is
+$2\beta(\alpha+\beta)+\beta^2-3\beta(\alpha+\beta)=-\alpha\beta$.
+The remaining diagonal coefficient reduces to
+$\alpha\beta v^2-A^2\beta^2u^2/N^2$. Thus
+\begin{equation}\boxed{\begin{aligned}
+\mathsf V_{00}&=-\frac{N^2\beta^2}{A^2}v^2,\\
+\mathsf V_{0i}&=-\beta^2uv_i,\\
+\mathsf V_{ij}&=-\alpha\beta v_iv_j
++\left(\alpha\beta v^2-\frac{A^2\beta^2}{N^2}u^2\right)\delta_{ij}.
+\end{aligned}}\end{equation}
+
+\subsection{Add the background, linear, and quadratic pieces}
+The background Gauss tensor is
+$G^{\mathrm b}_{(0)00}=3N^2\beta^2$,
+$G^{\mathrm b}_{(0)0i}=0$,
+$G^{\mathrm b}_{(0)ij}=-A^2(2\alpha\beta+\beta^2)\delta_{ij}$.
+Adding the pieces just derived gives
+\begin{equation}\boxed{
+G^{\mathrm b}_{00}=3N^2\beta^2-\frac{2N^2\beta}{A^2}M
++\frac{N^2}{2A^4}\mathcal I-\frac{N^2\beta^2}{A^2}v^2.}
+\label{eq:Gb00}\end{equation}
+\begin{equation}\boxed{
+G^{\mathrm b}_{0i}=-2\beta w_i+\frac{Mw_i-M_{ij}w_j}{A^2}-\beta^2uv_i.}
+\label{eq:Gb0i}\end{equation}
+\begin{equation}\boxed{\begin{aligned}
+G^{\mathrm b}_{ij}={}&-A^2(2\alpha\beta+\beta^2)\delta_{ij}
++(\alpha+\beta)(M\delta_{ij}-M_{ij})
+-\frac{2A^2\beta U}{N^2}\delta_{ij}\\
+&+\frac{MM_{ij}-M_{ik}M_{kj}-\tfrac12\delta_{ij}\mathcal I}{A^2}\\
+&+\frac{w_iw_j-UM_{ij}+\delta_{ij}(UM-w^2)}{N^2}\\
+&-\alpha\beta v_iv_j
++\left(\alpha\beta v^2-\frac{A^2\beta^2u^2}{N^2}\right)\delta_{ij}.
+\end{aligned}}\label{eq:Gbij}\end{equation}
+The evaluation prescription still matters: use $y=\ph$ and expand by
+\eqref{eq:Taylor-rule}. The order labels used inside this step classify
+explicit slopes and Hessians before that final Taylor expansion.
+
+\section{Assemble the three junction equations}\label{sec:assembled}
+We can now combine the previously separate tensors, rather than leaving a
+formal subtraction to be done later. Define
+\begin{equation}
+\mathcal J^{\mathrm b}_{\mu\nu}:=G^{\mathrm b}_{\mu\nu}
+-\frac{\Q^{\mathrm b}_{\mu\nu}}{r_c},\qquad
+\delta\mathcal J^h_{\mu\nu}:=\delta G^h_{\mu\nu}
+-\frac{\delta\Q^h_{\mu\nu}}{r_c}.
+\end{equation}
+For this step use the flat nDGP bulk background of Step~\ref{sec:background}.
+The general-background replacement for $G^{\mathrm b}$ is Step~\ref{sec:intrinsic}.
+
+\subsection{First rewrite the extrinsic terms in the same Hessian variables}
+Equations~\eqref{eq:Q00}--\eqref{eq:Qij} become
+\begin{align}
+\Q^{\mathrm b}_{00}
+&=3N^2\beta-\frac{N^2}{A^2}M
+-\frac\beta2\left(\frac{N^2v^2}{A^2}+3u^2\right),\\
+\Q^{\mathrm b}_{0i}&=-w_i-2\beta uv_i,\\
+\Q^{\mathrm b}_{ij}
+&=-A^2(\alpha+2\beta)\delta_{ij}-M_{ij}
++\left(M-\frac{A^2U}{N^2}\right)\delta_{ij}\notag\\
+&\quad-(\alpha+\beta)v_iv_j
++\left[\frac\alpha2v^2+\frac{A^2}{N^2}
+\left(\frac\alpha2-\beta\right)u^2\right]\delta_{ij}.
+\label{eq:Q-UM}
+\end{align}
+For example, $-U-N^2F=-N^2M/A^2$, so this rewriting has not imposed a
+quasi-static approximation or dropped $\dot\ph$ terms.
+
+\subsection{00: group terms by background, Hessian, and slopes}
+The background coefficient is $3N^2(\beta^2-\beta/r_c)$.
+The linear $M$ coefficient is $N^2(-2\beta+1/r_c)/A^2$.
+Subtracting the quadratic $\Q$ terms changes the $v^2$ coefficient and adds
+a term proportional to $u^2$. The result is
+\begin{equation}\boxed{\begin{aligned}
+\mathcal J^{\mathrm b}_{00}={}&3N^2\left(\beta^2-\frac\beta{r_c}\right)
++\frac{N^2}{A^2}\left(\frac1{r_c}-2\beta\right)M
++\frac{N^2}{2A^4}\mathcal I\\
+&+\frac{N^2}{A^2}\left(-\beta^2+\frac{\beta}{2r_c}\right)v^2
++\frac{3\beta}{2r_c}u^2.
+\end{aligned}}\label{eq:J00}\end{equation}
+
+\subsection{0i: show the two modified coefficients}
+Direct subtraction gives
+\begin{align}
+\mathcal J^{\mathrm b}_{0i}
+&=-2\beta w_i+\frac{Mw_i-M_{ij}w_j}{A^2}-\beta^2uv_i
++\frac{w_i+2\beta uv_i}{r_c}.
+\end{align}
+Therefore
+\begin{equation}\boxed{
+\mathcal J^{\mathrm b}_{0i}
+=\left(\frac1{r_c}-2\beta\right)w_i
++\frac{Mw_i-M_{ij}w_j}{A^2}
++\left(\frac{2\beta}{r_c}-\beta^2\right)uv_i.}
+\label{eq:J0i}\end{equation}
+This is an especially short comparison target for the notebook, provided
+the Taylor expansion of the evaluation point is also made.
+
+\subsection{ij: keep the trace and anisotropic structures visible}
+The coefficient of $M\delta_{ij}-M_{ij}$ becomes
+$\alpha+\beta-1/r_c$. The coefficient of $A^2U\delta_{ij}/N^2$ becomes
+$1/r_c-2\beta$. The quadratic Hessian tensor $\mathsf H_{ij}$ is unchanged
+because $\Q$ contains no product of two Hessians. Thus
+\begin{equation}\boxed{\begin{aligned}
+\mathcal J^{\mathrm b}_{ij}={}&-A^2\left[2\alpha\beta+\beta^2
+-\frac{\alpha+2\beta}{r_c}\right]\delta_{ij}\\
+&+\left(\alpha+\beta-\frac1{r_c}\right)(M\delta_{ij}-M_{ij})
++\frac{A^2}{N^2}\left(\frac1{r_c}-2\beta\right)U\delta_{ij}\\
+&+\mathsf H_{ij}
++\left[-\alpha\beta+\frac{\alpha+\beta}{r_c}\right]v_iv_j\\
+&+\left[\left(\alpha\beta-\frac{\alpha}{2r_c}\right)v^2
++\frac{A^2}{N^2}\left(-\beta^2+\frac\beta{r_c}
+-\frac{\alpha}{2r_c}\right)u^2\right]\delta_{ij}.
+\end{aligned}}\label{eq:Jij}\end{equation}
+Here the fully evaluated $\mathsf H_{ij}$ is \eqref{eq:Hcomponents}; it is
+given separately only to keep the boxed equation readable.
+
+\subsection{Add the independent metric sector and the source}
+At $y=0$, with $N=1$, $A=a$, the metric contributions are
+\begin{align}
+\delta\mathcal J^h_{00}
+&=\frac{2\lap\Psi}{a^2c^2}-\frac{6H\dot\Psi}{c^4}
+-\frac{6\beta_0\Phi-3\Psi'}{r_cc^2},\label{eq:Jmetric00}\\
+\delta\mathcal J^h_{0i}
+&=\frac{2\partial_i(\dot\Psi+H\Phi)}{c^3}
+-\frac{\lap B_i}{2c^3}-\frac{a^2(2\dot H+3H^2)B_i}{c^5}\notag\\
+&\quad-\frac{a^2}{r_cc^3}
+\left[\frac12B_i'-(\alpha_0+2\beta_0)B_i\right],\label{eq:Jmetric0i}\\
+\delta\mathcal J^h_{ij}
+&=\delta G^h_{ij}
+-\frac{a^2}{r_cc^2}
+\left[2(\alpha_0+2\beta_0)\Psi+2\Psi'-\Phi'\right]\delta_{ij},
+\label{eq:Jmetricij}
+\end{align}
+where \eqref{eq:Ghij} supplies every term of $\delta G^h_{ij}$.
+The final three equations are
+\begin{equation}\boxed{\begin{aligned}
+\keep{\pb{\mathcal J^{\mathrm b}_{00}}}+\delta\mathcal J^h_{00}
+&=\frac{8\pi G_4}{c^4}T_{00},\\
+\keep{\pb{\mathcal J^{\mathrm b}_{0i}}}+\delta\mathcal J^h_{0i}
+&=\frac{8\pi G_4}{c^4}T_{0i},\\
+\keep{\pb{\mathcal J^{\mathrm b}_{ij}}}+\delta\mathcal J^h_{ij}
+&=\frac{8\pi G_4}{c^4}T_{ij}.
+\end{aligned}}\label{eq:final}\end{equation}
+The braces mean Taylor-expand to total bending degree two as in
+Step~\ref{sec:taylor}; they are not an additional spatial or time approximation.
+The error is $\err$ from \eqref{eq:err}.
+
+For convenience, the substitution dictionary is
+\begin{align}
+u&=\dot\ph/c,&v_i&=\ph_{,i},\\
+U&=(\ddot\ph-J\dot\ph)/c^2,&
+w_i&=(\dot\ph_{,i}-\mathcal H\ph_{,i})/c,\\
+M_{ij}&=\ph_{,ij}-\frac{A^2\mathcal H\dot\ph}{N^2c^2}\delta_{ij},&
+M&=\lap\ph-\frac{3A^2\mathcal H\dot\ph}{N^2c^2},\\
+\mathcal I&=M^2-M_{ij}M_{ij}.&&
+\end{align}
+To work with background-subtracted equations, subtract
+$\bar{\mathcal J}_{\mu\nu}=8\pi G_4\bar T_{\mu\nu}/c^4$ on both sides of
+\eqref{eq:final}. No matter model was required for the geometric calculation.
+For a perfect fluid one may use
+$T_{\mu\nu}=(\rho+P_{\rm m}/c^2)U_\mu U_\nu+P_{\rm m}\gamma_{\mu\nu}$,
+$U^\mu U_\mu=-c^2$, lowering with $\gamma$. Its own expansion must obey the
+chosen ordering.
+
+\section{Take the spatial curl without discarding scalar products}\label{sec:curl}
+The identity
+\begin{equation}
+\bm\nabla\times(f\bm\nabla g)
+=\bm\nabla f\times\bm\nabla g
+\end{equation}
+shows why a vector built from scalar fields need not have zero curl.
+Starting from the fixed-reference result \eqref{eq:Q0fixed},
+\begin{equation}
+\bm\Q^{\mathrm b}_0
+=\frac1c\bm\nabla(H\ph-\dot\ph)
++\frac{\dot\beta_0}{2c}\bm\nabla(\ph^2)
+-\frac{2\beta_0}{c}\dot\ph\bm\nabla\ph.
+\end{equation}
+The first two terms are gradients because the background coefficients depend
+only on time. The third gives
+\begin{equation}\boxed{
+\bm\nabla\times\bm\Q^{\mathrm b}_0
+=-\frac{2\beta_0}{c}\bm\nabla\dot\ph\times\bm\nabla\ph.}
+\label{eq:curlQ}\end{equation}
+For a concrete local example, set $\ph=\lambda(tx_1+t^2x_2)$ in arbitrary
+consistent coordinate units. Then
+\begin{equation}
+\bm\nabla\ph=\lambda(t,t^2,0),\qquad
+\bm\nabla\dot\ph=\lambda(1,2t,0),\qquad
+\bm\nabla\dot\ph\times\bm\nabla\ph=\lambda^2(0,0,-t^2).
+\end{equation}
+It is nonzero despite $\ph$ being a scalar. A single separated field
+$\ph=D(t)f(\bm x)$ is a special case in which these two gradients are parallel.
+
+For the Einstein term, insert the dictionary below \eqref{eq:final} into
+\eqref{eq:Gb0i} to find
+\begin{align}
+G^{\mathrm b}_{0i}={}&-\frac{2\beta}{c}(\dot\ph_{,i}-\mathcal H\ph_{,i})\notag\\
+&+\frac{(\lap\ph)(\dot\ph_{,i}-\mathcal H\ph_{,i})
+-\ph_{,ij}(\dot\ph_{,j}-\mathcal H\ph_{,j})}{A^2c}\notag\\
+&-\frac{2\mathcal H\dot\ph}{N^2c^3}
+(\dot\ph_{,i}-\mathcal H\ph_{,i})
+-\frac{\beta^2}{c}\dot\ph\ph_{,i}.
+\label{eq:Gb0iderivatives}
+\end{align}
+Products on the second line also need not be gradients. Taylor-expand the
+evaluation point before taking the curl if using fixed-reference variables.
+
+For the metric sector define $\bm\omega_B=\bm\nabla\times\bm B$.
+The curl of \eqref{eq:Jmetric0i} is
+\begin{align}
+\bm\nabla\times\delta\bm{\mathcal J}^h_0
+={}&-\frac{\lap\bm\omega_B}{2c^3}
+-\frac{a^2(2\dot H+3H^2)}{c^5}\bm\omega_B\notag\\
+&-\frac{a^2}{r_cc^3}
+\left[\frac12\bm\omega_B'-(\alpha_0+2\beta_0)\bm\omega_B\right].
+\end{align}
+Add the curl of the bending tensor in \eqref{eq:J0i} and equate the result
+to $8\pi G_4\bm\nabla\times\bm T_0/c^4$. This is the spatial curl of the
+covariant component equation in the chosen graph coordinates.
+
+\subsection{Relate this coordinate vector to the previous PF convention}
+On the reference surface, the convention $g_{0i}=-a\mathcal B_i/c^3$ is
+related to the one here by $\mathcal B_i=-aB_i$. If a bulk definition
+$\mathcal B_i=-AB_i$ is adopted, its normal derivative obeys
+\begin{equation}
+B_i'=-\frac{\mathcal B_i'}A+\frac\beta A\mathcal B_i.
+\end{equation}
+That bulk continuation is a definition, not a dynamical equation.
+More importantly, the graph's induced metric is
+\begin{equation}
+\gamma_{0i}=\frac{a^2B_i}{c^3}+\frac{\dot\ph\ph_{,i}}c+\err,
+\qquad
+\gamma_{ij}\supset\ph_{,i}\ph_{,j}.
+\end{equation}
+The induced time-space and spatial bending terms can contain vector and
+tensor parts. A physical Poisson-gauge PF vector requires decomposing or
+transforming the complete induced metric. The curl of $B_i$ alone is not
+automatically that complete vector at quadratic bending order.
+
+\section{Impose a post-Friedmann ordering only after the geometry}\label{sec:pf}
+The amplitude truncation has now been carried out. To turn it into a PF
+approximation, powers of $c$ must be assigned consistently to $\ph$, $r_c$,
+background normal derivatives, and perturbative normal derivatives.
+The PF weak-field expansion\cite{Milillo} is distinct from the
+parameterized post-Friedmann phenomenology also called PPF.
+
+For the metric sector alone, discarding $c^{-4}$ and higher terms in
+\eqref{eq:Gh00}--\eqref{eq:Ghij} is straightforward:
+\begin{align}
+\delta G^h_{00}&\to\frac{2\lap\Psi}{a^2c^2},\\
+\delta G^h_{0i}&\to\frac{2\partial_i(\dot\Psi+H\Phi)}{c^3}
+-\frac{\lap B_i}{2c^3},\\
+\delta G^h_{ij}&\to
+\frac{\partial_i\partial_j(\Psi-\Phi)+\delta_{ij}\lap(\Phi-\Psi)}{c^2}.
+\end{align}
+The bending sector requires an extra choice. If $\ph=\ord(c^{-2})$ with
+fixed spatial derivatives and length scales, then $p_ip_j=\ord(c^{-4})$.
+Keeping it at leading scalar order would be inconsistent with that assignment.
+
+A different cosmological assignment keeps $Hr_c/c$ fixed and takes
+\begin{equation}
+r_c=\ord(c),\qquad \alpha,\beta=\ord(c^{-1}),\qquad
+\frac{\ph}{r_c}=\ord(c^{-2}),\qquad\ph=\ord(c^{-1}).
+\end{equation}
+With time and spatial derivatives fixed, it then follows that
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Structure & Order in this assignment\\
+\midrule
+$\ph L_{\mu\nu}$ & $c^{-2}$\\
+$p_ip_j$ & $c^{-2}$\\
+$p_0p_i=\dot\ph\ph_{,i}/c$ & $c^{-3}$\\
+$p_0p_0$ & $c^{-4}$\\
+$\beta\dot\ph\ph_{,i}/(cr_c)$ in $\Q_{0i}/r_c$ & $c^{-5}$\\
+$(\lap\ph)\dot\ph_{,i}/(a^2c)$ in $G_{0i}$ & $c^{-3}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+This explains an otherwise easy confusion: the curl in \eqref{eq:curlQ}
+is generally nonzero, but its contribution to the junction can be beyond
+leading PF vector order, while other quadratic bending terms survive.
+In this assignment the retained part of \eqref{eq:Gb0iderivatives} is
+\begin{align}
+G^{\mathrm b}_{0i}={}&-\frac{2\beta_0}{c}(\dot\ph_{,i}-H\ph_{,i})\notag\\
+&+\frac{(\lap\ph)(\dot\ph_{,i}-H\ph_{,i})
+-\ph_{,ij}(\dot\ph_{,j}-H\ph_{,j})}{a^2c}
++\ord(c^{-5}),
+\end{align}
+within the bending-amplitude sector retained here. This last remainder does
+not certify the orders of the mixed or higher-amplitude terms excluded from
+the outset.
+
+\subsection{What the junction equation does not determine on its own}
+The quantities $\Phi'$, $\Psi'$, and $B_i'$ remain in the explicitly evaluated
+equations. A bulk solution and its boundary/regularity conditions are needed
+to eliminate them. The significance of that bulk information is central to
+the DGP perturbation calculation\cite{KoyamaSilva}.
+One also needs a matter model, an expansion history, a justification for
+dropping $h\ph$ while retaining selected $\ph^2$ terms, and any gauge change
+required for physical brane potentials.
+
+The supplied Gaussian-normal scalar/vector bulk ansatz is therefore a
+geometric starting point, not a guarantee of a complete nonlinear bulk
+solution. Additional scalar shear or tensor terms may be needed when the
+bulk equations are imposed. Likewise, a dimensionless scalar used in the
+usual quasi-static nDGP equations cannot be identified with a signed multiple
+of $\ph/r_c$ without matching definitions and gauge transformations.
+
+\section{Perform limiting checks before using the result}\label{sec:checks}
+\subsection{Flat Cartesian bulk}
+Set $A=N=1$, so $\alpha=\beta=\mathcal H=J=0$. The exact embedding formula
+reduces to
+\begin{equation}
+K_{\mu\nu}=-\frac{\ph_{,\mu\nu}}{\sqrt{1+\partial\ph\cdot\partial\ph}}
+=-\ph_{,\mu\nu}+\ord(\ph^3).
+\end{equation}
+There is no quadratic term in $K_{\mu\nu}$. Accordingly,
+\begin{equation}
+\Q_{\mu\nu}=-\ph_{,\mu\nu}+\eta_{\mu\nu}\Box\ph+\ord(\ph^3).
+\end{equation}
+However the Einstein tensor does have a quadratic term:
+\begin{equation}
+G^{(2)}_{\mu\nu}=(\Box\ph)\ph_{,\mu\nu}
+-\ph_{,\mu\rho}\ph_{,\nu}{}^\rho
+-\frac12\eta_{\mu\nu}
+[(\Box\ph)^2-\ph_{,\rho\sigma}\ph^{,\rho\sigma}].
+\end{equation}
+It is exactly the Hessian tensor in \eqref{eq:Htensor}.
+This provides a check on both the sign and the order of the bending terms.
+
+\subsection{Constant displacement}
+For $\ph=\ph_*$ constant, every slope and Hessian vanishes, but the background
+must still be evaluated at $y=\ph_*$:
+\begin{equation}
+\gamma_{\mu\nu}=q_{\mu\nu}(x,\ph_*),\qquad
+K_{\mu\nu}=\tfrac12q'_{\mu\nu}(x,\ph_*).
+\end{equation}
+The fixed-reference Taylor terms reproduce this result. Setting them to zero
+would instead incorrectly replace the displaced background by the original
+reference slice.
+
+\subsection{Homogeneous but time-dependent displacement}
+Let $\ph=\ph(t)$ in the flat bulk background. The induced spatial scale factor
+is $a_\Sigma(t)=A(t,\ph(t))$, and $\gamma_{0i}=0$. A homogeneous FLRW metric
+with any lapse has the covariant component
+\begin{equation}
+G_{00}=\frac3{c^2}\left(\frac{\dot a_\Sigma}{a_\Sigma}\right)^2
+=\frac3{c^2}(\mathcal H+\beta\dot\ph)^2.
+\end{equation}
+Check \eqref{eq:Gb00} directly: $v_i=0$ and
+\begin{equation}
+M_{ij}=-\frac{A^2\mathcal H\dot\ph}{N^2c^2}\delta_{ij},\qquad
+M=-\frac{3A^2\mathcal H\dot\ph}{N^2c^2},\qquad
+\mathcal I=\frac{6A^4\mathcal H^2\dot\ph^2}{N^4c^4}.
+\end{equation}
+Substitution gives
+\begin{equation}
+G^{\mathrm b}_{00}=3N^2\beta^2
++\frac{6\beta\mathcal H\dot\ph}{c^2}
++\frac{3\mathcal H^2\dot\ph^2}{N^2c^4}
+=\frac3{c^2}(\mathcal H+\beta\dot\ph)^2,
+\end{equation}
+using $\mathcal H^2/(N^2c^2)=\beta^2$. This tests the time dependence and
+the moving evaluation point together.
+
+\subsection{Checks used in preparing this version}
+The component contractions are checked symbolically with arbitrary
+background coefficients, slopes, and symmetric Hessian entries. The new
+assembled junction components are also compared directly with $G-\Q/r_c$.
+The linear metric connection formulas and the fixed-reference Taylor
+expressions are checked independently against the defining differentiation
+and series operations. The earlier independent comparison of intrinsic
+curvature against Gauss is retained as a reproducible benchmark in the
+appendix. These are checks of the geometric algebra, not of bulk dynamical
+closure or of a chosen physical PF scaling.
+
+\appendix
+\section{A Mathematica comparison workflow}\label{app:code}
+The following code uses $x^0$ as the first coordinate. For the explicit
+benchmark only, set $c=1$, so $x^0=t$. It implements the same two-parameter
+truncation and avoids inverting a large perturbative matrix exactly.
+The code is provided for comparison with your notebook; Mathematica itself
+was not executed here.
+
+\par\medskip
+\noindent\begin{minipage}{\linewidth}
+\subsection{Retain the requested amplitudes and invert perturbatively}
+\begin{lstlisting}
+Clear[eps, lam, keep, invSeries, chr, curvature];
+keep[expr_] := Expand[
+  Normal@Series[expr /. eps -> 0, {lam, 0, 2}]
+  + eps*(D[expr, eps] /. {eps -> 0, lam -> 0})
+];
+invSeries[met_] := Module[{g0, g1, g2, gh, j0},
+  g0 = met /. {eps -> 0, lam -> 0};
+  g1 = D[met, lam] /. {eps -> 0, lam -> 0};
+  g2 = D[met, {lam, 2}]/2 /. {eps -> 0, lam -> 0};
+  gh = D[met, eps] /. {eps -> 0, lam -> 0};
+  j0 = Simplify[Inverse[g0]];
+  j0 - lam*j0.g1.j0
+  + lam^2*(j0.g1.j0.g1.j0 - j0.g2.j0)
+  - eps*j0.gh.j0
+];
+\end{lstlisting}
+\end{minipage}
+\par\medskip
+Here $\epsilon$ multiplies all bulk perturbations and $\lambda$ multiplies
+the geometric displacement before differentiation. The inverse includes the
+quadratic $g_1^2$ term, which is essential in Steps~\ref{sec:trace} and
+\ref{sec:intrinsic}.
+
+\par\medskip
+\noindent\begin{minipage}{\linewidth}
+\subsection{Construct Christoffel, Ricci, and Einstein tensors}
+Array positions 1 through 4 correspond to indices 0 through 3.
+\begin{lstlisting}
+chr[met_, vars_] := Module[{dim, inv},
+  dim = Length[vars]; inv = invSeries[met];
+  Table[keep[Sum[inv[[r, s]]/2 *
+    (D[met[[s, n]], vars[[m]]]
+    + D[met[[s, m]], vars[[n]]]
+    - D[met[[m, n]], vars[[s]]]), {s, dim}]],
+    {r, dim}, {m, dim}, {n, dim}]
+];
+curvature[met_, vars_] := Module[{dim, ch, inv, ric, scal},
+  dim = Length[vars]; ch = chr[met, vars];
+  inv = invSeries[met];
+  ric = Table[keep[Sum[
+    D[ch[[r, m, n]], vars[[r]]]
+    - D[ch[[r, m, r]], vars[[n]]]
+    + Sum[ch[[r, r, s]]*ch[[s, m, n]]
+      - ch[[r, n, s]]*ch[[s, m, r]], {s, dim}],
+    {r, dim}]], {m, dim}, {n, dim}];
+  scal = keep[Tr[inv.ric]];
+  {ric, Map[keep, ric - met*scal/2, {2}], scal}
+];
+\end{lstlisting}
+\end{minipage}
+\par\medskip
+Truncating between products is safe because all retained powers are
+nonnegative and coordinate differentiation does not change amplitude degree.
+It is not safe to set $\lambda=0$ before taking derivatives needed to extract
+its coefficients.
+
+\par\medskip
+\noindent\begin{minipage}{\linewidth}
+\subsection{Build a nontrivial bent-brane benchmark}
+Use a normal-branch Minkowski bulk written in FLRW Gaussian-normal
+coordinates, with $a(t)=(1+t)^2$:
+\begin{lstlisting}
+Clear[x0, x1, x2, x3, y];
+x4 = {x0, x1, x2, x3}; x5 = Append[x4, y];
+scale = (1 + x0)^2 - 2*(1 + x0)*y;
+lapse = 1 - y/(1 + x0);
+met5 = DiagonalMatrix[{-lapse^2, scale^2, scale^2, scale^2, 1}];
+f = 1 + 2*x0 + 3*x1 - x2 + 2*x3 + x0^2
+  + 2*x0*x1 - 3*x0*x2 + x1^2 + 2*x1*x2
+  + 3*x2^2 - x3^2;
+bend = lam*f;
+embed = Append[x4, bend];
+tan = Table[D[embed[[aa]], x4[[mu]]], {aa, 5}, {mu, 4}];
+p = Table[D[bend, x4[[mu]]], {mu, 4}];
+nraw = Append[-p, 1];
+inv5 = Inverse[met5];
+ch5 = chr[met5, x5];
+ncov = Map[keep, (nraw/Sqrt[nraw.inv5.nraw]) /. y -> bend];
+g4 = Map[keep, (Transpose[tan].met5.tan) /. y -> bend, {2}];
+\end{lstlisting}
+\end{minipage}
+\par\medskip
+The bulk connection was calculated before pulling back. The induced metric
+is pulled back before its intrinsic coordinate derivatives are taken.
+
+\par\medskip
+\noindent\begin{minipage}{\linewidth}
+\subsection{Calculate extrinsic curvature independently and compare}
+\begin{lstlisting}
+k4 = Table[keep[-Sum[ncov[[aa]] *
+  (D[embed[[aa]], x4[[mu]], x4[[nu]]]
+   + Sum[(ch5[[aa, bb, dd]] /. y -> bend)
+     *tan[[bb, mu]]*tan[[dd, nu]], {bb, 5}, {dd, 5}]),
+  {aa, 5}]], {mu, 4}, {nu, 4}];
+inv4 = invSeries[g4];
+ktrace = keep[Tr[inv4.k4]];
+q4 = Map[keep, k4 - g4*ktrace, {2}];
+gGauss = Map[keep,
+  ktrace*k4 - k4.inv4.k4
+  - g4*(ktrace^2 - Tr[inv4.k4.inv4.k4])/2, {2}];
+gDirect = curvature[g4, x4][[2]];
+(* Substitute the point only AFTER all coordinate derivatives. *)
+checkAtOrigin = Simplify[
+  Map[keep, gDirect - gGauss, {2}] /. Thread[x4 -> 0]
+];
+(* Expected: a 4 by 4 zero matrix through lam^2. *)
+\end{lstlisting}
+\end{minipage}
+\par\medskip
+This tests all 16 components at orders $\lambda^0$, $\lambda^1$, and
+$\lambda^2$. That 48-coefficient comparison was performed independently in
+Python/SymPy for the original derivation. For the metric sector, add
+$\epsilon h$ to the bulk ansatz and compare the $\epsilon$ coefficient with
+Step~\ref{sec:linearG}; do not apply the flat-bulk Gauss expression to that
+perturbed sector unless its bulk-curvature projection is also included.
+
+\subsection{A practical order of comparison}
+Compare in this sequence so a mismatch has a small possible source:
+\begin{enumerate}[leftmargin=*]
+\item $n_An^A=1$, $n_Ae^A_\mu=0$, and the induced inverse identity.
+\item $K_{00}$, $K_{0i}$, and $K_{ij}$ before taking a trace.
+\item $K$ with the induced inverse, then $\Q_{\mu\nu}$.
+\item Fixed-reference and moving-brane versions after the same Taylor expansion.
+\item Intrinsic $G$ from direct differentiation versus pure-bending Gauss.
+\item The assembled $\mathcal J_{\mu\nu}$ before any PF truncation or curl.
+\end{enumerate}
+Keep index positions the same. For example, $G_{0i}$ and $G^0{}_i$ differ by
+background-times-shift terms, so comparing them directly can mimic a sign
+or missing-term error.
+
+\begin{thebibliography}{9}
+\bibitem{KoyamaSilva}
+K.~Koyama and F.~P.~Silva,
+``Non-linear interactions in a cosmological background in the DGP braneworld,''
+\emph{Phys. Rev. D} \textbf{75}, 084040 (2007).
+\href{https://arxiv.org/abs/hep-th/0702169}{arXiv:hep-th/0702169};
+\href{https://doi.org/10.1103/PhysRevD.75.084040}{doi:10.1103/PhysRevD.75.084040}.
+Used for the background/junction conventions and bulk-closure context.
+
+\bibitem{Milillo}
+I.~Milillo, D.~Bertacca, M.~Bruni and A.~Maselli,
+``The missing link: a nonlinear post-Friedmann framework for small and large scales,''
+\emph{Phys. Rev. D} \textbf{92}, 023519 (2015).
+\href{https://arxiv.org/abs/1502.02985}{arXiv:1502.02985};
+\href{https://doi.org/10.1103/PhysRevD.92.023519}{doi:10.1103/PhysRevD.92.023519}.
+Used to distinguish the PF weak-field ordering from bending-amplitude order.
+\end{thebibliography}
+\end{document}

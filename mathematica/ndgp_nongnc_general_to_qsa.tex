@@ -1,0 +1,564 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,bm}
+\usepackage[margin=22mm]{geometry}
+\usepackage{microtype,booktabs,enumitem,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\lap}{\nabla^2}
+\newcommand{\Ical}{\mathcal{I}}
+\newcommand{\Qcal}{\mathcal{Q}}
+\newcommand{\Ncal}{\mathcal{N}}
+
+\title{nDGP Israel Junction Equations in Non-Gaussian Coordinates\\[4pt]
+\large From General Bulk Warp Factors to the Quasi-Static Approximation}
+\author{Derived from \texttt{ndgp\_nongnc.nb}}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This document presents the step-by-step analytical expressions extracted from the \texttt{xAct/xCoba} Mathematica notebook \texttt{ndgp\_nongnc.nb}, working in non-Gaussian (straight-brane) coordinates obtained via the gauge transformation $y \to y - r_c \varphi(x^\mu)$. In this gauge the brane sits at fixed coordinate location $y = 0$, while the dimensionless brane-bending field $\varphi(x^\mu)$ enters the bulk metric through the off-diagonal mixing $g_{\mu y} = r_c \partial_\mu \varphi$ and the quadratic four-dimensional correction $\Delta g_{\mu\nu} = r_c^2 (\partial_\mu\varphi)(\partial_\nu\varphi)$. We retain terms up to linear order in the metric perturbations $\mathcal{O}(\epsilon_g)$ and quadratic order in the brane-bending mode $\mathcal{O}(\epsilon_\phi^2)$, dropping mixed $\mathcal{O}(\epsilon_g\epsilon_\phi)$ cross terms. We proceed in three stages:
+\begin{enumerate}[noitemsep,topsep=2pt]
+    \item \textbf{Most general results} on $y=0$ for arbitrary bulk warp factors $A(t,y)$ and $N(t,y)$;
+    \item \textbf{5D Minkowski bulk specialization} onto the normal-branch DGP (nDGP) cosmological background;
+    \item \textbf{Sub-horizon Quasi-Static Approximation (QSA)} for the modified Poisson, slip, and trace equations.
+\end{enumerate}
+\end{abstract}
+
+\tableofcontents
+
+%=============================================================================
+\section{Non-Gaussian Coordinates and Gauge Setup}\label{sec:setup}
+%=============================================================================
+
+\subsection{Gauge transformation \texorpdfstring{$y \to y - r_c \varphi$}{y -> y - r\_c varphi} and 5D bulk metric}
+Use bulk coordinates $X^A = (x^0, x^1, x^2, x^3, y)$ with $x^0 = c t$ and signature $(-,+,+,+,+)$. Starting from the Gaussian-normal bulk line element $\dd s_5^2 = q_{\mu\nu}(x,y_{\mathrm{GN}})\,\dd x^\mu \dd x^\nu + \dd y_{\mathrm{GN}}^2$ in which the bent brane lies at $y_{\mathrm{GN}} = \epsilon_\phi r_c \varphi(x^\mu)$, we apply the coordinate (gauge) transformation
+\begin{equation}
+    y = y_{\mathrm{GN}} - \epsilon_\phi r_c \varphi(x^\mu)
+    \quad \Longleftrightarrow \quad
+    \dd y_{\mathrm{GN}} = \dd y + \epsilon_\phi r_c \partial_\mu \varphi\,\dd x^\mu.
+\end{equation}
+In the new non-Gaussian coordinates $(x^\mu, y)$, the brane is straightened to the fixed hypersurface $\Sigma: y = 0$, and the 5D bulk metric $g_{AB}$ has components
+\begin{align}
+    g_{00} &= -N^2(x^0,y)\left(1 + \frac{2\epsilon_g \Phi}{c^2}\right) + \epsilon_\phi^2 r_c^2 (\partial_0 \varphi)^2, \\
+    g_{0i} &= \epsilon_g A^2(x^0,y)\frac{B_i}{c^3} + \epsilon_\phi^2 r_c^2 (\partial_0 \varphi)(\partial_i \varphi), \\
+    g_{ij} &= A^2(x^0,y)\left(1 - \frac{2\epsilon_g \Psi}{c^2}\right)\delta_{ij} + \epsilon_\phi^2 r_c^2 (\partial_i \varphi)(\partial_j \varphi), \\
+    g_{0y} &= \epsilon_\phi r_c \partial_0 \varphi, \qquad
+    g_{iy} = \epsilon_\phi r_c \partial_i \varphi, \qquad
+    g_{yy} = 1.
+\end{align}
+Truncating consistently to linear order in $\epsilon_g$ and quadratic order in $\epsilon_\phi$ (with $\mathcal{O}(\epsilon_g\epsilon_\phi)$ omitted), the inverse bulk metric $g^{AB}$ is
+\begin{align}
+    g^{00} &= -\frac{1}{N^2}\left(1 - \frac{2\epsilon_g\Phi}{c^2}\right), \qquad
+    g^{0i} = \epsilon_g \frac{B^i}{N^2 c^3}, \qquad
+    g^{ij} = \frac{1}{A^2}\left(1 + \frac{2\epsilon_g\Psi}{c^2}\right)\delta^{ij}, \\
+    g^{0y} &= -\epsilon_\phi \frac{r_c \partial_0\varphi}{N^2}, \qquad
+    g^{iy} = \epsilon_\phi \frac{r_c \partial^i\varphi}{A^2}, \qquad
+    g^{yy} = 1 + \epsilon_\phi^2 r_c^2 \left[ \frac{(\partial_k\varphi)^2}{A^2} - \frac{(\partial_0\varphi)^2}{N^2} \right].
+\end{align}
+
+\subsection{Normal vector, projector, and notation dictionary}
+Because the brane hypersurface $\Sigma: y = 0$ is straight, its unnormalized normal 1-form is simply $m_A = \partial_A y = (0,0,0,0,1)$, with norm
+\begin{equation}
+    \Ncal \equiv \sqrt{g^{AB} m_A m_B} = \sqrt{g^{yy}}
+    \simeq 1 + \frac{\epsilon_\phi^2 r_c^2}{2}\left[ \frac{(\partial_k\varphi)^2}{A^2} - \frac{(\partial_0\varphi)^2}{N^2} \right].
+\end{equation}
+The unit covariant normal $n_A = m_A/\Ncal$ and contravariant normal $n^A = g^{AB} n_B$ are therefore
+\begin{align}
+    n_0 &= 0, & n_i &= 0, & n_y &= \Ncal^{-1} \simeq 1 - \frac{\epsilon_\phi^2 r_c^2}{2}\left[ \frac{(\partial_k\varphi)^2}{A^2} - \frac{(\partial_0\varphi)^2}{N^2} \right], \\
+    n^0 &= -\epsilon_\phi \frac{r_c \partial_0\varphi}{N^2}, & n^i &= \epsilon_\phi \frac{r_c \partial^i\varphi}{A^2}, & n^y &= \Ncal \simeq 1 + \frac{\epsilon_\phi^2 r_c^2}{2}\left[ \frac{(\partial_k\varphi)^2}{A^2} - \frac{(\partial_0\varphi)^2}{N^2} \right].
+\end{align}
+The mixed projection tensor is $P_A{}^B = \delta_A{}^B - n_A n^B$, the bulk extrinsic curvature is $\tilde{K}_{AB} = P_A{}^C P_B{}^D \nabla_C n_D$, and the tangent basis of the $y=0$ brane is $e^A_\mu = \delta^A_\mu$. On the brane $y=0$ we adopt cosmic time gauge:
+\begin{equation}
+    N(x^0,0) = 1, \qquad \partial_0 N(x^0,0) = 0, \qquad A(x^0,0) = a(t).
+\end{equation}
+
+To match both standard cosmological notation and the subscript notation exported by Mathematica (\texttt{ndgp\_nongnc\_mathematica\_export.tex}), we recall:
+\begin{align}
+    \partial_0 &= \frac{1}{c}\partial_t, \qquad
+    \varphi_0 \equiv \partial_0\varphi = \frac{\dot{\varphi}}{c}, \qquad
+    \varphi_{00} \equiv \partial_0^2\varphi = \frac{\ddot{\varphi}}{c^2}, \qquad
+    \varphi_{0i} \equiv \partial_0\partial_i\varphi = \frac{\dot{\varphi}_{,i}}{c}, \\
+    \varphi_i &\equiv \partial_i\varphi, \qquad
+    \varphi_{ij} \equiv \partial_i\partial_j\varphi, \qquad
+    \lap \equiv \delta^{kl}\partial_k\partial_l, \\
+    A_0 &\equiv \partial_0 A\big|_{y=0} = \frac{\dot{a}}{c}, \qquad
+    A_{00} \equiv \partial_0^2 A\big|_{y=0} = \frac{\ddot{a}}{c^2}, \qquad
+    A_y \equiv \partial_y A\big|_{y=0}, \qquad
+    N_y \equiv \partial_y N\big|_{y=0}.
+\end{align}
+
+In what follows, every tensor $T$ on the brane is decomposed by perturbative order as
+\begin{equation}
+    T = T^{(\mathrm{bg})} + \epsilon_g\,T^{(\epsilon_g)} + \epsilon_\phi\,T^{(\epsilon_\phi)} + \epsilon_\phi^2\,T^{(\epsilon_\phi^2)}.
+\end{equation}
+
+%=============================================================================
+\section{Stage 1: Most General Results on the Brane (Arbitrary \texorpdfstring{$A, N$}{A, N})}\label{sec:general}
+%=============================================================================
+
+Because pulling back to the straight brane evaluates $A(x^0,y)$ and $N(x^0,y)$ directly at $y=0$, no Taylor expansion in undifferentiated powers of $\varphi$ occurs. Every $\varphi$-dependent term involves at least one spacetime derivative of $\varphi$.
+
+\subsection{Induced brane metric \texorpdfstring{$\gamma_{\mu\nu}$}{gamma\_{mu nu}}}
+Pulling back $g_{AB}$ along $e^A_\mu = \delta^A_\mu$ at $y=0$ yields $\gamma_{\mu\nu} = g_{\mu\nu}|_{y=0}$. Notice that the linear bending contribution vanishes identically ($\gamma^{(\epsilon_\phi)}_{\mu\nu} = 0$):
+\begin{align}
+    \gamma_{00} &= \underbrace{-1}_{\mathrm{bg}} \;\underbrace{-\;\frac{2\Phi}{c^2}}_{\epsilon_g} \;+\; \underbrace{0}_{\epsilon_\phi} \;+\; \underbrace{r_c^2 \varphi_0^2}_{\epsilon_\phi^2}, \\
+    \gamma_{0i} &= \underbrace{0}_{\mathrm{bg}} \;+\; \underbrace{\frac{a^2 B_i}{c^3}}_{\epsilon_g} \;+\; \underbrace{0}_{\epsilon_\phi} \;+\; \underbrace{r_c^2 \varphi_0 \varphi_i}_{\epsilon_\phi^2}, \\
+    \gamma_{ij} &= \underbrace{a^2\delta_{ij}}_{\mathrm{bg}} \;\underbrace{-\;\frac{2a^2\Psi}{c^2}\delta_{ij}}_{\epsilon_g} \;+\; \underbrace{0}_{\epsilon_\phi} \;+\; \underbrace{r_c^2 \varphi_i \varphi_j}_{\epsilon_\phi^2}.
+\end{align}
+Componentwise (as in \texttt{ndgp\_nongnc\_mathematica\_export.tex}), $\gamma_{11} = a^2 - \frac{2a^2\Psi}{c^2} + r_c^2\varphi_1^2$ and $\gamma_{12} = r_c^2\varphi_1\varphi_2$.
+
+\subsection{Extrinsic curvature \texorpdfstring{$K_{\mu\nu}$}{K\_{mu nu}} and its trace \texorpdfstring{$K$}{K}}
+For general warp-factor derivatives $A_0, A_{00}, A_y, N_y$ at $y=0$, the extrinsic curvature components are:
+
+\paragraph{Time-time component $K_{00}$:}
+\begin{align}
+    K_{00}^{(\mathrm{bg})} &= -N_y, \\
+    K_{00}^{(\epsilon_g)} &= -\frac{2 N_y \Phi + \Phi_y}{c^2}, \\
+    K_{00}^{(\epsilon_\phi)} &= -r_c \varphi_{00}, \\
+    K_{00}^{(\epsilon_\phi^2)} &= \frac{1}{2} r_c^2 N_y \left[ \varphi_0^2 - \frac{(\partial_k\varphi)^2}{a^2} \right]
+    = \frac{1}{2} r_c^2 N_y \left( \varphi_0^2 - \frac{\varphi_1^2 + \varphi_2^2 + \varphi_3^2}{a^2} \right).
+\end{align}
+
+\paragraph{Time-space component $K_{0i}$:}
+\begin{align}
+    K_{0i}^{(\mathrm{bg})} &= 0, \\
+    K_{0i}^{(\epsilon_g)} &= \frac{1}{2c^3}\left( a^2 B_{i,y} + 2 a A_y B_i \right), \\
+    K_{0i}^{(\epsilon_\phi)} &= r_c\left( \frac{A_0}{a}\varphi_i - \varphi_{0i} \right), \\
+    K_{0i}^{(\epsilon_\phi^2)} &= 0.
+\end{align}
+
+\paragraph{Space-space components $K_{ij}$ (and explicit $K_{11}, K_{12}$):}
+\begin{align}
+    K_{ij}^{(\mathrm{bg})} &= a A_y \delta_{ij}, \\
+    K_{ij}^{(\epsilon_g)} &= -\frac{a}{c^2}\left( a \Psi_y + 2 A_y \Psi \right)\delta_{ij}, \\
+    K_{ij}^{(\epsilon_\phi)} &= r_c\left( a A_0 \varphi_0 \delta_{ij} - \varphi_{ij} \right), \\
+    K_{ij}^{(\epsilon_\phi^2)} &= \frac{1}{2} r_c^2 a A_y \left[ \frac{(\partial_k\varphi)^2}{a^2} - \varphi_0^2 \right]\delta_{ij}.
+\end{align}
+In particular, for the diagonal $(1,1)$ and off-diagonal $(1,2)$ components:
+\begin{align}
+    K_{11}^{(\epsilon_\phi)} &= r_c(a A_0 \varphi_0 - \varphi_{11}), &
+    K_{11}^{(\epsilon_\phi^2)} &= \frac{r_c^2 A_y}{2}\left( -a\varphi_0^2 + \frac{\varphi_1^2+\varphi_2^2+\varphi_3^2}{a} \right), \notag\\
+    K_{12}^{(\epsilon_\phi)} &= -r_c \varphi_{12}, &
+    K_{12}^{(\epsilon_\phi^2)} &= 0.
+\end{align}
+
+\paragraph{Trace $K = \gamma^{\mu\nu} K_{\mu\nu}$:}
+\begin{align}
+    K^{(\mathrm{bg})} &= N_y + \frac{3 A_y}{a}, \\
+    K^{(\epsilon_g)} &= \frac{\Phi_y - 3\Psi_y}{c^2}, \\
+    K^{(\epsilon_\phi)} &= r_c\left( \varphi_{00} + \frac{3 A_0}{a}\varphi_0 - \frac{\lap\varphi}{a^2} \right), \\
+    K^{(\epsilon_\phi^2)} &= \frac{1}{2} r_c^2 \left[ \left( N_y - \frac{3 A_y}{a} \right)\varphi_0^2 + \left( N_y + \frac{A_y}{a} \right)\frac{(\partial_k\varphi)^2}{a^2} \right].
+\end{align}
+
+\subsection{Intrinsic 4D Einstein tensor \texorpdfstring{$G^{(4)}_{\mu\nu}[\gamma]$}{G\^(4)\_{mu nu}[gamma]}}
+Because $\gamma^{(\epsilon_\phi)}_{\mu\nu} = 0$, the linear bending contribution to the intrinsic 4D Einstein tensor vanishes identically for all components:
+\begin{equation}
+    G^{(4,\epsilon_\phi)}_{\mu\nu} = 0.
+\end{equation}
+The non-vanishing orders are:
+
+\paragraph{Time-time component $G^{(4)}_{00}$:}
+\begin{align}
+    G_{00}^{(4,\mathrm{bg})} &= \frac{3 A_0^2}{a^2}, \\
+    G_{00}^{(4,\epsilon_g)} &= \frac{2}{a^2 c^2}\lap\Psi - \frac{6 A_0}{a c^2}\Psi_0 - \frac{2 A_0}{a c^3}\partial_k B_k, \\
+    G_{00}^{(4,\epsilon_\phi^2)} &= r_c^2 \left\{ -\frac{2 A_0^2}{a^4}(\partial_k\varphi)^2 - \frac{2 A_0}{a^3}\varphi_0 \lap\varphi + \frac{1}{2a^4}\left[ (\lap\varphi)^2 - (\partial_k\partial_l\varphi)^2 \right] \right\} \notag\\
+    &= \frac{r_c^2}{a^4}\Bigl[ -2 A_0^2(\varphi_1^2+\varphi_2^2+\varphi_3^2) - 2 a A_0 \varphi_0(\varphi_{11}+\varphi_{22}+\varphi_{33}) \notag\\
+    &\qquad\quad + \varphi_{11}\varphi_{22} + \varphi_{11}\varphi_{33} + \varphi_{22}\varphi_{33} - \varphi_{12}^2 - \varphi_{13}^2 - \varphi_{23}^2 \Bigr].
+\end{align}
+
+\paragraph{Time-space component $G^{(4)}_{0i}$:}
+\begin{align}
+    G_{0i}^{(4,\mathrm{bg})} &= 0, \\
+    G_{0i}^{(4,\epsilon_g)} &= \frac{2}{c^2}\left( \Psi_{0i} + \frac{A_0}{a}\Phi_i \right) + \frac{1}{2c^3}\left( \partial_i\partial_k B_k - \lap B_i \right) - \frac{A_0^2 + 2a A_{00}}{c^3} B_i, \\
+    G_{0i}^{(4,\epsilon_\phi^2)} &= \frac{r_c^2}{a^2}\left[ \lap\varphi\left(\varphi_{0i} - \frac{A_0}{a}\varphi_i\right) - \varphi_{ik}\left(\varphi_{0k} - \frac{A_0}{a}\varphi_k\right) \right]
+    - r_c^2 \varphi_0 \left[ \frac{2 A_0}{a}\varphi_{0i} + \frac{A_0^2 + 2 a A_{00}}{a^2}\varphi_i \right].
+\end{align}
+For $i=1$, expanding $\lap\varphi = \varphi_{11}+\varphi_{22}+\varphi_{33}$ cancels the $k=1$ term in $\varphi_{1k}(\varphi_{0k} - \frac{A_0}{a}\varphi_k)$, reproducing the exact Mathematica output:
+\begin{align}
+    G_{01}^{(4,\epsilon_\phi^2)} &= r_c^2\Biggl[ -\frac{2 A_{00} \varphi_0 \varphi_1}{a} - \frac{2 A_0 \varphi_0 \varphi_{01}}{a} - \frac{A_0^2 \varphi_0 \varphi_1}{a^2} + \frac{(\varphi_{22}+\varphi_{33})\left(\varphi_{01} - \frac{A_0}{a}\varphi_1\right)}{a^2} \notag\\
+    &\qquad\quad - \frac{\varphi_{12}\left(\varphi_{02} - \frac{A_0}{a}\varphi_2\right) + \varphi_{13}\left(\varphi_{03} - \frac{A_0}{a}\varphi_3\right)}{a^2} \Biggr].
+\end{align}
+
+\paragraph{Space-space components $G^{(4)}_{ij}$ (covariant form and explicit $G^{(4)}_{11}, G^{(4)}_{12}$):}
+Using the 3D Cayley--Hamilton identity for the Hessian $\varphi_{ij}$, all spatial components combine into the single 3D tensor expression
+\begin{align}
+    G_{ij}^{(4,\mathrm{bg})} &= -\left( A_0^2 + 2 a A_{00} \right)\delta_{ij}, \\
+    G_{ij}^{(4,\epsilon_g)} &= \Biggl[ \frac{2(A_0^2 + 2a A_{00})}{c^2}(\Phi + \Psi) + \frac{2a A_0}{c^2}(\Phi_0 + 3\Psi_0) + \frac{2a^2}{c^2}\Psi_{00} \notag\\
+    &\qquad + \frac{a}{c^3}\left(a\,\partial_k B_{k,0} + 3 A_0 \partial_k B_k\right) + \frac{1}{c^2}\lap(\Phi-\Psi) \Biggr]\delta_{ij} \notag\\
+    &\quad - \frac{1}{c^2}\partial_i\partial_j(\Phi-\Psi) - \frac{a}{2c^3}\left[ a(B_{i,0j} + B_{j,0i}) + 3 A_0(B_{i,j} + B_{j,i}) \right], \\
+    G_{ij}^{(4,\epsilon_\phi^2)} &= \frac{r_c^2}{a^2}\left\{ (\lap\varphi)\varphi_{ij} - \varphi_{ik}\varphi_{jk} - \frac{1}{2}\delta_{ij}\left[ (\lap\varphi)^2 - (\partial_k\partial_l\varphi)^2 \right] \right\} \notag\\
+    &\quad + r_c^2\left[ -\left(\varphi_{00} + \frac{A_0}{a}\varphi_0\right)\varphi_{ij} + \varphi_{0i}\varphi_{0j} - \frac{A_0}{a}(\varphi_{0i}\varphi_j + \varphi_i\varphi_{0j}) - \left(\frac{A_0^2}{a^2} + \frac{3 A_{00}}{a}\right)\varphi_i\varphi_j \right] \notag\\
+    &\quad + r_c^2\delta_{ij}\Biggl[ \left(\varphi_{00} + \frac{A_0}{a}\varphi_0\right)\lap\varphi - (\partial_k\varphi_0)^2 + \frac{2 A_0}{a}\varphi_{0k}\varphi_k + \frac{A_{00}}{a}(\partial_k\varphi)^2 \notag\\
+    &\qquad\qquad\quad - (A_0^2 + 2a A_{00})\varphi_0^2 - 2 a A_0 \varphi_0 \varphi_{00} \Biggr].
+\end{align}
+Evaluating for $(i,j)=(1,1)$ and $(i,j)=(1,2)$ gives the explicit Mathematica outputs:
+\begin{align}
+    G_{11}^{(4,\epsilon_\phi^2)} &= r_c^2\Biggl[ -(A_0^2 + 2a A_{00})\varphi_0^2 - 2a A_0 \varphi_0 \varphi_{00} + \left(\varphi_{00} + \frac{A_0}{a}\varphi_0\right)(\varphi_{22}+\varphi_{33}) - (\varphi_{02}^2 + \varphi_{03}^2) \notag\\
+    &\qquad\quad + \frac{2 A_0}{a}(\varphi_{02}\varphi_2 + \varphi_{03}\varphi_3) - \left(\frac{A_0^2}{a^2} + \frac{2 A_{00}}{a}\right)\varphi_1^2 + \frac{A_{00}}{a}(\varphi_2^2 + \varphi_3^2) + \frac{\varphi_{23}^2 - \varphi_{22}\varphi_{33}}{a^2} \Biggr], \\
+    G_{12}^{(4,\epsilon_\phi^2)} &= r_c^2\Biggl[ -\left(\varphi_{00} + \frac{A_0}{a}\varphi_0\right)\varphi_{12} + \varphi_{01}\varphi_{02} - \frac{A_0}{a}(\varphi_{01}\varphi_2 + \varphi_{02}\varphi_1) \notag\\
+    &\qquad\quad - \left(\frac{A_0^2}{a^2} + \frac{3 A_{00}}{a}\right)\varphi_1\varphi_2 + \frac{\varphi_{12}\varphi_{33} - \varphi_{13}\varphi_{23}}{a^2} \Biggr].
+\end{align}
+
+\subsection{General Israel junction tensor \texorpdfstring{$\Ical_{\mu\nu} \equiv G^{(4)}_{\mu\nu} - \frac{1}{r_c}(K_{\mu\nu} - \gamma_{\mu\nu}K)$}{I\_{mu nu}}}
+Combining $G^{(4)}_{\mu\nu}$ with the extrinsic junction tensor $\Qcal_{\mu\nu} = K_{\mu\nu} - \gamma_{\mu\nu}K$, notice that the factor of $1/r_c$ in Israel's junction condition cancels the factor of $r_c$ in $K_{\mu\nu}^{(\epsilon_\phi)}$, making $\Ical_{\mu\nu}^{(\epsilon_\phi)}$ independent of $r_c$:
+
+\paragraph{General $00$ junction component $\Ical_{00}$:}
+\begin{align}
+    \Ical_{00}^{(\mathrm{bg})} &= 3\left( \frac{A_0^2}{a^2} - \frac{A_y}{a r_c} \right), \\
+    \Ical_{00}^{(\epsilon_g)} &= \frac{2}{a^2 c^2}\lap\Psi - \frac{6 A_0}{a c^2}\Psi_0 - \frac{2 A_0}{a c^3}\partial_k B_k - \frac{6 A_y}{a c^2 r_c}\Phi + \frac{3 \Psi_y}{c^2 r_c}, \\
+    \Ical_{00}^{(\epsilon_\phi)} &= \frac{\lap\varphi}{a^2} - \frac{3 A_0}{a}\varphi_0, \\
+    \Ical_{00}^{(\epsilon_\phi^2)} &= r_c^2 \left\{ -\frac{2 A_0^2}{a^4}(\partial_k\varphi)^2 - \frac{2 A_0}{a^3}\varphi_0 \lap\varphi + \frac{1}{2a^4}\left[ (\lap\varphi)^2 - (\partial_k\partial_l\varphi)^2 \right] \right\}
+    + \frac{r_c A_y}{2a}\left[ 9\varphi_0^2 - \frac{(\partial_k\varphi)^2}{a^2} \right].
+\end{align}
+
+\paragraph{General $0i$ junction component $\Ical_{0i}$:}
+\begin{align}
+    \Ical_{0i}^{(\mathrm{bg})} &= 0, \\
+    \Ical_{0i}^{(\epsilon_g)} &= \frac{2}{c^2}\left( \Psi_{0i} + \frac{A_0}{a}\Phi_i \right) + \frac{1}{2c^3}\left( \partial_i\partial_k B_k - \lap B_i \right) - \frac{A_0^2 + 2a A_{00}}{c^3} B_i \notag\\
+    &\quad + \frac{a}{2c^3 r_c}\left[ 2(2 A_y + a N_y)B_i - a B_{i,y} \right], \\
+    \Ical_{0i}^{(\epsilon_\phi)} &= \varphi_{0i} - \frac{A_0}{a}\varphi_i, \\
+    \Ical_{0i}^{(\epsilon_\phi^2)} &= G_{0i}^{(4,\epsilon_\phi^2)} + r_c\left( N_y + \frac{3 A_y}{a} \right)\varphi_0 \varphi_i.
+\end{align}
+
+\paragraph{General $ij$ junction components $\Ical_{ij}$ (and explicit $\Ical_{11}, \Ical_{12}$):}
+\begin{align}
+    \Ical_{ij}^{(\mathrm{bg})} &= \left( -A_0^2 - 2a A_{00} + \frac{2 a A_y + a^2 N_y}{r_c} \right)\delta_{ij}, \\
+    \Ical_{ij}^{(\epsilon_g)} &= G_{ij}^{(4,\epsilon_g)} + \frac{a}{c^2 r_c}\left[ a(\Phi_y - 2\Psi_y) - 2(2 A_y + a N_y)\Psi \right]\delta_{ij}, \\
+    \Ical_{ij}^{(\epsilon_\phi)} &= \left( a^2 \varphi_{00} + 2 a A_0 \varphi_0 - \lap\varphi \right)\delta_{ij} + \varphi_{ij}, \\
+    \Ical_{ij}^{(\epsilon_\phi^2)} &= G_{ij}^{(4,\epsilon_\phi^2)}
+    + r_c \left( N_y + \frac{3 A_y}{a} \right)\varphi_i \varphi_j
+    + \frac{1}{2} r_c a^2 \left[ \left( N_y - \frac{2 A_y}{a} \right)\varphi_0^2 + N_y \frac{(\partial_k\varphi)^2}{a^2} \right]\delta_{ij}.
+\end{align}
+In particular, for $(1,1)$ and $(1,2)$:
+\begin{align}
+    \Ical_{11}^{(\epsilon_\phi)} &= a^2 \varphi_{00} + 2 a A_0 \varphi_0 - \varphi_{22} - \varphi_{33}, \\
+    \Ical_{11}^{(\epsilon_\phi^2)} &= G_{11}^{(4,\epsilon_\phi^2)} + \frac{r_c}{2}\left[ a(a N_y - 2 A_y)\varphi_0^2 + \left(3 N_y + \frac{6 A_y}{a}\right)\varphi_1^2 + N_y(\varphi_2^2 + \varphi_3^2) \right], \\
+    \Ical_{12}^{(\epsilon_\phi)} &= \varphi_{12}, \\
+    \Ical_{12}^{(\epsilon_\phi^2)} &= G_{12}^{(4,\epsilon_\phi^2)} + r_c\left( N_y + \frac{3 A_y}{a} \right)\varphi_1 \varphi_2.
+\end{align}
+
+%=============================================================================
+\section{Stage 2: Specialization to the 5D Minkowski Bulk (nDGP Background)}\label{sec:ndgp-bg}
+%=============================================================================
+
+In the 5D Minkowski bulk of the DGP model, the background warp factors are linear in $y$:
+\begin{equation}
+    A(t,y) = a(t)\left(1 + \sigma \frac{H y}{c}\right), \qquad
+    N(t,y) = 1 + \sigma \frac{H}{c}\left(1 + \frac{\dot{H}}{H^2}\right)y,
+\end{equation}
+where $H = \dot{a}/a$ and $\sigma = -1$ selects the normal branch (nDGP). Evaluating their derivatives at $y=0$ gives the substitution rules (\texttt{dgpBulkBgRules} in \texttt{ndgp\_nongnc.nb}):
+\begin{equation}\boxed{
+    A_0 = \frac{a H}{c}, \qquad
+    A_{00} = \frac{a(H^2 + \dot{H})}{c^2}, \qquad
+    A_y = -\frac{a H}{c}, \qquad
+    N_y = -\frac{H + \dot{H}/H}{c}, \qquad
+    A_{yy} = N_{yy} = 0.}
+    \label{eq:dgp-bg-rules}
+\end{equation}
+Below we list the resulting nDGP tensors (matching \texttt{ndgp\_nongnc\_bg\_substituted\_export.tex}).
+
+\subsection{Extrinsic curvature \texorpdfstring{$K_{\mu\nu}$}{K\_{mu nu}} and trace \texorpdfstring{$K$}{K} on the nDGP background}
+\begin{align}
+    K_{00} &= \underbrace{\frac{H}{c}\left(1 + \frac{\dot{H}}{H^2}\right)}_{\mathrm{bg}}
+    \;+\; \epsilon_g \underbrace{\left[ \frac{2 H}{c^3}\left(1 + \frac{\dot{H}}{H^2}\right)\Phi - \frac{\Phi_y}{c^2} \right]}_{\epsilon_g}
+    \;-\; \epsilon_\phi \underbrace{r_c \varphi_{00}}_{\epsilon_\phi} \notag\\
+    &\quad +\; \epsilon_\phi^2 \underbrace{\frac{r_c^2 H}{2c}\left(1 + \frac{\dot{H}}{H^2}\right)\left[ \frac{(\partial_k\varphi)^2}{a^2} - \varphi_0^2 \right]}_{\epsilon_\phi^2}, \\
+    K_{0i} &= \epsilon_g \underbrace{\frac{a^2}{2c^3}\left( B_{i,y} - \frac{2H}{c}B_i \right)}_{\epsilon_g}
+    \;+\; \epsilon_\phi \underbrace{r_c\left( \frac{H}{c}\varphi_i - \varphi_{0i} \right)}_{\epsilon_\phi}, \\
+    K_{ij} &= \underbrace{-\frac{a^2 H}{c}\delta_{ij}}_{\mathrm{bg}}
+    \;+\; \epsilon_g \underbrace{\frac{a^2}{c^2}\left( \frac{2H}{c}\Psi - \Psi_y \right)\delta_{ij}}_{\epsilon_g}
+    \;+\; \epsilon_\phi \underbrace{r_c\left( \frac{a^2 H}{c}\varphi_0 \delta_{ij} - \varphi_{ij} \right)}_{\epsilon_\phi} \notag\\
+    &\quad +\; \epsilon_\phi^2 \underbrace{\frac{r_c^2 H}{2c}\left[ a^2\varphi_0^2 - (\partial_k\varphi)^2 \right]\delta_{ij}}_{\epsilon_\phi^2}, \\
+    K &= \underbrace{-\frac{H}{c}\left(4 + \frac{\dot{H}}{H^2}\right)}_{\mathrm{bg}}
+    \;+\; \epsilon_g \underbrace{\frac{\Phi_y - 3\Psi_y}{c^2}}_{\epsilon_g}
+    \;+\; \epsilon_\phi \underbrace{r_c\left( \varphi_{00} + \frac{3H}{c}\varphi_0 - \frac{\lap\varphi}{a^2} \right)}_{\epsilon_\phi} \notag\\
+    &\quad +\; \epsilon_\phi^2 \underbrace{\left[ \frac{r_c^2 H}{2c}\left(2 - \frac{\dot{H}}{H^2}\right)\varphi_0^2 - \frac{r_c^2 H}{2 a^2 c}\left(2 + \frac{\dot{H}}{H^2}\right)(\partial_k\varphi)^2 \right]}_{\epsilon_\phi^2}.
+\end{align}
+
+\subsection{Intrinsic 4D Einstein tensor \texorpdfstring{$G^{(4)}_{\mu\nu}$}{G\^(4)\_{mu nu}} on the nDGP background}
+Recall $G^{(4,\epsilon_\phi)}_{\mu\nu} = 0$. Substituting \eqref{eq:dgp-bg-rules} into the remaining orders yields:
+\begin{align}
+    G_{00}^{(4,\mathrm{bg})} &= \frac{3 H^2}{c^2}, \\
+    G_{00}^{(4,\epsilon_g)} &= \frac{2}{a^2 c^2}\lap\Psi - \frac{6 H}{c^3}\Psi_0 - \frac{2 H}{c^4}\partial_k B_k, \\
+    G_{00}^{(4,\epsilon_\phi^2)} &= r_c^2\left\{ -\frac{2 H^2}{a^2 c^2}(\partial_k\varphi)^2 - \frac{2 H}{a^2 c}\varphi_0 \lap\varphi + \frac{1}{2a^4}\left[ (\lap\varphi)^2 - (\partial_k\partial_l\varphi)^2 \right] \right\}, \\[6pt]
+    G_{0i}^{(4,\mathrm{bg})} &= 0, \\
+    G_{0i}^{(4,\epsilon_g)} &= \frac{2}{c^2}\left( \Psi_{0i} + \frac{H}{c}\Phi_i \right) + \frac{1}{2c^3}\left( \partial_i\partial_k B_k - \lap B_i \right) - \frac{a^2(3H^2 + 2\dot{H})}{c^5}B_i, \\
+    G_{0i}^{(4,\epsilon_\phi^2)} &= \frac{r_c^2}{a^2}\left[ \lap\varphi\left(\varphi_{0i} - \frac{H}{c}\varphi_i\right) - \varphi_{ik}\left(\varphi_{0k} - \frac{H}{c}\varphi_k\right) \right] - r_c^2 \varphi_0\left[ \frac{2H}{c}\varphi_{0i} + \frac{3H^2 + 2\dot{H}}{c^2}\varphi_i \right], \\[6pt]
+    G_{11}^{(4,\mathrm{bg})} &= -\frac{a^2(3H^2 + 2\dot{H})}{c^2}, \\
+    G_{11}^{(4,\epsilon_g)} &= \frac{2a^2(3H^2+2\dot{H})}{c^4}(\Phi+\Psi) + \frac{2a^2 H}{c^3}(\Phi_0 + 3\Psi_0) + \frac{2a^2}{c^2}\Psi_{00}
+    + \frac{a^2}{c^3}(B_{2,02} + B_{3,03}) \notag\\
+    &\quad + \frac{3a^2 H}{c^4}(B_{2,2} + B_{3,3}) + \frac{1}{c^2}(\Phi_{22} + \Phi_{33} - \Psi_{22} - \Psi_{33}), \\
+    G_{11}^{(4,\epsilon_\phi^2)} &= r_c^2\Biggl[ -\frac{a^2(3H^2+2\dot{H})}{c^2}\varphi_0^2 - \frac{2a^2 H}{c}\varphi_0\varphi_{00} + \left(\varphi_{00} + \frac{H}{c}\varphi_0\right)(\varphi_{22}+\varphi_{33}) - (\varphi_{02}^2 + \varphi_{03}^2) \notag\\
+    &\qquad\quad + \frac{2H}{c}(\varphi_{02}\varphi_2 + \varphi_{03}\varphi_3) - \frac{3H^2+2\dot{H}}{c^2}\varphi_1^2 + \frac{H^2+\dot{H}}{c^2}(\varphi_2^2 + \varphi_3^2) + \frac{\varphi_{23}^2 - \varphi_{22}\varphi_{33}}{a^2} \Biggr], \\[6pt]
+    G_{12}^{(4,\mathrm{bg})} &= 0, \\
+    G_{12}^{(4,\epsilon_g)} &= \frac{\Psi_{12} - \Phi_{12}}{c^2} - \frac{a^2}{2c^3}(B_{1,02} + B_{2,01}) - \frac{3a^2 H}{2c^4}(B_{1,2} + B_{2,1}), \\
+    G_{12}^{(4,\epsilon_\phi^2)} &= r_c^2\Biggl[ -\left(\varphi_{00} + \frac{H}{c}\varphi_0\right)\varphi_{12} + \varphi_{01}\varphi_{02} - \frac{H}{c}(\varphi_{01}\varphi_2 + \varphi_{02}\varphi_1) \notag\\
+    &\qquad\quad - \frac{4H^2+3\dot{H}}{c^2}\varphi_1\varphi_2 + \frac{\varphi_{12}\varphi_{33} - \varphi_{13}\varphi_{23}}{a^2} \Biggr].
+\end{align}
+
+\subsection{Full time-dependent nDGP Israel junction components \texorpdfstring{$\Ical_{\mu\nu}$}{I\_{mu nu}} and trace combination}
+
+\paragraph{1. The $00$ component ($\Ical_{00}$):}
+\begin{align}
+    \Ical_{00}^{(\mathrm{bg})} &= 3\left( \frac{H^2}{c^2} + \frac{H}{c\,r_c} \right), \\
+    \Ical_{00}^{(\epsilon_g)} &= \frac{2}{a^2 c^2}\lap\Psi - \frac{6 H}{c^3}\Psi_0 - \frac{2 H}{c^4}\partial_k B_k + \frac{6 H}{c^3 r_c}\Phi + \frac{3 \Psi_y}{c^2 r_c}, \\
+    \Ical_{00}^{(\epsilon_\phi)} &= \frac{\lap\varphi}{a^2} - \frac{3 H}{c}\varphi_0, \\
+    \Ical_{00}^{(\epsilon_\phi^2)} &= r_c^2\left\{ -\frac{2 H^2}{a^2 c^2}(\partial_k\varphi)^2 - \frac{2 H}{a^2 c}\varphi_0 \lap\varphi + \frac{1}{2a^4}\left[ (\lap\varphi)^2 - (\partial_k\partial_l\varphi)^2 \right] \right\}
+    + \frac{r_c H}{2c}\left[ -9\varphi_0^2 + \frac{(\partial_k\varphi)^2}{a^2} \right].
+\end{align}
+
+\paragraph{2. The $0i$ component ($\Ical_{0i}$):}
+\begin{align}
+    \Ical_{0i}^{(\mathrm{bg})} &= 0, \\
+    \Ical_{0i}^{(\epsilon_g)} &= \frac{2}{c^2}\left( \Psi_{0i} + \frac{H}{c}\Phi_i \right) + \frac{1}{2c^3}\left( \partial_i\partial_k B_k - \lap B_i \right)
+    - \frac{a^2(3H^2 + 2\dot{H})}{c^5}B_i \notag\\
+    &\quad - \frac{a^2}{2c^3 r_c}\left[ B_{i,y} + \frac{2H}{c}\left(3 + \frac{\dot{H}}{H^2}\right)B_i \right], \\
+    \Ical_{0i}^{(\epsilon_\phi)} &= \varphi_{0i} - \frac{H}{c}\varphi_i, \\
+    \Ical_{0i}^{(\epsilon_\phi^2)} &= \frac{r_c^2}{a^2}\left[ \lap\varphi\left(\varphi_{0i} - \frac{H}{c}\varphi_i\right) - \varphi_{ik}\left(\varphi_{0k} - \frac{H}{c}\varphi_k\right) \right] \notag\\
+    &\quad - r_c^2 \varphi_0\left[ \frac{2H}{c}\varphi_{0i} + \frac{3H^2+2\dot{H}}{c^2}\varphi_i \right]
+    - \frac{r_c H}{c}\left(4 + \frac{\dot{H}}{H^2}\right)\varphi_0 \varphi_i.
+\end{align}
+
+\paragraph{3. The $(1,1)$ and $(1,2)$ spatial components ($\Ical_{11}, \Ical_{12}$) and general $\Ical_{ij}$:}
+\begin{align}
+    \Ical_{11}^{(\mathrm{bg})} &= -a^2\left[ \frac{3H^2 + 2\dot{H}}{c^2} + \frac{H}{c\,r_c}\left(3 + \frac{\dot{H}}{H^2}\right) \right], \\
+    \Ical_{11}^{(\epsilon_g)} &= G_{11}^{(4,\epsilon_g)} + \frac{a^2}{c^2 r_c}\left[ \Phi_y - 2\Psi_y + \frac{2H}{c}\left(3 + \frac{\dot{H}}{H^2}\right)\Psi \right], \\
+    \Ical_{11}^{(\epsilon_\phi)} &= a^2 \varphi_{00} + \frac{2a^2 H}{c}\varphi_0 - \varphi_{22} - \varphi_{33}, \\
+    \Ical_{11}^{(\epsilon_\phi^2)} &= G_{11}^{(4,\epsilon_\phi^2)} + \frac{r_c H}{2c}\left[ a^2\left(1 - \frac{\dot{H}}{H^2}\right)\varphi_0^2 - 3\left(3 + \frac{\dot{H}}{H^2}\right)\varphi_1^2 - \left(1 + \frac{\dot{H}}{H^2}\right)(\varphi_2^2 + \varphi_3^2) \right], \\[6pt]
+    \Ical_{12}^{(\mathrm{bg})} &= 0, \\
+    \Ical_{12}^{(\epsilon_g)} &= G_{12}^{(4,\epsilon_g)} = \frac{\Psi_{12} - \Phi_{12}}{c^2} - \frac{a^2}{2c^3}(B_{1,02} + B_{2,01}) - \frac{3a^2 H}{2c^4}(B_{1,2} + B_{2,1}), \\
+    \Ical_{12}^{(\epsilon_\phi)} &= \varphi_{12}, \\
+    \Ical_{12}^{(\epsilon_\phi^2)} &= G_{12}^{(4,\epsilon_\phi^2)} - \frac{r_c H}{c}\left(4 + \frac{\dot{H}}{H^2}\right)\varphi_1\varphi_2.
+\end{align}
+In general 3D tensor index notation $(i,j)$, the bending contributions are
+\begin{align}
+    \Ical_{ij}^{(\epsilon_\phi)} &= \left( a^2\varphi_{00} + \frac{2a^2 H}{c}\varphi_0 - \lap\varphi \right)\delta_{ij} + \varphi_{ij}, \\
+    \Ical_{ij}^{(\epsilon_\phi^2)} &= G_{ij}^{(4,\epsilon_\phi^2)} - \frac{r_c H}{c}\left(4 + \frac{\dot{H}}{H^2}\right)\varphi_i\varphi_j + \frac{r_c H}{2c}\left[ a^2\left(1 - \frac{\dot{H}}{H^2}\right)\varphi_0^2 - \left(1 + \frac{\dot{H}}{H^2}\right)(\partial_k\varphi)^2 \right]\delta_{ij}.
+\end{align}
+
+\paragraph{4. The 4D trace combination $\Ical_{\mathrm{trace}} \equiv \frac{1}{a^2}\delta^{ij}\Ical_{ij} - \Ical_{00}$:}
+\begin{align}
+    \Ical_{\mathrm{trace}}^{(\mathrm{bg})} &= -3\left[ \frac{4H^2 + 2\dot{H}}{c^2} + \frac{H}{c\,r_c}\left(4 + \frac{\dot{H}}{H^2}\right) \right], \\
+    \Ical_{\mathrm{trace}}^{(\epsilon_g)} &= \frac{2}{a^2 c^2}\lap(\Phi - 2\Psi) + \frac{6 H}{c^3}(\Phi_0 + 4\Psi_0) + \frac{6}{c^2}\Psi_{00} + \frac{2}{c^3}\partial_k B_{k,0} + \frac{8 H}{c^4}\partial_k B_k \notag\\
+    &\quad + \frac{6(3H^2 + 2\dot{H})}{c^4}(\Phi + \Psi) + \frac{3}{c^2 r_c}(\Phi_y - 3\Psi_y) - \frac{6 H}{c^3 r_c}\Phi + \frac{6 H}{c^3 r_c}\left(3 + \frac{\dot{H}}{H^2}\right)\Psi, \\
+    \Ical_{\mathrm{trace}}^{(\epsilon_\phi)} &= 3\left( \varphi_{00} + \frac{3H}{c}\varphi_0 - \frac{\lap\varphi}{a^2} \right), \\
+    \Ical_{\mathrm{trace}}^{(\epsilon_\phi^2)} &= r_c^2\Biggl\{ -\frac{6H}{c}\varphi_0\varphi_{00} + \frac{4H}{a^2 c}\varphi_0\lap\varphi - \frac{3(3H^2+2\dot{H})}{c^2}\varphi_0^2 + \frac{2}{a^2}\varphi_{00}\lap\varphi + \frac{4H}{a^2 c}\varphi_{0k}\varphi_k \notag\\
+    &\qquad\quad - \frac{2}{a^2}(\partial_k\varphi_0)^2 + \frac{H^2}{a^2 c^2}(\partial_k\varphi)^2 - \frac{1}{a^4}\left[ (\lap\varphi)^2 - (\partial_k\partial_l\varphi)^2 \right] \Biggr\} \notag\\
+    &\quad + \frac{r_c H}{2c}\left[ 3\left(4 - \frac{\dot{H}}{H^2}\right)\varphi_0^2 - \left(12 + \frac{5\dot{H}}{H^2}\right)\frac{(\partial_k\varphi)^2}{a^2} \right].
+\end{align}
+
+%=============================================================================
+\section{Stage 3: The Quasi-Static Approximation (QSA)}\label{sec:qsa}
+%=============================================================================
+
+\subsection{Definition of the Quasi-Static filter (and why \texorpdfstring{$0i$}{0i} requires its own rule)}
+On sub-horizon scales ($k \gg aH/c$), the Quasi-Static Approximation (QSA) retains the leading spatial-derivative terms at each perturbative order:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+    \item \textbf{For the even-parity $00$, $ij$, and trace equations (\texttt{QuasiStatic} in \texttt{ndgp\_nongnc.nb}):}
+    Because the leading terms carry purely spatial derivatives ($\lap\Psi$, $\lap\varphi$, $\varphi_{ij}\varphi_{kl}$), we drop time derivatives of perturbations and vector shift modes:
+    \begin{equation}
+        \partial_0 \Phi,\, \partial_0 \Psi,\, \partial_0^2 \Psi \to 0, \qquad
+        \varphi_0,\, \varphi_{0i},\, \varphi_{00} \to 0, \qquad
+        B_i,\, \partial_\mu B_i,\, \partial_y B_i \to 0,
+    \end{equation}
+    and at order $\mathcal{O}(\epsilon_\phi^2)$ we keep the four-spatial-derivative Hessian products $(\partial_i\partial_j\varphi)^2 \sim (k/a)^4\varphi^2$ while dropping two-derivative Hubble-suppressed gradient squares $(H/c)^2(\partial_i\varphi)^2$ and $(H/c\,r_c)(\partial_i\varphi)^2$.
+    \item \textbf{Why the naive \texttt{QuasiStatic} rule killed $0i$, and the proper $0i$ QSA rule (\texttt{QuasiStatic0i}):}
+    In the original notebook, applying the scalar \texttt{QuasiStatic} rule above directly to $\Ical_{0i}$ set every term to zero because the $0i$ momentum constraint is odd under time reversal: every single term in $\Ical_{0i}$ involves either the gravitomagnetic shift $B_i$, a mixed time-space derivative ($\Psi_{0i}, \varphi_{0i}$), or a Hubble velocity factor ($\frac{H}{c}\Phi_i, \frac{H}{c}\varphi_i$). On sub-horizon scales ($k \gg aH/c$, or leading post-Friedmann order $\mathcal{O}(c^{-3})$), the QSA for $\Ical_{0i}$ instead consists of keeping the \emph{highest spatial derivatives} in each sector:
+    \begin{itemize}[noitemsep,topsep=2pt]
+        \item In $\Ical_{0i}^{(\epsilon_g)}$, retain the spatial derivatives $\partial_i\partial_k B_k - \lap B_i$, the bulk normal derivative $B_{i,y}/r_c$, and the scalar momentum source $\Psi_{0i} + \frac{H}{c}\Phi_i$, while dropping the undifferentiated Hubble-mass terms $\sim \frac{a^2 H^2}{c^5}B_i$ and $\sim \frac{a^2 H}{c^4 r_c}B_i$ (which are suppressed by $(aH/ck)^2 \ll 1$);
+        \item In $\Ical_{0i}^{(\epsilon_\phi^2)}$, retain the three-spatial-derivative Hessian-gradient terms $\frac{r_c^2}{a^2}\bigl[\lap\varphi(\varphi_{0i} - \frac{H}{c}\varphi_i) - \varphi_{ik}(\varphi_{0k} - \frac{H}{c}\varphi_k)\bigr] \sim (k/a)^3$ while dropping the one-spatial-derivative Hubble-suppressed terms $\propto \varphi_0 \varphi_{0i}$ and $\propto \varphi_0 \varphi_i$ (implemented by setting bare undifferentiated $B_i \to 0$ and the 0-spatial-derivative factor $\varphi_0 \to 0$).
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Quasi-Static Israel junction equations}
+
+\paragraph{1. QSA $00$ equation ($\Ical^{\mathrm{QS}}_{00}$):}
+\begin{align}
+    \Ical_{00}^{\mathrm{QS},(\mathrm{bg})} &= \frac{3 H (c + H r_c)}{c^2 r_c} = 3\left( \frac{H^2}{c^2} + \frac{H}{c\,r_c} \right), \\
+    \Ical_{00}^{\mathrm{QS},(\epsilon_g)} &= \frac{2}{a^2 c^2}\lap\Psi + \frac{3 \Psi_y}{c^2 r_c} + \frac{6 H}{c^3 r_c}\Phi, \\
+    \Ical_{00}^{\mathrm{QS},(\epsilon_\phi)} &= \frac{\lap\varphi}{a^2} = \frac{\varphi_{11} + \varphi_{22} + \varphi_{33}}{a^2}, \\
+    \Ical_{00}^{\mathrm{QS},(\epsilon_\phi^2)} &= \frac{r_c^2}{2a^4}\left[ (\lap\varphi)^2 - (\partial_i\partial_j\varphi)^2 \right]
+    = \frac{r_c^2}{a^4}\left( \varphi_{11}\varphi_{22} + \varphi_{11}\varphi_{33} + \varphi_{22}\varphi_{33} - \varphi_{12}^2 - \varphi_{13}^2 - \varphi_{23}^2 \right).
+\end{align}
+
+\paragraph{2. QSA $0i$ momentum / gravitomagnetic equation ($\Ical^{\mathrm{QS}}_{0i}$ and explicit $\Ical^{\mathrm{QS}}_{01}$):}
+In covariant 3D spatial index notation:
+\begin{align}
+    \Ical_{0i}^{\mathrm{QS},(\mathrm{bg})} &= 0, \\
+    \Ical_{0i}^{\mathrm{QS},(\epsilon_g)} &= \frac{2}{c^2}\left( \Psi_{0i} + \frac{H}{c}\Phi_i \right) + \frac{1}{2c^3}\left( \partial_i\partial_k B_k - \lap B_i \right) - \frac{a^2}{2c^3 r_c} B_{i,y}, \\
+    \Ical_{0i}^{\mathrm{QS},(\epsilon_\phi)} &= \varphi_{0i} - \frac{H}{c}\varphi_i = \frac{1}{c}\partial_i\left( \dot{\varphi} - H\varphi \right), \\
+    \Ical_{0i}^{\mathrm{QS},(\epsilon_\phi^2)} &= \frac{r_c^2}{a^2}\left[ \lap\varphi\left(\varphi_{0i} - \frac{H}{c}\varphi_i\right) - \varphi_{ik}\left(\varphi_{0k} - \frac{H}{c}\varphi_k\right) \right] \notag\\
+    &= \frac{r_c^2}{a^2 c}\left[ \lap\varphi\left(\dot{\varphi}_{,i} - H\varphi_{,i}\right) - \varphi_{,ik}\left(\dot{\varphi}_{,k} - H\varphi_{,k}\right) \right].
+\end{align}
+For $i=1$ (matching \texttt{QS\_Israel\_01} in \texttt{ndgp\_nongnc\_bg\_substituted\_export.tex}):
+\begin{align}
+    \Ical_{01}^{\mathrm{QS},(\epsilon_g)} &= \frac{2\Psi_{01}}{c^2} + \frac{2H\Phi_1}{c^3} + \frac{B_{2,12} + B_{3,13} - B_{1,22} - B_{1,33}}{2c^3} - \frac{a^2 B_{1,y}}{2c^3 r_c}, \\
+    \Ical_{01}^{\mathrm{QS},(\epsilon_\phi)} &= \varphi_{01} - \frac{H\varphi_1}{c}, \\
+    \Ical_{01}^{\mathrm{QS},(\epsilon_\phi^2)} &= \frac{r_c^2}{a^2}\left[ (\varphi_{22} + \varphi_{33})\left(\varphi_{01} - \frac{H}{c}\varphi_1\right) - \varphi_{12}\left(\varphi_{02} - \frac{H}{c}\varphi_2\right) - \varphi_{13}\left(\varphi_{03} - \frac{H}{c}\varphi_3\right) \right].
+\end{align}
+Note that while the linear bending term $\Ical_{0i}^{\mathrm{QS},(\epsilon_\phi)} = \frac{1}{c}\partial_i(\dot{\varphi}-H\varphi)$ is a pure spatial gradient (and thus drops out when taking the spatial curl $\bm{\nabla}\times$ to isolate the transverse gravitomagnetic vector potential $B_i$ with $\partial_k B_k = 0$), the quadratic bending term $\Ical_{0i}^{\mathrm{QS},(\epsilon_\phi^2)}$ has a non-vanishing curl whenever $\dot{\varphi}$ and $\varphi$ are not proportional, providing a direct geometric brane-bending source in the gravitomagnetic vector equation.
+
+\paragraph{3. QSA spatial equations ($\Ical^{\mathrm{QS}}_{11}, \Ical^{\mathrm{QS}}_{12}$, and covariant $\Ical^{\mathrm{QS}}_{ij}$):}
+For the diagonal $(1,1)$ component:
+\begin{align}
+    \Ical_{11}^{\mathrm{QS},(\mathrm{bg})} &= -\frac{a^2\left[ c(3H^2 + \dot{H}) + H(3H^2 + 2\dot{H})r_c \right]}{c^2 H r_c}, \\
+    \Ical_{11}^{\mathrm{QS},(\epsilon_g)} &= \frac{1}{c^2}(\Phi_{22} + \Phi_{33} - \Psi_{22} - \Psi_{33}) + \frac{a^2}{c^2 r_c}(\Phi_y - 2\Psi_y) \notag\\
+    &\quad + \frac{2a^2(3H^2+2\dot{H})}{c^4}(\Phi + \Psi) + \frac{2a^2(3H^2+\dot{H})}{c^3 H r_c}\Psi, \\
+    \Ical_{11}^{\mathrm{QS},(\epsilon_\phi)} &= -\varphi_{22} - \varphi_{33}, \\
+    \Ical_{11}^{\mathrm{QS},(\epsilon_\phi^2)} &= \frac{r_c^2(\varphi_{23}^2 - \varphi_{22}\varphi_{33})}{a^2}.
+\end{align}
+For the off-diagonal $(1,2)$ component:
+\begin{align}
+    \Ical_{12}^{\mathrm{QS},(\mathrm{bg})} &= 0, \\
+    \Ical_{12}^{\mathrm{QS},(\epsilon_g)} &= \frac{\Psi_{12} - \Phi_{12}}{c^2}, \\
+    \Ical_{12}^{\mathrm{QS},(\epsilon_\phi)} &= \varphi_{12}, \\
+    \Ical_{12}^{\mathrm{QS},(\epsilon_\phi^2)} &= \frac{r_c^2(\varphi_{12}\varphi_{33} - \varphi_{13}\varphi_{23})}{a^2}.
+\end{align}
+In covariant 3D spatial index notation $(i,j)$, these combine into:
+\begin{equation}\boxed{
+    \Ical_{ij}^{\mathrm{QS},(\epsilon_\phi)} = \varphi_{ij} - \delta_{ij}\lap\varphi, \qquad
+    \Ical_{ij}^{\mathrm{QS},(\epsilon_\phi^2)} = \frac{r_c^2}{a^2}\left\{ (\lap\varphi)\varphi_{ij} - \varphi_{ik}\varphi_{jk} - \frac{1}{2}\delta_{ij}\left[ (\lap\varphi)^2 - (\partial_k\partial_l\varphi)^2 \right] \right\}.}
+\end{equation}
+In the strict sub-horizon limit $k \gg aH/c$ (where $\partial_i\partial_j(\Phi-\Psi)/c^2$ dominates over background-curvature terms in $\Ical_{ij}^{\mathrm{QS},(\epsilon_g)}$), the trace-free part of the spatial junction equation $\Ical_{ij}^{\mathrm{QS}} = 0$ directly yields the non-linear anisotropic stress / gravitational slip relation on the brane:
+\begin{equation}
+    \left(\partial_i\partial_j - \frac{1}{3}\delta_{ij}\lap\right)\left(\frac{\Psi - \Phi}{c^2} + \varphi\right)
+    + \frac{r_c^2}{a^2}\left(\delta_i^k \delta_j^l - \frac{1}{3}\delta_{ij}\delta^{kl}\right)\left[ (\lap\varphi)\varphi_{kl} - \varphi_{km}\varphi_{lm} \right] = 0.
+\end{equation}
+
+\paragraph{4. QSA trace combination ($\Ical^{\mathrm{QS}}_{\mathrm{trace}} \equiv \frac{1}{a^2}\delta^{ij}\Ical^{\mathrm{QS}}_{ij} - \Ical^{\mathrm{QS}}_{00}$):}
+\begin{align}
+    \Ical_{\mathrm{trace}}^{\mathrm{QS},(\mathrm{bg})} &= -\frac{3\left[ c(4H^2 + \dot{H}) + 2H(2H^2 + \dot{H})r_c \right]}{c^2 H r_c}, \\
+    \Ical_{\mathrm{trace}}^{\mathrm{QS},(\epsilon_g)} &= \frac{2}{a^2 c^2}\lap(\Phi - 2\Psi) + \frac{3}{c^2 r_c}(\Phi_y - 3\Psi_y)
+    + \frac{6(3H^2 + 2\dot{H})}{c^4}(\Phi + \Psi) - \frac{6H}{c^3 r_c}\Phi + \frac{6(3H^2 + \dot{H})}{c^3 H r_c}\Psi, \\
+    \Ical_{\mathrm{trace}}^{\mathrm{QS},(\epsilon_\phi)} &= -\frac{3}{a^2}\lap\varphi = -\frac{3(\varphi_{11} + \varphi_{22} + \varphi_{33})}{a^2}, \\
+    \Ical_{\mathrm{trace}}^{\mathrm{QS},(\epsilon_\phi^2)} &= -\frac{r_c^2}{a^4}\left[ (\lap\varphi)^2 - (\partial_i\partial_j\varphi)^2 \right]
+    = -\frac{2r_c^2}{a^4}\left( \varphi_{11}\varphi_{22} + \varphi_{11}\varphi_{33} + \varphi_{22}\varphi_{33} - \varphi_{12}^2 - \varphi_{13}^2 - \varphi_{23}^2 \right).
+\end{align}
+Thus, in non-Gaussian coordinates, the entire bending contribution to the QSA $00$ and trace junction equations reduces cleanly to the Laplacian $\lap\varphi/a^2$ and the Vainshtein Monge--Amp\`ere combination $\frac{r_c^2}{a^4}\left[(\lap\varphi)^2 - (\partial_i\partial_j\varphi)^2\right]$, without any of the undifferentiated $\varphi$ displacement terms that appear in bent-brane Gaussian-normal coordinates.
+
+%=============================================================================
+\section{Spatial Curl of the \texorpdfstring{$0i$}{0i} Junction Equation and Comparison with Post-Friedmann GR}\label{sec:curl-comparison}
+%=============================================================================
+
+To extract the gravitomagnetic (frame-dragging) vector sector from the $0i$ momentum constraint, one applies the three-dimensional spatial curl $(\bm{\nabla}\times \bm{V})_m = \epsilon_{mij}\partial_i V_j$, which projects out all longitudinal scalar gradients. Below we first display the $0i$ curl equations in standard Post-Friedmann General Relativity (up to order $c^{-3}$) and in nDGP, and then compare both the full time-dependent (non-QSA) and Quasi-Static (QSA) regimes.
+
+\subsection{The \texorpdfstring{$0i$}{0i} curl equations in Post-Friedmann GR (\texorpdfstring{$\mathcal{O}(c^{-3})$}{O(c\^-3)}) and in nDGP}
+
+\paragraph{1. Standard General Relativity in the Post-Friedmann expansion up to $\mathcal{O}(c^{-3})$:}
+In standard 4D General Relativity on an FLRW background, the perturbed metric up to Post-Friedmann order $c^{-3}$ (with transverse vector shift $\partial_k B_k = 0$) gives the $0i$ Einstein component
+\begin{equation}
+    G_{0i}^{(4,\mathrm{GR})}
+    = \frac{2}{c^3}\partial_i\left(\dot{\Psi} + H\Phi\right)
+    - \frac{1}{2c^3}\lap B_i
+    - \underbrace{\frac{a^2(3H^2 + 2\dot{H})}{c^5}B_i}_{\mathcal{O}(c^{-5})}
+    = \frac{8\pi G_4}{c^4} T_{0i}.
+\end{equation}
+For pressureless matter with $T_{0i} = -a^2 c\,\rho\,v_i = -a^2 c\,\bar{\rho}(1+\delta)v_i$, the source on the right-hand side is $\frac{8\pi G_4}{c^4}T_{0i} = -\frac{8\pi G_4 a^2}{c^3}\bar{\rho}(1+\delta)v_i \sim \mathcal{O}(c^{-3})$. Truncating the metric and Einstein tensor consistently at order $\mathcal{O}(c^{-3})$ drops the $\mathcal{O}(c^{-5})$ Hubble term, and taking the spatial curl eliminates the scalar gradient $\frac{2}{c^3}\partial_i(\dot{\Psi}+H\Phi)$, leaving the standard Post-Friedmann GR gravitomagnetic Poisson equation:
+\begin{equation}\boxed{
+    \left(\bm{\nabla}\times \bm{G}_0^{(4,\mathrm{GR})}\right)_m^{\mathcal{O}(c^{-3})}
+    = -\frac{1}{2c^3}\lap(\bm{\nabla}\times\bm{B})_m
+    = \frac{8\pi G_4}{c^4}(\bm{\nabla}\times\bm{T}_0)_m
+    = -\frac{8\pi G_4 a^2}{c^3}\,\bm{\nabla}\times\bigl[\bar{\rho}(1+\delta)\bm{v}\bigr]_m.}
+    \label{eq:curl-GR-PF}
+\end{equation}
+
+\paragraph{2. nDGP Israel junction $0i$ curl equation (Full Non-QSA and QSA):}
+In nDGP, the $0i$ Israel junction condition is $\Ical_{0i} \equiv G^{(4)}_{0i} - \frac{1}{r_c}\Qcal_{0i} = \frac{8\pi G_4}{c^4}T_{0i}$. Taking the spatial curl $(\bm{\nabla}\times\bm{\Ical}_0)_m = \epsilon_{mij}\partial_i \Ical_{0j}$ of the full time-dependent nDGP expression (Section~\ref{sec:ndgp-bg}) annihilates the scalar potential gradient $\frac{2}{c^3}\partial_i(\dot{\Psi}+H\Phi)$, the longitudinal shift derivative $\frac{1}{2c^3}\partial_i\partial_k B_k$, the entire linear brane-bending term $\Ical_{0i}^{(\epsilon_\phi)} = \frac{1}{c}\partial_i(\dot{\varphi}-H\varphi)$, and the quadratic time-derivative gradient $-\frac{2H r_c^2}{c^3}\dot{\varphi}\dot{\varphi}_{,j} = -\frac{H r_c^2}{c^3}\partial_j(\dot{\varphi}^2)$. The surviving **full non-QSA curl equation** is
+\begin{equation}\boxed{
+\begin{aligned}
+    \left(\bm{\nabla}\times\bm{\Ical}_0\right)_m^{\text{non-QSA}}
+    &= -\frac{1}{2c^3}\lap(\bm{\nabla}\times\bm{B})_m
+    - \frac{a^2}{2c^3 r_c}\,\partial_y(\bm{\nabla}\times\bm{B})_m \\
+    &\quad - \left[ \frac{a^2(3H^2 + 2\dot{H})}{c^5} + \frac{a^2 H}{c^4 r_c}\left(3 + \frac{\dot{H}}{H^2}\right) \right](\bm{\nabla}\times\bm{B})_m \\
+    &\quad + \frac{r_c^2}{a^2 c}\,\epsilon_{mij}\partial_i\Bigl[ \lap\varphi\left(\dot{\varphi}_{,j} - H\varphi_{,j}\right) - \varphi_{,jk}\left(\dot{\varphi}_{,k} - H\varphi_{,k}\right) \Bigr] \\
+    &\quad - \left[ \frac{r_c^2(3H^2 + 2\dot{H})}{c^4} + \frac{r_c H}{c^3}\left(4 + \frac{\dot{H}}{H^2}\right) \right](\bm{\nabla}\dot{\varphi}\times\bm{\nabla}\varphi)_m
+    = \frac{8\pi G_4}{c^4}(\bm{\nabla}\times\bm{T}_0)_m,
+\end{aligned}}
+\label{eq:curl-nDGP-nonQSA}
+\end{equation}
+while the **Quasi-Static (QSA) curl equation** (from Section~\ref{sec:qsa}) is
+\begin{equation}\boxed{
+\begin{aligned}
+    \left(\bm{\nabla}\times\bm{\Ical}_0^{\mathrm{QS}}\right)_m
+    &= -\frac{1}{2c^3}\lap(\bm{\nabla}\times\bm{B})_m
+    - \frac{a^2}{2c^3 r_c}\,\partial_y(\bm{\nabla}\times\bm{B})_m \\
+    &\quad + \frac{r_c^2}{a^2 c}\,\epsilon_{mij}\partial_i\Bigl[ \lap\varphi\left(\dot{\varphi}_{,j} - H\varphi_{,j}\right) - \varphi_{,jk}\left(\dot{\varphi}_{,k} - H\varphi_{,k}\right) \Bigr]
+    = \frac{8\pi G_4}{c^4}(\bm{\nabla}\times\bm{T}_0)_m.
+\end{aligned}}
+\label{eq:curl-nDGP-QSA}
+\end{equation}
+Expanding the curl of the quadratic Hessian-gradient bracket via the product rule and using $\epsilon_{mij}\varphi_{,ij} = 0$ and $\epsilon_{mij}\partial_i(\varphi_{,jk}\varphi_{,k}) = \frac{1}{2}\epsilon_{mij}\partial_i\partial_j(\varphi_{,k}\varphi_{,k}) = 0$, the brane-bending curl term in \eqref{eq:curl-nDGP-QSA} can also be written explicitly as
+\begin{align}
+    &\frac{r_c^2}{a^2 c}\,\epsilon_{mij}\partial_i\Bigl[ \lap\varphi\left(\dot{\varphi}_{,j} - H\varphi_{,j}\right) - \varphi_{,jk}\left(\dot{\varphi}_{,k} - H\varphi_{,k}\right) \Bigr] \notag\\
+    &\qquad = \frac{r_c^2}{a^2 c}\,\epsilon_{mij}\Bigl[ (\partial_i\lap\varphi)\left(\dot{\varphi}_{,j} - H\varphi_{,j}\right) - \varphi_{,ijk}\dot{\varphi}_{,k} - \varphi_{,jk}\dot{\varphi}_{,ik} \Bigr].
+    \label{eq:curl-hessian-expanded}
+\end{align}
+
+\subsection{Comparison with Post-Friedmann GR in the Non-QSA and QSA Regimes}
+
+\paragraph{1. Comparison in the Non-QSA (full time-dependent) regime:}
+Comparing \eqref{eq:curl-nDGP-nonQSA} against the full GR equation prior to QSA truncation highlights four structural features:
+\begin{itemize}[leftmargin=*,itemsep=3pt]
+    \item \textbf{Exact cancellation of linear brane bending under the curl:}
+    At linear order $\mathcal{O}(\epsilon_\phi)$, the brane-bending mode enters $\Ical_{0i}$ solely as the four-divergence/gradient piece $\frac{1}{c}\partial_i(\dot{\varphi}-H\varphi)$ from the extrinsic curvature $-\frac{1}{r_c}K_{0i}$. Because a scalar mode cannot linearly source a transverse vector mode by rotational invariance, its curl vanishes identically. Any brane-bending contribution to frame dragging must therefore arise at \emph{quadratic} order $\mathcal{O}(\epsilon_\phi^2)$.
+    \item \textbf{Bulk normal-derivative leakage term $-\frac{a^2}{2c^3 r_c}\partial_y(\bm{\nabla}\times\bm{B})_m$:}
+    Coming from $-\frac{1}{r_c}K_{0i}^{(\epsilon_g)}$, this term has no 4D GR counterpart; it couples the brane gravitomagnetic potential to the 5D bulk gradient $\partial_y \bm{B}|_{y=0}$.
+    \item \textbf{Hubble-scale vector mass/damping corrections:}
+    In addition to the standard 4D GR background-curvature term $-\frac{a^2(3H^2+2\dot{H})}{c^5}(\bm{\nabla}\times\bm{B})_m$, the nDGP extrinsic tensor $-\frac{1}{r_c}\Qcal_{0i}^{(\epsilon_g)}$ introduces $-\frac{a^2 H}{c^4 r_c}(3+\dot{H}/H^2)(\bm{\nabla}\times\bm{B})_m$.
+    \item \textbf{Horizon-scale quadratic bending cross-product $(\bm{\nabla}\dot{\varphi}\times\bm{\nabla}\varphi)_m$:}
+    The last line of \eqref{eq:curl-nDGP-nonQSA} receives contributions from both $G^{(4,\epsilon_\phi^2)}_{0i}$ (proportional to $r_c^2/c^4$) and $-\frac{1}{r_c}\Qcal_{0i}^{(\epsilon_\phi^2)}$ (proportional to $r_c/c^3$). It is non-zero whenever the time derivative $\dot{\varphi}$ is not proportional to $\varphi$ ($\bm{\nabla}\dot{\varphi}\nparallel\bm{\nabla}\varphi$), which happens once mode-coupling in the non-linear Vainshtein regime causes different spatial scales to grow at different rates.
+\end{itemize}
+
+\paragraph{2. Comparison in the QSA regime and explicit Post-Friedmann $\mathcal{O}(c^{-3})$ interpretation:}
+Comparing the QSA curl equation \eqref{eq:curl-nDGP-QSA} with the $\mathcal{O}(c^{-3})$ Post-Friedmann GR equation \eqref{eq:curl-GR-PF} clarifies how each surviving nDGP modification fits into the $1/c$ Post-Friedmann hierarchy:
+\begin{enumerate}[leftmargin=*,itemsep=4pt]
+    \item \textbf{Consistent $1/c$ Post-Friedmann power counting of the quadratic bending source:}
+    In the Post-Friedmann framework, the physical Newtonian and metric potentials $\Phi, \Psi$ are $\mathcal{O}(c^0)$ (so metric perturbations $\Phi/c^2, \Psi/c^2$ are $\mathcal{O}(c^{-2})$), peculiar velocities are $v_i \sim \mathcal{O}(c^0)$, time derivatives scale as $\partial_0 = c^{-1}\partial_t \sim \mathcal{O}(c^{-1})$, and the leading gravitomagnetic term $-\frac{1}{2c^3}\lap B_i$ enters the $0i$ Einstein equation at order $\mathcal{O}(c^{-3})$.
+    From the QSA $00$ and slip equations (Section~\ref{sec:qsa}), the dimensionless brane-bending field $\varphi$ scales in the same way as the dimensionless metric perturbation:
+    \begin{equation}
+        \varphi \sim \frac{\Phi}{c^2} \sim \mathcal{O}(c^{-2})
+        \quad \Longleftrightarrow \quad
+        \phi_{\mathrm{b}} \equiv c^2 \varphi \sim \Phi \sim \mathcal{O}(c^0),
+    \end{equation}
+    where $\phi_{\mathrm{b}} = c^2\varphi$ is the physical brane-bending potential (with units of $\mathrm{velocity}^2$), while the DGP crossover scale is a cosmological horizon scale $r_c \sim c/H_0 \sim \mathcal{O}(c^1)$ so that $H r_c / c \sim \mathcal{O}(1)$ and $r_c/c \sim H_0^{-1} \sim \mathcal{O}(c^0)$. Substituting $\varphi = \phi_{\mathrm{b}}/c^2$ into the surviving QSA quadratic bending term in \eqref{eq:curl-nDGP-QSA} yields
+    \begin{align}
+        &\frac{r_c^2}{a^2 c}\,\epsilon_{mij}\partial_i\Bigl[ \lap\varphi\left(\dot{\varphi}_{,j} - H\varphi_{,j}\right) - \varphi_{,jk}\left(\dot{\varphi}_{,k} - H\varphi_{,k}\right) \Bigr] \notag\\
+        &\qquad = \frac{1}{c^3}\,\frac{(r_c/c)^2}{a^2}\,\epsilon_{mij}\partial_i\Bigl[ \lap\phi_{\mathrm{b}}\left(\dot{\phi}_{\mathrm{b},j} - H\phi_{\mathrm{b},j}\right) - \phi_{\mathrm{b},jk}\left(\dot{\phi}_{\mathrm{b},k} - H\phi_{\mathrm{b},k}\right) \Bigr].
+    \end{align}
+    This demonstrates a crucial result: \textbf{under the standard cosmological scaling $r_c \sim c/H_0$ and $\varphi \sim \Phi/c^2$, the surviving QSA quadratic brane-bending curl term is of exact Post-Friedmann order $\mathcal{O}(c^{-3})$—the exact same $1/c$ order as the GR gravitomagnetic term $-\frac{1}{2c^3}\lap(\bm{\nabla}\times\bm{B})_m$ and the matter momentum curl $\frac{8\pi G_4}{c^4}(\bm{\nabla}\times\bm{T}_0)_m$!}
+    By contrast, under the same counting, the non-QSA Hubble terms dropped in going from \eqref{eq:curl-nDGP-nonQSA} to \eqref{eq:curl-nDGP-QSA}—both the linear $\bm{B}$ Hubble terms and the $(\bm{\nabla}\dot{\varphi}\times\bm{\nabla}\varphi)$ term—scale as $\mathcal{O}(c^{-5})$ and are therefore suppressed by $(aH/ck)^2 \sim \mathcal{O}(c^{-2})$ relative to the QSA terms.
+
+    \item \textbf{Geometric origin of the $\mathcal{O}(c^{-3})$ quadratic bending curl term:}
+    In non-Gaussian coordinates, the induced 4D metric on the brane at $y=0$ is $\gamma_{\mu\nu} = g_{\mu\nu}^{\mathrm{PF}} + r_c^2 (\partial_\mu\varphi)(\partial_\nu\varphi)$. With $\varphi = \phi_{\mathrm{b}}/c^2$ and $r_c/c \sim H_0^{-1}$, the spatial product
+    \begin{equation}
+        \Delta\gamma_{ij} = r_c^2 \varphi_{,i}\varphi_{,j} = \frac{(r_c/c)^2}{c^2}\phi_{\mathrm{b},i}\phi_{\mathrm{b},j} \sim \mathcal{O}(c^{-2})
+    \end{equation}
+    enters the induced spatial metric at the \emph{same} $\mathcal{O}(c^{-2})$ Post-Friedmann order as the scalar potential $-2a^2\Psi\delta_{ij}/c^2$, while the time-space product
+    \begin{equation}
+        \Delta\gamma_{0i} = r_c^2 \frac{\dot{\varphi}\,\varphi_{,i}}{c} = \frac{(r_c/c)^2}{c^3}\dot{\phi}_{\mathrm{b}}\,\phi_{\mathrm{b},i} \sim \mathcal{O}(c^{-3})
+    \end{equation}
+    enters the induced time-space metric at the \emph{same} $\mathcal{O}(c^{-3})$ Post-Friedmann order as the gravitomagnetic shift $a^2 B_i/c^3$. In standard GR, the $\mathcal{O}(c^{-2})$ spatial metric perturbation is purely isotropic ($\propto \Psi\delta_{ij}$), so at $\mathcal{O}(c^{-3})$ the $0i$ Einstein tensor only contains linear derivatives of $\Psi, \Phi,$ and $B_i$. In nDGP, the rank-one tensor structure $r_c^2\varphi_{,i}\varphi_{,j}$ in $\gamma_{ij}$ and $r_c^2\varphi_0\varphi_{,i}$ in $\gamma_{0i}$ generates the non-linear Christoffel contraction $\delta\Gamma^\rho_{\mu\nu} \sim \nabla^\rho\varphi\nabla_\mu\nabla_\nu\varphi$ inside the 4D Palatini identity for $G^{(4)}_{0i}$, producing the $\mathcal{O}(c^{-3})$ vortical source \eqref{eq:curl-hessian-expanded}.
+
+    \item \textbf{Role of the bulk normal-derivative term $-\frac{a^2}{2c^3 r_c}\partial_y(\bm{\nabla}\times\bm{B})_m$:}
+    At order $\mathcal{O}(c^{-3})$ in the bulk, the transverse vector potential satisfies the 5D Laplace equation $(\partial_y^2 + a^{-2}\lap)\bm{B} \simeq 0$. Imposing the outward-decay / regularity boundary condition in the bulk gives $\partial_y \bm{B}|_{y=0} = -\frac{1}{a}\sqrt{-\lap}\,\bm{B}$ (i.e.\ $\partial_y \bm{B} = -(k/a)\bm{B}$ in Fourier space). Comparing the two $\bm{B}$ terms in \eqref{eq:curl-nDGP-QSA} in Fourier space gives
+    \begin{equation}
+        -\frac{1}{2c^3}\lap(\bm{\nabla}\times\bm{B}) - \frac{a^2}{2c^3 r_c}\partial_y(\bm{\nabla}\times\bm{B})
+        \;\xrightarrow{\text{Fourier}}\;
+        \frac{k^2}{2c^3}\left(1 + \frac{a}{k r_c}\right)(\bm{\nabla}\times\bm{B}).
+    \end{equation}
+    On sub-crossover scales ($k r_c / a \gg 1$), the bulk normal-derivative correction $a/(k r_c) \ll 1$ is suppressed relative to the 4D Laplacian, leaving the quadratic brane-bending term \eqref{eq:curl-hessian-expanded} as the primary sub-horizon modification to the GR gravitomagnetic equation, whereas on scales approaching $r_c$ ($k r_c / a \lesssim 1$) the bulk leakage term $a/(k r_c)$ damps the gravitomagnetic potential.
+
+    \item \textbf{Gauge-transformation caveat between $B_i$ and the physical brane Poisson-gauge vector potential:}
+    Finally, because the induced 4D metric on the brane contains $\gamma_{0i} = \frac{a^2 B_i}{c^3} + \frac{r_c^2}{c}\dot{\varphi}\varphi_{,i}$ and $\gamma_{ij} = a^2(1-2\Psi/c^2)\delta_{ij} + r_c^2\varphi_{,i}\varphi_{,j}$, the bulk metric function $B_i$ in non-Gaussian coordinates is not yet the canonical 4D Poisson-gauge vector shift $B_i^{\mathrm{eff}}$ (which is defined in 4D coordinates where the spatial metric is diagonal and $\gamma_{0i}^{\mathrm{eff}}$ is purely transverse). If an observer on the brane measures frame dragging through the effective 4D induced metric $\gamma_{\mu\nu}$, both the direct dynamical modification to $B_i$ from \eqref{eq:curl-nDGP-QSA} and the kinematic induced-metric decomposition of $r_c^2\partial_\mu\varphi\partial_\nu\varphi$ must be accounted for together.
+\end{enumerate}
+
+\end{document}

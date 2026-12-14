@@ -1,0 +1,351 @@
+=== gamma_00 [bg] ===
+INPUTFORM: -1
+TEXFORM:   -1
+
+=== gamma_00 [epsg] ===
+INPUTFORM: (-2*Φ)/c0^2
+TEXFORM:   -\frac{2 \Phi }{\text{c0}^2}
+
+=== gamma_00 [epsphi1] ===
+INPUTFORM: 2*((H*φ)/c0 + (Hd*φ)/(c0*H))
+TEXFORM:   2 \left(\frac{H \varphi }{\text{c0}}+\frac{\dot{H} \varphi }{\text{c0} H}\right)
+
+=== gamma_00 [epsphi2] ===
+INPUTFORM: -((H^2*φ^2)/c0^2) - (2*Hd*φ^2)/c0^2 - (Hd^2*φ^2)/(c0^2*H^2) + pd[varphi, "0"]^2
+TEXFORM:   \varphi _0{}^2-\frac{H^2 \varphi ^2}{\text{c0}^2}-\frac{\dot{H}^2 \varphi ^2}{\text{c0}^2 H^2}-\frac{2 \dot{H} \varphi ^2}{\text{c0}^2}
+
+=== gamma_01 [bg] ===
+INPUTFORM: 0
+TEXFORM:   0
+
+=== gamma_01 [epsg] ===
+INPUTFORM: (a^2*B1)/c0^3
+TEXFORM:   \frac{a^2 \text{B1}}{\text{c0}^3}
+
+=== gamma_01 [epsphi1] ===
+INPUTFORM: 0
+TEXFORM:   0
+
+=== gamma_01 [epsphi2] ===
+INPUTFORM: pd[varphi, "0"]*pd[varphi, "1"]
+TEXFORM:   \varphi _0 \varphi _1
+
+=== gamma_11 [bg] ===
+INPUTFORM: a^2
+TEXFORM:   a^2
+
+=== gamma_11 [epsg] ===
+INPUTFORM: (-2*a^2*Ψ)/c0^2
+TEXFORM:   -\frac{2 a^2 \Psi }{\text{c0}^2}
+
+=== gamma_11 [epsphi1] ===
+INPUTFORM: (-2*a^2*H*φ)/c0
+TEXFORM:   -\frac{2 a^2 H \varphi }{\text{c0}}
+
+=== gamma_11 [epsphi2] ===
+INPUTFORM: (a^2*H^2*φ^2)/c0^2 + pd[varphi, "1"]^2
+TEXFORM:   \varphi _1{}^2+\frac{a^2 H^2 \varphi ^2}{\text{c0}^2}
+
+=== gamma_12 [bg] ===
+INPUTFORM: 0
+TEXFORM:   0
+
+=== gamma_12 [epsg] ===
+INPUTFORM: 0
+TEXFORM:   0
+
+=== gamma_12 [epsphi1] ===
+INPUTFORM: 0
+TEXFORM:   0
+
+=== gamma_12 [epsphi2] ===
+INPUTFORM: pd[varphi, "1"]*pd[varphi, "2"]
+TEXFORM:   \varphi _1 \varphi _2
+
+=== K_00 [bg] ===
+INPUTFORM: H/c0 + Hd/(c0*H)
+TEXFORM:   \frac{H}{\text{c0}}+\frac{\dot{H}}{\text{c0} H}
+
+=== K_00 [epsg] ===
+INPUTFORM: (2*H*Φ)/c0^3 + (2*Hd*Φ)/(c0^3*H) - pd[Phi, "y"]/c0^2
+TEXFORM:   \frac{2 H \Phi }{\text{c0}^3}+\frac{2 \dot{H} \Phi }{\text{c0}^3 H}-\frac{\Phi _{\text{y}}}{\text{c0}^2}
+
+=== K_00 [epsphi1] ===
+INPUTFORM: -((H^2*φ)/c0^2) - (2*Hd*φ)/c0^2 - (Hd^2*φ)/(c0^2*H^2) - pd[varphi, "00"]
+TEXFORM:   -\varphi _{00}-\frac{H^2 \varphi }{\text{c0}^2}-\frac{\dot{H}^2 \varphi }{\text{c0}^2 H^2}-\frac{2 \dot{H} \varphi }{\text{c0}^2}
+
+=== K_00 [epsphi2] ===
+INPUTFORM: ((-2*Hd*φ*pd[varphi, "0"])/c0^2 + (2*Hd^2*φ*pd[varphi, "0"])/(c0^2*H^2) - (2*Hdd*φ*pd[varphi, "0"])/(c0^2*H) - (3*H*pd[varphi, "0"]^2)/c0 - (3*Hd*pd[varphi, "0"]^2)/(c0*H) - (H*pd[varphi, "1"]^2)/(a^2*c0) - (Hd*pd[varphi, "1"]^2)/(a^2*c0*H) - (H*pd[varphi, "2"]^2)/(a^2*c0) - (Hd*pd[varphi, "2"]^2)/(a^2*c0*H) - (H*pd[varphi, "3"]^2)/(a^2*c0) - (Hd*pd[varphi, "3"]^2)/(a^2*c0*H))/2
+TEXFORM:   \frac{1}{2} \left(\frac{2 \dot{H}^2 \varphi  \varphi _0}{\text{c0}^2 H^2}-\frac{2 \varphi  \varphi _0 \overset{\ddot{ }}{H}}{\text{c0}^2 H}-\frac{2 \dot{H} \varphi  \varphi _0}{\text{c0}^2}-\frac{3 \dot{H} \varphi _0{}^2}{\text{c0} H}-\frac{3 H \varphi _0{}^2}{\text{c0}}-\frac{\dot{H} \varphi _1{}^2}{a^2 \text{c0} H}-\frac{H \varphi _1{}^2}{a^2 \text{c0}}-\frac{\dot{H} \varphi _2{}^2}{a^2 \text{c0} H}-\frac{H \varphi _2{}^2}{a^2 \text{c0}}-\frac{\dot{H} \varphi _3{}^2}{a^2 \text{c0} H}-\frac{H \varphi _3{}^2}{a^2 \text{c0}}\right)
+
+=== K_01 [bg] ===
+INPUTFORM: 0
+TEXFORM:   0
+
+=== K_01 [epsg] ===
+INPUTFORM: ((-2*a^2*B1*H)/c0^4 + (a^2*pd[B1, "y"])/c0^3)/2
+TEXFORM:   \frac{1}{2} \left(\frac{a^2 \text{B1}_{\text{y}}}{\text{c0}^3}-\frac{2 a^2 \text{B1} H}{\text{c0}^4}\right)
+
+=== K_01 [epsphi1] ===
+INPUTFORM: -pd[varphi, "01"] + (H*pd[varphi, "1"])/c0
+TEXFORM:   \frac{H \varphi _1}{\text{c0}}-\varphi _{01}
+
+=== K_01 [epsphi2] ===
+INPUTFORM: -((Hd*φ*pd[varphi, "1"])/c0^2) - (2*H*pd[varphi, "0"]*pd[varphi, "1"])/c0 - (Hd*pd[varphi, "0"]*pd[varphi, "1"])/(c0*H)
+TEXFORM:   -\frac{2 H \varphi _0 \varphi _1}{\text{c0}}-\frac{\dot{H} \varphi _0 \varphi _1}{\text{c0} H}-\frac{\dot{H} \varphi  \varphi _1}{\text{c0}^2}
+
+=== K_11 [bg] ===
+INPUTFORM: -((a^2*H)/c0)
+TEXFORM:   -\frac{a^2 H}{\text{c0}}
+
+=== K_11 [epsg] ===
+INPUTFORM: (2*a^2*H*Ψ)/c0^3 - (a^2*pd[Psi, "y"])/c0^2
+TEXFORM:   \frac{2 a^2 H \Psi }{\text{c0}^3}-\frac{a^2 \Psi _{\text{y}}}{\text{c0}^2}
+
+=== K_11 [epsphi1] ===
+INPUTFORM: (a^2*H^2*φ)/c0^2 + (a^2*H*pd[varphi, "0"])/c0 - pd[varphi, "11"]
+TEXFORM:   \frac{a^2 H \varphi _0}{\text{c0}}-\varphi _{11}+\frac{a^2 H^2 \varphi }{\text{c0}^2}
+
+=== K_11 [epsphi2] ===
+INPUTFORM: ((2*a^2*Hd*φ*pd[varphi, "0"])/c0^2 - (a^2*H*pd[varphi, "0"]^2)/c0 - (3*H*pd[varphi, "1"]^2)/c0 + (H*pd[varphi, "2"]^2)/c0 + (H*pd[varphi, "3"]^2)/c0)/2
+TEXFORM:   \frac{1}{2} \left(\frac{2 a^2 \dot{H} \varphi  \varphi _0}{\text{c0}^2}-\frac{a^2 H \varphi _0{}^2}{\text{c0}}-\frac{3 H \varphi _1{}^2}{\text{c0}}+\frac{H \varphi _2{}^2}{\text{c0}}+\frac{H \varphi _3{}^2}{\text{c0}}\right)
+
+=== K_12 [bg] ===
+INPUTFORM: 0
+TEXFORM:   0
+
+=== K_12 [epsg] ===
+INPUTFORM: 0
+TEXFORM:   0
+
+=== K_12 [epsphi1] ===
+INPUTFORM: -pd[varphi, "12"]
+TEXFORM:   -\varphi _{12}
+
+=== K_12 [epsphi2] ===
+INPUTFORM: (-2*H*pd[varphi, "1"]*pd[varphi, "2"])/c0
+TEXFORM:   -\frac{2 H \varphi _1 \varphi _2}{\text{c0}}
+
+=== K_trace [bg] ===
+INPUTFORM: (-4*H)/c0 - Hd/(c0*H)
+TEXFORM:   -\frac{4 H}{\text{c0}}-\frac{\dot{H}}{\text{c0} H}
+
+=== K_trace [epsg] ===
+INPUTFORM: pd[Phi, "y"]/c0^2 - (3*pd[Psi, "y"])/c0^2
+TEXFORM:   \frac{\Phi _{\text{y}}}{\text{c0}^2}-\frac{3 \Psi _{\text{y}}}{\text{c0}^2}
+
+=== K_trace [epsphi1] ===
+INPUTFORM: (-4*H^2*φ)/c0^2 - (2*Hd*φ)/c0^2 - (Hd^2*φ)/(c0^2*H^2) + (3*H*pd[varphi, "0"])/c0 + pd[varphi, "00"] - pd[varphi, "11"]/a^2 - pd[varphi, "22"]/a^2 - pd[varphi, "33"]/a^2
+TEXFORM:   \frac{3 H \varphi _0}{\text{c0}}+\varphi _{00}-\frac{\varphi _{11}}{a^2}-\frac{\varphi _{22}}{a^2}-\frac{\varphi _{33}}{a^2}-\frac{4 H^2 \varphi }{\text{c0}^2}-\frac{\dot{H}^2 \varphi }{\text{c0}^2 H^2}-\frac{2 \dot{H} \varphi }{\text{c0}^2}
+
+=== K_trace [epsphi2] ===
+INPUTFORM: ((-8*H^3*φ^2)/c0^3 - (6*H*Hd*φ^2)/c0^3 - (6*Hd^2*φ^2)/(c0^3*H) - (2*Hd^3*φ^2)/(c0^3*H^3) + (12*H^2*φ*pd[varphi, "0"])/c0^2 + (8*Hd*φ*pd[varphi, "0"])/c0^2 - (2*Hd^2*φ*pd[varphi, "0"])/(c0^2*H^2) + (2*Hdd*φ*pd[varphi, "0"])/(c0^2*H) - (2*H*pd[varphi, "0"]^2)/c0 + (Hd*pd[varphi, "0"]^2)/(c0*H) + (4*H*φ*pd[varphi, "00"])/c0 + (4*Hd*φ*pd[varphi, "00"])/(c0*H) + (2*H*pd[varphi, "1"]^2)/(a^2*c0) + (Hd*pd[varphi, "1"]^2)/(a^2*c0*H) - (4*H*φ*pd[varphi, "11"])/(a^2*c0) + (2*H*pd[varphi, "2"]^2)/(a^2*c0) + (Hd*pd[varphi, "2"]^2)/(a^2*c0*H) - (4*H*φ*pd[varphi, "22"])/(a^2*c0) + (2*H*pd[varphi, "3"]^2)/(a^2*c0) + (Hd*pd[varphi, "3"]^2)/(a^2*c0*H) - (4*H*φ*pd[varphi, "33"])/(a^2*c0))/2
+TEXFORM:   \frac{1}{2} \left(\frac{12 H^2 \varphi  \varphi _0}{\text{c0}^2}-\frac{2 \dot{H}^2 \varphi  \varphi _0}{\text{c0}^2 H^2}+\frac{2 \varphi  \varphi _0 \overset{\ddot{ }}{H}}{\text{c0}^2 H}+\frac{8 \dot{H} \varphi  \varphi _0}{\text{c0}^2}-\frac{2 H \varphi _0{}^2}{\text{c0}}+\frac{\dot{H} \varphi _0{}^2}{\text{c0} H}+\frac{4 H \varphi  \varphi _{00}}{\text{c0}}+\frac{4 \dot{H} \varphi  \varphi _{00}}{\text{c0} H}+\frac{2 H \varphi _1{}^2}{a^2 \text{c0}}+\frac{\dot{H} \varphi _1{}^2}{a^2 \text{c0} H}-\frac{4 H \varphi  \varphi _{11}}{a^2 \text{c0}}+\frac{2 H \varphi _2{}^2}{a^2 \text{c0}}+\frac{\dot{H} \varphi _2{}^2}{a^2 \text{c0} H}-\frac{4 H \varphi  \varphi _{22}}{a^2 \text{c0}}+\frac{2 H \varphi _3{}^2}{a^2 \text{c0}}+\frac{\dot{H} \varphi _3{}^2}{a^2 \text{c0} H}-\frac{4 H \varphi  \varphi _{33}}{a^2 \text{c0}}-\frac{8 H^3 \varphi ^2}{\text{c0}^3}-\frac{2 \dot{H}^3 \varphi ^2}{\text{c0}^3 H^3}-\frac{6 \dot{H} H \varphi ^2}{\text{c0}^3}-\frac{6 \dot{H}^2 \varphi ^2}{\text{c0}^3 H}\right)
+
+=== G4_00 [bg] ===
+INPUTFORM: (3*H^2)/c0^2
+TEXFORM:   \frac{3 H^2}{\text{c0}^2}
+
+=== G4_00 [epsg] ===
+INPUTFORM: -2*((H*pd[B1, "1"])/c0^4 + (H*pd[B2, "2"])/c0^4 + (H*pd[B3, "3"])/c0^4 + (3*H*pd[Psi, "0"])/c0^3 - pd[Psi, "11"]/(a^2*c0^2) - pd[Psi, "22"]/(a^2*c0^2) - pd[Psi, "33"]/(a^2*c0^2))
+TEXFORM:   -2 \left(\frac{3 H \Psi _0}{\text{c0}^3}+\frac{H \text{B1}_1}{\text{c0}^4}-\frac{\Psi _{11}}{a^2 \text{c0}^2}+\frac{H \text{B2}_2}{\text{c0}^4}-\frac{\Psi _{22}}{a^2 \text{c0}^2}+\frac{H \text{B3}_3}{\text{c0}^4}-\frac{\Psi _{33}}{a^2 \text{c0}^2}\right)
+
+=== G4_00 [epsphi1] ===
+INPUTFORM: -2*((3*H*Hd*φ)/c0^3 + (3*H^2*pd[varphi, "0"])/c0^2 - (H*pd[varphi, "11"])/(a^2*c0) - (H*pd[varphi, "22"])/(a^2*c0) - (H*pd[varphi, "33"])/(a^2*c0))
+TEXFORM:   -2 \left(\frac{3 H^2 \varphi _0}{\text{c0}^2}-\frac{H \varphi _{11}}{a^2 \text{c0}}-\frac{H \varphi _{22}}{a^2 \text{c0}}-\frac{H \varphi _{33}}{a^2 \text{c0}}+\frac{3 \dot{H} H \varphi }{\text{c0}^3}\right)
+
+=== G4_00 [epsphi2] ===
+INPUTFORM: (-6*H^2*Hd*φ^2)/c0^4 + (3*Hd^2*φ^2)/c0^4 - (6*H^3*φ*pd[varphi, "0"])/c0^3 + (6*H*Hd*φ*pd[varphi, "0"])/c0^3 + (3*H^2*pd[varphi, "0"]^2)/c0^2 - (H^2*pd[varphi, "1"]^2)/(a^2*c0^2) + (2*H^2*φ*pd[varphi, "11"])/(a^2*c0^2) - (4*Hd*φ*pd[varphi, "11"])/(a^2*c0^2) - (2*H*pd[varphi, "0"]*pd[varphi, "11"])/(a^2*c0) - pd[varphi, "12"]^2/a^4 - pd[varphi, "13"]^2/a^4 - (H^2*pd[varphi, "2"]^2)/(a^2*c0^2) + (2*H^2*φ*pd[varphi, "22"])/(a^2*c0^2) - (4*Hd*φ*pd[varphi, "22"])/(a^2*c0^2) - (2*H*pd[varphi, "0"]*pd[varphi, "22"])/(a^2*c0) + (pd[varphi, "11"]*pd[varphi, "22"])/a^4 - pd[varphi, "23"]^2/a^4 - (H^2*pd[varphi, "3"]^2)/(a^2*c0^2) + (2*H^2*φ*pd[varphi, "33"])/(a^2*c0^2) - (4*Hd*φ*pd[varphi, "33"])/(a^2*c0^2) - (2*H*pd[varphi, "0"]*pd[varphi, "33"])/(a^2*c0) + (pd[varphi, "11"]*pd[varphi, "33"])/a^4 + (pd[varphi, "22"]*pd[varphi, "33"])/a^4
+TEXFORM:   -\frac{2 H \varphi _0 \varphi _{11}}{a^2 \text{c0}}-\frac{2 H \varphi _0 \varphi _{22}}{a^2 \text{c0}}-\frac{2 H \varphi _0 \varphi _{33}}{a^2 \text{c0}}-\frac{6 H^3 \varphi  \varphi _0}{\text{c0}^3}+\frac{6 \dot{H} H \varphi  \varphi _0}{\text{c0}^3}+\frac{3 H^2 \varphi _0{}^2}{\text{c0}^2}-\frac{H^2 \varphi _1{}^2}{a^2 \text{c0}^2}+\frac{\varphi _{11} \varphi _{22}}{a^4}+\frac{\varphi _{11} \varphi _{33}}{a^4}+\frac{2 H^2 \varphi  \varphi _{11}}{a^2 \text{c0}^2}-\frac{4 \dot{H} \varphi  \varphi _{11}}{a^2 \text{c0}^2}-\frac{\varphi _{12}{}^2}{a^4}-\frac{\varphi _{13}{}^2}{a^4}-\frac{H^2 \varphi _2{}^2}{a^2 \text{c0}^2}+\frac{\varphi _{22} \varphi _{33}}{a^4}+\frac{2 H^2 \varphi  \varphi _{22}}{a^2 \text{c0}^2}-\frac{4 \dot{H} \varphi  \varphi _{22}}{a^2 \text{c0}^2}-\frac{\varphi _{23}{}^2}{a^4}-\frac{H^2 \varphi _3{}^2}{a^2 \text{c0}^2}+\frac{2 H^2 \varphi  \varphi _{33}}{a^2 \text{c0}^2}-\frac{4 \dot{H} \varphi  \varphi _{33}}{a^2 \text{c0}^2}-\frac{6 \dot{H} H^2 \varphi ^2}{\text{c0}^4}+\frac{3 \dot{H}^2 \varphi ^2}{\text{c0}^4}
+
+=== G4_01 [bg] ===
+INPUTFORM: 0
+TEXFORM:   0
+
+=== G4_01 [epsg] ===
+INPUTFORM: ((-6*a^2*B1*H^2)/c0^5 - (4*a^2*B1*Hd)/c0^5 - pd[B1, "22"]/c0^3 - pd[B1, "33"]/c0^3 + pd[B2, "12"]/c0^3 + pd[B3, "13"]/c0^3 + (4*H*pd[Phi, "1"])/c0^3 + (4*pd[Psi, "01"])/c0^2)/2
+TEXFORM:   \frac{1}{2} \left(\frac{4 \Psi _{01}}{\text{c0}^2}+\frac{4 H \Phi _1}{\text{c0}^3}+\frac{\text{B2}_{12}}{\text{c0}^3}+\frac{\text{B3}_{13}}{\text{c0}^3}-\frac{\text{B1}_{22}}{\text{c0}^3}-\frac{\text{B1}_{33}}{\text{c0}^3}-\frac{6 a^2 \text{B1} H^2}{\text{c0}^5}-\frac{4 a^2 \text{B1} \dot{H}}{\text{c0}^5}\right)
+
+=== G4_01 [epsphi1] ===
+INPUTFORM: 2*((H*pd[varphi, "01"])/c0 - (H^2*pd[varphi, "1"])/c0^2)
+TEXFORM:   2 \left(\frac{H \varphi _{01}}{\text{c0}}-\frac{H^2 \varphi _1}{\text{c0}^2}\right)
+
+=== G4_01 [epsphi2] ===
+INPUTFORM: (2*H^2*φ*pd[varphi, "01"])/c0^2 - (2*H*pd[varphi, "0"]*pd[varphi, "01"])/c0 - (2*H^3*φ*pd[varphi, "1"])/c0^3 + (2*H*Hd*φ*pd[varphi, "1"])/c0^3 + (H^2*pd[varphi, "0"]*pd[varphi, "1"])/c0^2 - (pd[varphi, "02"]*pd[varphi, "12"])/a^2 - (pd[varphi, "03"]*pd[varphi, "13"])/a^2 + (H*pd[varphi, "12"]*pd[varphi, "2"])/(a^2*c0) + (pd[varphi, "01"]*pd[varphi, "22"])/a^2 - (H*pd[varphi, "1"]*pd[varphi, "22"])/(a^2*c0) + (H*pd[varphi, "13"]*pd[varphi, "3"])/(a^2*c0) + (pd[varphi, "01"]*pd[varphi, "33"])/a^2 - (H*pd[varphi, "1"]*pd[varphi, "33"])/(a^2*c0)
+TEXFORM:   -\frac{2 H \varphi _0 \varphi _{01}}{\text{c0}}+\frac{H^2 \varphi _0 \varphi _1}{\text{c0}^2}+\frac{\varphi _{01} \varphi _{22}}{a^2}+\frac{\varphi _{01} \varphi _{33}}{a^2}+\frac{2 H^2 \varphi  \varphi _{01}}{\text{c0}^2}-\frac{\varphi _{02} \varphi _{12}}{a^2}-\frac{\varphi _{03} \varphi _{13}}{a^2}-\frac{H \varphi _1 \varphi _{22}}{a^2 \text{c0}}-\frac{H \varphi _1 \varphi _{33}}{a^2 \text{c0}}-\frac{2 H^3 \varphi  \varphi _1}{\text{c0}^3}+\frac{2 \dot{H} H \varphi  \varphi _1}{\text{c0}^3}+\frac{H \varphi _{12} \varphi _2}{a^2 \text{c0}}+\frac{H \varphi _{13} \varphi _3}{a^2 \text{c0}}
+
+=== G4_11 [bg] ===
+INPUTFORM: (-3*a^2*H^2)/c0^2 - (2*a^2*Hd)/c0^2
+TEXFORM:   -\frac{3 a^2 H^2}{\text{c0}^2}-\frac{2 a^2 \dot{H}}{\text{c0}^2}
+
+=== G4_11 [epsg] ===
+INPUTFORM: (6*a^2*H^2*Φ)/c0^4 + (4*a^2*Hd*Φ)/c0^4 + (6*a^2*H^2*Ψ)/c0^4 + (4*a^2*Hd*Ψ)/c0^4 + (a^2*pd[B2, "02"])/c0^3 + (3*a^2*H*pd[B2, "2"])/c0^4 + (a^2*pd[B3, "03"])/c0^3 + (3*a^2*H*pd[B3, "3"])/c0^4 + (2*a^2*H*pd[Phi, "0"])/c0^3 + pd[Phi, "22"]/c0^2 + pd[Phi, "33"]/c0^2 + (6*a^2*H*pd[Psi, "0"])/c0^3 + (2*a^2*pd[Psi, "00"])/c0^2 - pd[Psi, "22"]/c0^2 - pd[Psi, "33"]/c0^2
+TEXFORM:   \frac{2 a^2 H \Phi _0}{\text{c0}^3}+\frac{6 a^2 H \Psi _0}{\text{c0}^3}+\frac{2 a^2 \Psi _{00}}{\text{c0}^2}+\frac{a^2 \text{B2}_{02}}{\text{c0}^3}+\frac{a^2 \text{B3}_{03}}{\text{c0}^3}+\frac{3 a^2 H \text{B2}_2}{\text{c0}^4}+\frac{\Phi _{22}}{\text{c0}^2}-\frac{\Psi _{22}}{\text{c0}^2}+\frac{3 a^2 H \text{B3}_3}{\text{c0}^4}+\frac{\Phi _{33}}{\text{c0}^2}-\frac{\Psi _{33}}{\text{c0}^2}+\frac{6 a^2 H^2 \Phi }{\text{c0}^4}+\frac{6 a^2 H^2 \Psi }{\text{c0}^4}+\frac{4 a^2 \dot{H} \Phi }{\text{c0}^4}+\frac{4 a^2 \dot{H} \Psi }{\text{c0}^4}
+
+=== G4_11 [epsphi1] ===
+INPUTFORM: (-2*a^2*H*Hd*φ)/c0^3 - (2*a^2*Hd^2*φ)/(c0^3*H) + (4*a^2*H^2*pd[varphi, "0"])/c0^2 + (2*a^2*Hd*pd[varphi, "0"])/c0^2 + (2*a^2*H*pd[varphi, "00"])/c0 - (2*H*pd[varphi, "22"])/c0 - (Hd*pd[varphi, "22"])/(c0*H) - (2*H*pd[varphi, "33"])/c0 - (Hd*pd[varphi, "33"])/(c0*H)
+TEXFORM:   \frac{4 a^2 H^2 \varphi _0}{\text{c0}^2}+\frac{2 a^2 \dot{H} \varphi _0}{\text{c0}^2}+\frac{2 a^2 H \varphi _{00}}{\text{c0}}-\frac{2 H \varphi _{22}}{\text{c0}}-\frac{\dot{H} \varphi _{22}}{\text{c0} H}-\frac{2 H \varphi _{33}}{\text{c0}}-\frac{\dot{H} \varphi _{33}}{\text{c0} H}-\frac{2 a^2 \dot{H}^2 \varphi }{\text{c0}^3 H}-\frac{2 a^2 H \dot{H} \varphi }{\text{c0}^3}
+
+=== G4_11 [epsphi2] ===
+INPUTFORM: (-2*a^2*H^2*Hd*φ^2)/c0^4 - (4*a^2*Hd^2*φ^2)/c0^4 - (2*a^2*Hd^3*φ^2)/(c0^4*H^2) + (4*a^2*H^3*φ*pd[varphi, "0"])/c0^3 + (10*a^2*H*Hd*φ*pd[varphi, "0"])/c0^3 + (2*a^2*Hd^2*φ*pd[varphi, "0"])/(c0^3*H) + (2*a^2*Hdd*φ*pd[varphi, "0"])/c0^3 - (2*a^2*H^2*pd[varphi, "0"]^2)/c0^2 + (2*a^2*H^2*φ*pd[varphi, "00"])/c0^2 + (4*a^2*Hd*φ*pd[varphi, "00"])/c0^2 - (2*a^2*H*pd[varphi, "0"]*pd[varphi, "00"])/c0 - pd[varphi, "02"]^2 - pd[varphi, "03"]^2 + (2*H*pd[varphi, "02"]*pd[varphi, "2"])/c0 + (Hd*pd[varphi, "2"]^2)/c0^2 - (2*H^2*φ*pd[varphi, "22"])/c0^2 - (2*Hd*φ*pd[varphi, "22"])/c0^2 - (Hd^2*φ*pd[varphi, "22"])/(c0^2*H^2) + (H*pd[varphi, "0"]*pd[varphi, "22"])/c0 + pd[varphi, "00"]*pd[varphi, "22"] + pd[varphi, "23"]^2/a^2 + (2*H*pd[varphi, "03"]*pd[varphi, "3"])/c0 + (Hd*pd[varphi, "3"]^2)/c0^2 - (2*H^2*φ*pd[varphi, "33"])/c0^2 - (2*Hd*φ*pd[varphi, "33"])/c0^2 - (Hd^2*φ*pd[varphi, "33"])/(c0^2*H^2) + (H*pd[varphi, "0"]*pd[varphi, "33"])/c0 + pd[varphi, "00"]*pd[varphi, "33"] - (pd[varphi, "22"]*pd[varphi, "33"])/a^2
+TEXFORM:   -\frac{2 a^2 H \varphi _0 \varphi _{00}}{\text{c0}}+\frac{H \varphi _0 \varphi _{22}}{\text{c0}}+\frac{H \varphi _0 \varphi _{33}}{\text{c0}}+\frac{4 a^2 H^3 \varphi  \varphi _0}{\text{c0}^3}+\frac{2 a^2 \varphi  \varphi _0 \overset{\ddot{ }}{H}}{\text{c0}^3}+\frac{10 a^2 \dot{H} H \varphi  \varphi _0}{\text{c0}^3}+\frac{2 a^2 \dot{H}^2 \varphi  \varphi _0}{\text{c0}^3 H}-\frac{2 a^2 H^2 \varphi _0{}^2}{\text{c0}^2}+\varphi _{00} \varphi _{22}+\varphi _{00} \varphi _{33}+\frac{2 a^2 H^2 \varphi  \varphi _{00}}{\text{c0}^2}+\frac{4 a^2 \dot{H} \varphi  \varphi _{00}}{\text{c0}^2}+\frac{2 H \varphi _{02} \varphi _2}{\text{c0}}-\varphi _{02}{}^2+\frac{2 H \varphi _{03} \varphi _3}{\text{c0}}-\varphi _{03}{}^2+\frac{\dot{H} \varphi _2{}^2}{\text{c0}^2}-\frac{\varphi _{22} \varphi _{33}}{a^2}-\frac{2 H^2 \varphi  \varphi _{22}}{\text{c0}^2}-\frac{\dot{H}^2 \varphi  \varphi _{22}}{\text{c0}^2 H^2}-\frac{2 \dot{H} \varphi  \varphi _{22}}{\text{c0}^2}+\frac{\varphi _{23}{}^2}{a^2}+\frac{\dot{H} \varphi _3{}^2}{\text{c0}^2}-\frac{2 H^2 \varphi  \varphi _{33}}{\text{c0}^2}-\frac{\dot{H}^2 \varphi  \varphi _{33}}{\text{c0}^2 H^2}-\frac{2 \dot{H} \varphi  \varphi _{33}}{\text{c0}^2}-\frac{2 a^2 \dot{H} H^2 \varphi ^2}{\text{c0}^4}-\frac{2 a^2 \dot{H}^3 \varphi ^2}{\text{c0}^4 H^2}-\frac{4 a^2 \dot{H}^2 \varphi ^2}{\text{c0}^4}
+
+=== G4_12 [bg] ===
+INPUTFORM: 0
+TEXFORM:   0
+
+=== G4_12 [epsg] ===
+INPUTFORM: (-((a^2*pd[B1, "02"])/c0^3) - (3*a^2*H*pd[B1, "2"])/c0^4 - (a^2*pd[B2, "01"])/c0^3 - (3*a^2*H*pd[B2, "1"])/c0^4 - (2*pd[Phi, "12"])/c0^2 + (2*pd[Psi, "12"])/c0^2)/2
+TEXFORM:   \frac{1}{2} \left(-\frac{a^2 \text{B2}_{01}}{\text{c0}^3}-\frac{a^2 \text{B1}_{02}}{\text{c0}^3}-\frac{3 a^2 H \text{B2}_1}{\text{c0}^4}-\frac{2 \Phi _{12}}{\text{c0}^2}+\frac{2 \Psi _{12}}{\text{c0}^2}-\frac{3 a^2 H \text{B1}_2}{\text{c0}^4}\right)
+
+=== G4_12 [epsphi1] ===
+INPUTFORM: (2*H*pd[varphi, "12"])/c0 + (Hd*pd[varphi, "12"])/(c0*H)
+TEXFORM:   \frac{2 H \varphi _{12}}{\text{c0}}+\frac{\dot{H} \varphi _{12}}{\text{c0} H}
+
+=== G4_12 [epsphi2] ===
+INPUTFORM: pd[varphi, "01"]*pd[varphi, "02"] - (H*pd[varphi, "02"]*pd[varphi, "1"])/c0 + (2*H^2*φ*pd[varphi, "12"])/c0^2 + (2*Hd*φ*pd[varphi, "12"])/c0^2 + (Hd^2*φ*pd[varphi, "12"])/(c0^2*H^2) - (H*pd[varphi, "0"]*pd[varphi, "12"])/c0 - pd[varphi, "00"]*pd[varphi, "12"] - (H*pd[varphi, "01"]*pd[varphi, "2"])/c0 - (Hd*pd[varphi, "1"]*pd[varphi, "2"])/c0^2 - (pd[varphi, "13"]*pd[varphi, "23"])/a^2 + (pd[varphi, "12"]*pd[varphi, "33"])/a^2
+TEXFORM:   -\frac{H \varphi _0 \varphi _{12}}{\text{c0}}-\varphi _{00} \varphi _{12}+\varphi _{01} \varphi _{02}-\frac{H \varphi _{01} \varphi _2}{\text{c0}}-\frac{H \varphi _{02} \varphi _1}{\text{c0}}-\frac{\dot{H} \varphi _1 \varphi _2}{\text{c0}^2}+\frac{\varphi _{12} \varphi _{33}}{a^2}+\frac{2 H^2 \varphi  \varphi _{12}}{\text{c0}^2}+\frac{\dot{H}^2 \varphi  \varphi _{12}}{\text{c0}^2 H^2}+\frac{2 \dot{H} \varphi  \varphi _{12}}{\text{c0}^2}-\frac{\varphi _{13} \varphi _{23}}{a^2}
+
+=== Israel_00 [bg] ===
+INPUTFORM: 3*(H^2/c0^2 + H/(c0*rc))
+TEXFORM:   3 \left(\frac{H}{\text{c0} r_c}+\frac{H^2}{\text{c0}^2}\right)
+
+=== Israel_00 [epsg] ===
+INPUTFORM: (6*H*Φ)/(c0^3*rc) - (2*H*pd[B1, "1"])/c0^4 - (2*H*pd[B2, "2"])/c0^4 - (2*H*pd[B3, "3"])/c0^4 - (6*H*pd[Psi, "0"])/c0^3 + (2*pd[Psi, "11"])/(a^2*c0^2) + (2*pd[Psi, "22"])/(a^2*c0^2) + (2*pd[Psi, "33"])/(a^2*c0^2) + (3*pd[Psi, "y"])/(c0^2*rc)
+TEXFORM:   -\frac{6 H \Psi _0}{\text{c0}^3}-\frac{2 H \text{B1}_1}{\text{c0}^4}+\frac{2 \Psi _{11}}{a^2 \text{c0}^2}-\frac{2 H \text{B2}_2}{\text{c0}^4}+\frac{2 \Psi _{22}}{a^2 \text{c0}^2}-\frac{2 H \text{B3}_3}{\text{c0}^4}+\frac{2 \Psi _{33}}{a^2 \text{c0}^2}+\frac{6 H \Phi }{\text{c0}^3 r_c}+\frac{3 \Psi _{\text{y}}}{\text{c0}^2 r_c}
+
+=== Israel_00 [epsphi1] ===
+INPUTFORM: (-6*H*Hd*φ)/c0^3 - (3*H^2*φ)/(c0^2*rc) - (6*Hd*φ)/(c0^2*rc) - (6*H^2*pd[varphi, "0"])/c0^2 - (3*H*pd[varphi, "0"])/(c0*rc) + (2*H*pd[varphi, "11"])/(a^2*c0) + pd[varphi, "11"]/(a^2*rc) + (2*H*pd[varphi, "22"])/(a^2*c0) + pd[varphi, "22"]/(a^2*rc) + (2*H*pd[varphi, "33"])/(a^2*c0) + pd[varphi, "33"]/(a^2*rc)
+TEXFORM:   -\frac{3 H \varphi _0}{\text{c0} r_c}-\frac{6 H^2 \varphi _0}{\text{c0}^2}+\frac{\varphi _{11}}{a^2 r_c}+\frac{2 H \varphi _{11}}{a^2 \text{c0}}+\frac{\varphi _{22}}{a^2 r_c}+\frac{2 H \varphi _{22}}{a^2 \text{c0}}+\frac{\varphi _{33}}{a^2 r_c}+\frac{2 H \varphi _{33}}{a^2 \text{c0}}-\frac{3 H^2 \varphi }{\text{c0}^2 r_c}-\frac{6 \dot{H} \varphi }{\text{c0}^2 r_c}-\frac{6 \dot{H} H \varphi }{\text{c0}^3}
+
+=== Israel_00 [epsphi2] ===
+INPUTFORM: ((-12*H^2*Hd*φ^2)/c0^4 + (6*Hd^2*φ^2)/c0^4 + (6*Hd^2*φ^2)/(c0^3*H*rc) - (12*H^3*φ*pd[varphi, "0"])/c0^3 + (12*H*Hd*φ*pd[varphi, "0"])/c0^3 + (6*Hd*φ*pd[varphi, "0"])/(c0^2*rc) + (6*H^2*pd[varphi, "0"]^2)/c0^2 - (3*H*pd[varphi, "0"]^2)/(c0*rc) - (2*H^2*pd[varphi, "1"]^2)/(a^2*c0^2) - (H*pd[varphi, "1"]^2)/(a^2*c0*rc) + (4*H^2*φ*pd[varphi, "11"])/(a^2*c0^2) - (8*Hd*φ*pd[varphi, "11"])/(a^2*c0^2) - (4*Hd*φ*pd[varphi, "11"])/(a^2*c0*H*rc) - (4*H*pd[varphi, "0"]*pd[varphi, "11"])/(a^2*c0) - (2*pd[varphi, "12"]^2)/a^4 - (2*pd[varphi, "13"]^2)/a^4 - (2*H^2*pd[varphi, "2"]^2)/(a^2*c0^2) - (H*pd[varphi, "2"]^2)/(a^2*c0*rc) + (4*H^2*φ*pd[varphi, "22"])/(a^2*c0^2) - (8*Hd*φ*pd[varphi, "22"])/(a^2*c0^2) - (4*Hd*φ*pd[varphi, "22"])/(a^2*c0*H*rc) - (4*H*pd[varphi, "0"]*pd[varphi, "22"])/(a^2*c0) + (2*pd[varphi, "11"]*pd[varphi, "22"])/a^4 - (2*pd[varphi, "23"]^2)/a^4 - (2*H^2*pd[varphi, "3"]^2)/(a^2*c0^2) - (H*pd[varphi, "3"]^2)/(a^2*c0*rc) + (4*H^2*φ*pd[varphi, "33"])/(a^2*c0^2) - (8*Hd*φ*pd[varphi, "33"])/(a^2*c0^2) - (4*Hd*φ*pd[varphi, "33"])/(a^2*c0*H*rc) - (4*H*pd[varphi, "0"]*pd[varphi, "33"])/(a^2*c0) + (2*pd[varphi, "11"]*pd[varphi, "33"])/a^4 + (2*pd[varphi, "22"]*pd[varphi, "33"])/a^4)/2
+TEXFORM:   \frac{1}{2} \left(-\frac{4 H \varphi _0 \varphi _{11}}{a^2 \text{c0}}-\frac{4 H \varphi _0 \varphi _{22}}{a^2 \text{c0}}-\frac{4 H \varphi _0 \varphi _{33}}{a^2 \text{c0}}+\frac{6 \dot{H} \varphi  \varphi _0}{\text{c0}^2 r_c}-\frac{3 H \varphi _0{}^2}{\text{c0} r_c}-\frac{12 H^3 \varphi  \varphi _0}{\text{c0}^3}+\frac{12 \dot{H} H \varphi  \varphi _0}{\text{c0}^3}+\frac{6 H^2 \varphi _0{}^2}{\text{c0}^2}-\frac{H \varphi _1{}^2}{a^2 \text{c0} r_c}-\frac{2 H^2 \varphi _1{}^2}{a^2 \text{c0}^2}+\frac{2 \varphi _{11} \varphi _{22}}{a^4}+\frac{2 \varphi _{11} \varphi _{33}}{a^4}-\frac{4 \dot{H} \varphi  \varphi _{11}}{a^2 \text{c0} H r_c}+\frac{4 H^2 \varphi  \varphi _{11}}{a^2 \text{c0}^2}-\frac{8 \dot{H} \varphi  \varphi _{11}}{a^2 \text{c0}^2}-\frac{2 \varphi _{12}{}^2}{a^4}-\frac{2 \varphi _{13}{}^2}{a^4}-\frac{H \varphi _2{}^2}{a^2 \text{c0} r_c}-\frac{2 H^2 \varphi _2{}^2}{a^2 \text{c0}^2}+\frac{2 \varphi _{22} \varphi _{33}}{a^4}-\frac{4 \dot{H} \varphi  \varphi _{22}}{a^2 \text{c0} H r_c}+\frac{4 H^2 \varphi  \varphi _{22}}{a^2 \text{c0}^2}-\frac{8 \dot{H} \varphi  \varphi _{22}}{a^2 \text{c0}^2}-\frac{2 \varphi _{23}{}^2}{a^4}-\frac{H \varphi _3{}^2}{a^2 \text{c0} r_c}-\frac{2 H^2 \varphi _3{}^2}{a^2 \text{c0}^2}-\frac{4 \dot{H} \varphi  \varphi _{33}}{a^2 \text{c0} H r_c}+\frac{4 H^2 \varphi  \varphi _{33}}{a^2 \text{c0}^2}-\frac{8 \dot{H} \varphi  \varphi _{33}}{a^2 \text{c0}^2}+\frac{6 \dot{H}^2 \varphi ^2}{\text{c0}^3 H r_c}-\frac{12 \dot{H} H^2 \varphi ^2}{\text{c0}^4}+\frac{6 \dot{H}^2 \varphi ^2}{\text{c0}^4}\right)
+
+=== Israel_01 [bg] ===
+INPUTFORM: 0
+TEXFORM:   0
+
+=== Israel_01 [epsg] ===
+INPUTFORM: ((-6*a^2*B1*H^2)/c0^5 - (4*a^2*B1*Hd)/c0^5 - (6*a^2*B1*H)/(c0^4*rc) - (2*a^2*B1*Hd)/(c0^4*H*rc) - pd[B1, "22"]/c0^3 - pd[B1, "33"]/c0^3 - (a^2*pd[B1, "y"])/(c0^3*rc) + pd[B2, "12"]/c0^3 + pd[B3, "13"]/c0^3 + (4*H*pd[Phi, "1"])/c0^3 + (4*pd[Psi, "01"])/c0^2)/2
+TEXFORM:   \frac{1}{2} \left(\frac{4 \Psi _{01}}{\text{c0}^2}+\frac{4 H \Phi _1}{\text{c0}^3}+\frac{\text{B2}_{12}}{\text{c0}^3}+\frac{\text{B3}_{13}}{\text{c0}^3}-\frac{\text{B1}_{22}}{\text{c0}^3}-\frac{\text{B1}_{33}}{\text{c0}^3}-\frac{6 a^2 \text{B1} H}{\text{c0}^4 r_c}-\frac{2 a^2 \text{B1} \dot{H}}{\text{c0}^4 H r_c}-\frac{a^2 \text{B1}_{\text{y}}}{\text{c0}^3 r_c}-\frac{6 a^2 \text{B1} H^2}{\text{c0}^5}-\frac{4 a^2 \text{B1} \dot{H}}{\text{c0}^5}\right)
+
+=== Israel_01 [epsphi1] ===
+INPUTFORM: (2*H*pd[varphi, "01"])/c0 + pd[varphi, "01"]/rc - (2*H^2*pd[varphi, "1"])/c0^2 - (H*pd[varphi, "1"])/(c0*rc)
+TEXFORM:   \frac{\varphi _{01}}{r_c}+\frac{2 H \varphi _{01}}{\text{c0}}-\frac{H \varphi _1}{\text{c0} r_c}-\frac{2 H^2 \varphi _1}{\text{c0}^2}
+
+=== Israel_01 [epsphi2] ===
+INPUTFORM: (2*H^2*φ*pd[varphi, "01"])/c0^2 - (2*H*pd[varphi, "0"]*pd[varphi, "01"])/c0 - (2*H^3*φ*pd[varphi, "1"])/c0^3 + (2*H*Hd*φ*pd[varphi, "1"])/c0^3 + (Hd*φ*pd[varphi, "1"])/(c0^2*rc) + (H^2*pd[varphi, "0"]*pd[varphi, "1"])/c0^2 - (2*H*pd[varphi, "0"]*pd[varphi, "1"])/(c0*rc) - (pd[varphi, "02"]*pd[varphi, "12"])/a^2 - (pd[varphi, "03"]*pd[varphi, "13"])/a^2 + (H*pd[varphi, "12"]*pd[varphi, "2"])/(a^2*c0) + (pd[varphi, "01"]*pd[varphi, "22"])/a^2 - (H*pd[varphi, "1"]*pd[varphi, "22"])/(a^2*c0) + (H*pd[varphi, "13"]*pd[varphi, "3"])/(a^2*c0) + (pd[varphi, "01"]*pd[varphi, "33"])/a^2 - (H*pd[varphi, "1"]*pd[varphi, "33"])/(a^2*c0)
+TEXFORM:   -\frac{2 H \varphi _0 \varphi _{01}}{\text{c0}}-\frac{2 H \varphi _0 \varphi _1}{\text{c0} r_c}+\frac{H^2 \varphi _0 \varphi _1}{\text{c0}^2}+\frac{\varphi _{01} \varphi _{22}}{a^2}+\frac{\varphi _{01} \varphi _{33}}{a^2}+\frac{2 H^2 \varphi  \varphi _{01}}{\text{c0}^2}-\frac{\varphi _{02} \varphi _{12}}{a^2}-\frac{\varphi _{03} \varphi _{13}}{a^2}-\frac{H \varphi _1 \varphi _{22}}{a^2 \text{c0}}-\frac{H \varphi _1 \varphi _{33}}{a^2 \text{c0}}+\frac{\dot{H} \varphi  \varphi _1}{\text{c0}^2 r_c}-\frac{2 H^3 \varphi  \varphi _1}{\text{c0}^3}+\frac{2 \dot{H} H \varphi  \varphi _1}{\text{c0}^3}+\frac{H \varphi _{12} \varphi _2}{a^2 \text{c0}}+\frac{H \varphi _{13} \varphi _3}{a^2 \text{c0}}
+
+=== Israel_11 [bg] ===
+INPUTFORM: (-3*a^2*H^2)/c0^2 - (2*a^2*Hd)/c0^2 - (3*a^2*H)/(c0*rc) - (a^2*Hd)/(c0*H*rc)
+TEXFORM:   -\frac{3 a^2 H}{\text{c0} r_c}-\frac{a^2 \dot{H}}{\text{c0} H r_c}-\frac{3 a^2 H^2}{\text{c0}^2}-\frac{2 a^2 \dot{H}}{\text{c0}^2}
+
+=== Israel_11 [epsg] ===
+INPUTFORM: (6*a^2*H^2*Φ)/c0^4 + (4*a^2*Hd*Φ)/c0^4 + (6*a^2*H^2*Ψ)/c0^4 + (4*a^2*Hd*Ψ)/c0^4 + (6*a^2*H*Ψ)/(c0^3*rc) + (2*a^2*Hd*Ψ)/(c0^3*H*rc) + (a^2*pd[B2, "02"])/c0^3 + (3*a^2*H*pd[B2, "2"])/c0^4 + (a^2*pd[B3, "03"])/c0^3 + (3*a^2*H*pd[B3, "3"])/c0^4 + (2*a^2*H*pd[Phi, "0"])/c0^3 + pd[Phi, "22"]/c0^2 + pd[Phi, "33"]/c0^2 + (a^2*pd[Phi, "y"])/(c0^2*rc) + (6*a^2*H*pd[Psi, "0"])/c0^3 + (2*a^2*pd[Psi, "00"])/c0^2 - pd[Psi, "22"]/c0^2 - pd[Psi, "33"]/c0^2 - (2*a^2*pd[Psi, "y"])/(c0^2*rc)
+TEXFORM:   \frac{2 a^2 H \Phi _0}{\text{c0}^3}+\frac{6 a^2 H \Psi _0}{\text{c0}^3}+\frac{2 a^2 \Psi _{00}}{\text{c0}^2}+\frac{a^2 \text{B2}_{02}}{\text{c0}^3}+\frac{a^2 \text{B3}_{03}}{\text{c0}^3}+\frac{3 a^2 H \text{B2}_2}{\text{c0}^4}+\frac{\Phi _{22}}{\text{c0}^2}-\frac{\Psi _{22}}{\text{c0}^2}+\frac{3 a^2 H \text{B3}_3}{\text{c0}^4}+\frac{\Phi _{33}}{\text{c0}^2}-\frac{\Psi _{33}}{\text{c0}^2}+\frac{6 a^2 H \Psi }{\text{c0}^3 r_c}+\frac{2 a^2 \dot{H} \Psi }{\text{c0}^3 H r_c}+\frac{a^2 \Phi _{\text{y}}}{\text{c0}^2 r_c}-\frac{2 a^2 \Psi _{\text{y}}}{\text{c0}^2 r_c}+\frac{6 a^2 H^2 \Phi }{\text{c0}^4}+\frac{6 a^2 H^2 \Psi }{\text{c0}^4}+\frac{4 a^2 \dot{H} \Phi }{\text{c0}^4}+\frac{4 a^2 \dot{H} \Psi }{\text{c0}^4}
+
+=== Israel_11 [epsphi1] ===
+INPUTFORM: (-2*a^2*H*Hd*φ)/c0^3 - (2*a^2*Hd^2*φ)/(c0^3*H) + (3*a^2*H^2*φ)/(c0^2*rc) - (a^2*Hd^2*φ)/(c0^2*H^2*rc) + (4*a^2*H^2*pd[varphi, "0"])/c0^2 + (2*a^2*Hd*pd[varphi, "0"])/c0^2 + (2*a^2*H*pd[varphi, "0"])/(c0*rc) + (2*a^2*H*pd[varphi, "00"])/c0 + (a^2*pd[varphi, "00"])/rc - (2*H*pd[varphi, "22"])/c0 - (Hd*pd[varphi, "22"])/(c0*H) - pd[varphi, "22"]/rc - (2*H*pd[varphi, "33"])/c0 - (Hd*pd[varphi, "33"])/(c0*H) - pd[varphi, "33"]/rc
+TEXFORM:   \frac{2 a^2 H \varphi _0}{\text{c0} r_c}+\frac{4 a^2 H^2 \varphi _0}{\text{c0}^2}+\frac{2 a^2 \dot{H} \varphi _0}{\text{c0}^2}+\frac{a^2 \varphi _{00}}{r_c}+\frac{2 a^2 H \varphi _{00}}{\text{c0}}-\frac{\varphi _{22}}{r_c}-\frac{2 H \varphi _{22}}{\text{c0}}-\frac{\dot{H} \varphi _{22}}{\text{c0} H}-\frac{\varphi _{33}}{r_c}-\frac{2 H \varphi _{33}}{\text{c0}}-\frac{\dot{H} \varphi _{33}}{\text{c0} H}+\frac{3 a^2 H^2 \varphi }{\text{c0}^2 r_c}-\frac{a^2 \dot{H}^2 \varphi }{\text{c0}^2 H^2 r_c}-\frac{2 a^2 \dot{H}^2 \varphi }{\text{c0}^3 H}-\frac{2 a^2 H \dot{H} \varphi }{\text{c0}^3}
+
+=== Israel_11 [epsphi2] ===
+INPUTFORM: ((-4*a^2*H^2*Hd*φ^2)/c0^4 - (8*a^2*Hd^2*φ^2)/c0^4 - (4*a^2*Hd^3*φ^2)/(c0^4*H^2) - (2*a^2*Hd^2*φ^2)/(c0^3*H*rc) - (2*a^2*Hd^3*φ^2)/(c0^3*H^3*rc) + (8*a^2*H^3*φ*pd[varphi, "0"])/c0^3 + (20*a^2*H*Hd*φ*pd[varphi, "0"])/c0^3 + (4*a^2*Hd^2*φ*pd[varphi, "0"])/(c0^3*H) + (4*a^2*Hdd*φ*pd[varphi, "0"])/c0^3 + (6*a^2*Hd*φ*pd[varphi, "0"])/(c0^2*rc) - (2*a^2*Hd^2*φ*pd[varphi, "0"])/(c0^2*H^2*rc) + (2*a^2*Hdd*φ*pd[varphi, "0"])/(c0^2*H*rc) - (4*a^2*H^2*pd[varphi, "0"]^2)/c0^2 - (a^2*H*pd[varphi, "0"]^2)/(c0*rc) + (a^2*Hd*pd[varphi, "0"]^2)/(c0*H*rc) + (4*a^2*H^2*φ*pd[varphi, "00"])/c0^2 + (8*a^2*Hd*φ*pd[varphi, "00"])/c0^2 + (4*a^2*Hd*φ*pd[varphi, "00"])/(c0*H*rc) - (4*a^2*H*pd[varphi, "0"]*pd[varphi, "00"])/c0 - 2*pd[varphi, "02"]^2 - 2*pd[varphi, "03"]^2 - (3*H*pd[varphi, "1"]^2)/(c0*rc) - (Hd*pd[varphi, "1"]^2)/(c0*H*rc) + (4*H*pd[varphi, "02"]*pd[varphi, "2"])/c0 + (2*Hd*pd[varphi, "2"]^2)/c0^2 + (H*pd[varphi, "2"]^2)/(c0*rc) + (Hd*pd[varphi, "2"]^2)/(c0*H*rc) - (4*H^2*φ*pd[varphi, "22"])/c0^2 - (4*Hd*φ*pd[varphi, "22"])/c0^2 - (2*Hd^2*φ*pd[varphi, "22"])/(c0^2*H^2) + (2*H*pd[varphi, "0"]*pd[varphi, "22"])/c0 + 2*pd[varphi, "00"]*pd[varphi, "22"] + (2*pd[varphi, "23"]^2)/a^2 + (4*H*pd[varphi, "03"]*pd[varphi, "3"])/c0 + (2*Hd*pd[varphi, "3"]^2)/c0^2 + (H*pd[varphi, "3"]^2)/(c0*rc) + (Hd*pd[varphi, "3"]^2)/(c0*H*rc) - (4*H^2*φ*pd[varphi, "33"])/c0^2 - (4*Hd*φ*pd[varphi, "33"])/c0^2 - (2*Hd^2*φ*pd[varphi, "33"])/(c0^2*H^2) + (2*H*pd[varphi, "0"]*pd[varphi, "33"])/c0 + 2*pd[varphi, "00"]*pd[varphi, "33"] - (2*pd[varphi, "22"]*pd[varphi, "33"])/a^2)/2
+TEXFORM:   \frac{1}{2} \left(-\frac{4 a^2 H \varphi _0 \varphi _{00}}{\text{c0}}+\frac{2 H \varphi _0 \varphi _{22}}{\text{c0}}+\frac{2 H \varphi _0 \varphi _{33}}{\text{c0}}-\frac{2 a^2 \dot{H}^2 \varphi  \varphi _0}{\text{c0}^2 H^2 r_c}+\frac{2 a^2 \varphi  \varphi _0 \overset{\ddot{ }}{H}}{\text{c0}^2 H r_c}+\frac{6 a^2 \dot{H} \varphi  \varphi _0}{\text{c0}^2 r_c}-\frac{a^2 H \varphi _0{}^2}{\text{c0} r_c}+\frac{a^2 \dot{H} \varphi _0{}^2}{\text{c0} H r_c}+\frac{8 a^2 H^3 \varphi  \varphi _0}{\text{c0}^3}+\frac{4 a^2 \varphi  \varphi _0 \overset{\ddot{ }}{H}}{\text{c0}^3}+\frac{20 a^2 \dot{H} H \varphi  \varphi _0}{\text{c0}^3}+\frac{4 a^2 \dot{H}^2 \varphi  \varphi _0}{\text{c0}^3 H}-\frac{4 a^2 H^2 \varphi _0{}^2}{\text{c0}^2}+2 \varphi _{00} \varphi _{22}+2 \varphi _{00} \varphi _{33}+\frac{4 a^2 \dot{H} \varphi  \varphi _{00}}{\text{c0} H r_c}+\frac{4 a^2 H^2 \varphi  \varphi _{00}}{\text{c0}^2}+\frac{8 a^2 \dot{H} \varphi  \varphi _{00}}{\text{c0}^2}+\frac{4 H \varphi _{02} \varphi _2}{\text{c0}}-2 \varphi _{02}{}^2+\frac{4 H \varphi _{03} \varphi _3}{\text{c0}}-2 \varphi _{03}{}^2-\frac{3 H \varphi _1{}^2}{\text{c0} r_c}-\frac{\dot{H} \varphi _1{}^2}{\text{c0} H r_c}+\frac{H \varphi _2{}^2}{\text{c0} r_c}+\frac{\dot{H} \varphi _2{}^2}{\text{c0} H r_c}+\frac{2 \dot{H} \varphi _2{}^2}{\text{c0}^2}-\frac{2 \varphi _{22} \varphi _{33}}{a^2}-\frac{4 H^2 \varphi  \varphi _{22}}{\text{c0}^2}-\frac{2 \dot{H}^2 \varphi  \varphi _{22}}{\text{c0}^2 H^2}-\frac{4 \dot{H} \varphi  \varphi _{22}}{\text{c0}^2}+\frac{2 \varphi _{23}{}^2}{a^2}+\frac{H \varphi _3{}^2}{\text{c0} r_c}+\frac{\dot{H} \varphi _3{}^2}{\text{c0} H r_c}+\frac{2 \dot{H} \varphi _3{}^2}{\text{c0}^2}-\frac{4 H^2 \varphi  \varphi _{33}}{\text{c0}^2}-\frac{2 \dot{H}^2 \varphi  \varphi _{33}}{\text{c0}^2 H^2}-\frac{4 \dot{H} \varphi  \varphi _{33}}{\text{c0}^2}-\frac{2 a^2 \dot{H}^3 \varphi ^2}{\text{c0}^3 H^3 r_c}-\frac{2 a^2 \dot{H}^2 \varphi ^2}{\text{c0}^3 H r_c}-\frac{4 a^2 \dot{H} H^2 \varphi ^2}{\text{c0}^4}-\frac{4 a^2 \dot{H}^3 \varphi ^2}{\text{c0}^4 H^2}-\frac{8 a^2 \dot{H}^2 \varphi ^2}{\text{c0}^4}\right)
+
+=== Israel_12 [bg] ===
+INPUTFORM: 0
+TEXFORM:   0
+
+=== Israel_12 [epsg] ===
+INPUTFORM: (-((a^2*pd[B1, "02"])/c0^3) - (3*a^2*H*pd[B1, "2"])/c0^4 - (a^2*pd[B2, "01"])/c0^3 - (3*a^2*H*pd[B2, "1"])/c0^4 - (2*pd[Phi, "12"])/c0^2 + (2*pd[Psi, "12"])/c0^2)/2
+TEXFORM:   \frac{1}{2} \left(-\frac{a^2 \text{B2}_{01}}{\text{c0}^3}-\frac{a^2 \text{B1}_{02}}{\text{c0}^3}-\frac{3 a^2 H \text{B2}_1}{\text{c0}^4}-\frac{2 \Phi _{12}}{\text{c0}^2}+\frac{2 \Psi _{12}}{\text{c0}^2}-\frac{3 a^2 H \text{B1}_2}{\text{c0}^4}\right)
+
+=== Israel_12 [epsphi1] ===
+INPUTFORM: (2*H*pd[varphi, "12"])/c0 + (Hd*pd[varphi, "12"])/(c0*H) + pd[varphi, "12"]/rc
+TEXFORM:   \frac{\varphi _{12}}{r_c}+\frac{2 H \varphi _{12}}{\text{c0}}+\frac{\dot{H} \varphi _{12}}{\text{c0} H}
+
+=== Israel_12 [epsphi2] ===
+INPUTFORM: pd[varphi, "01"]*pd[varphi, "02"] - (H*pd[varphi, "02"]*pd[varphi, "1"])/c0 + (2*H^2*φ*pd[varphi, "12"])/c0^2 + (2*Hd*φ*pd[varphi, "12"])/c0^2 + (Hd^2*φ*pd[varphi, "12"])/(c0^2*H^2) - (H*pd[varphi, "0"]*pd[varphi, "12"])/c0 - pd[varphi, "00"]*pd[varphi, "12"] - (H*pd[varphi, "01"]*pd[varphi, "2"])/c0 - (Hd*pd[varphi, "1"]*pd[varphi, "2"])/c0^2 - (2*H*pd[varphi, "1"]*pd[varphi, "2"])/(c0*rc) - (Hd*pd[varphi, "1"]*pd[varphi, "2"])/(c0*H*rc) - (pd[varphi, "13"]*pd[varphi, "23"])/a^2 + (pd[varphi, "12"]*pd[varphi, "33"])/a^2
+TEXFORM:   -\frac{H \varphi _0 \varphi _{12}}{\text{c0}}-\varphi _{00} \varphi _{12}+\varphi _{01} \varphi _{02}-\frac{H \varphi _{01} \varphi _2}{\text{c0}}-\frac{H \varphi _{02} \varphi _1}{\text{c0}}-\frac{2 H \varphi _1 \varphi _2}{\text{c0} r_c}-\frac{\dot{H} \varphi _1 \varphi _2}{\text{c0} H r_c}-\frac{\dot{H} \varphi _1 \varphi _2}{\text{c0}^2}+\frac{\varphi _{12} \varphi _{33}}{a^2}+\frac{2 H^2 \varphi  \varphi _{12}}{\text{c0}^2}+\frac{\dot{H}^2 \varphi  \varphi _{12}}{\text{c0}^2 H^2}+\frac{2 \dot{H} \varphi  \varphi _{12}}{\text{c0}^2}-\frac{\varphi _{13} \varphi _{23}}{a^2}
+
+=== Israel_trace_combo [bg] ===
+INPUTFORM: -3*((4*H^2)/c0^2 + (2*Hd)/c0^2 + (4*H)/(c0*rc) + Hd/(c0*H*rc))
+TEXFORM:   -3 \left(\frac{4 H}{\text{c0} r_c}+\frac{\dot{H}}{\text{c0} H r_c}+\frac{4 H^2}{\text{c0}^2}+\frac{2 \dot{H}}{\text{c0}^2}\right)
+
+=== Israel_trace_combo [epsg] ===
+INPUTFORM: (18*H^2*Φ)/c0^4 + (12*Hd*Φ)/c0^4 - (6*H*Φ)/(c0^3*rc) + (18*H^2*Ψ)/c0^4 + (12*Hd*Ψ)/c0^4 + (18*H*Ψ)/(c0^3*rc) + (6*Hd*Ψ)/(c0^3*H*rc) + (2*pd[B1, "01"])/c0^3 + (8*H*pd[B1, "1"])/c0^4 + (2*pd[B2, "02"])/c0^3 + (8*H*pd[B2, "2"])/c0^4 + (2*pd[B3, "03"])/c0^3 + (8*H*pd[B3, "3"])/c0^4 + (6*H*pd[Phi, "0"])/c0^3 + (2*pd[Phi, "11"])/(a^2*c0^2) + (2*pd[Phi, "22"])/(a^2*c0^2) + (2*pd[Phi, "33"])/(a^2*c0^2) + (3*pd[Phi, "y"])/(c0^2*rc) + (24*H*pd[Psi, "0"])/c0^3 + (6*pd[Psi, "00"])/c0^2 - (4*pd[Psi, "11"])/(a^2*c0^2) - (4*pd[Psi, "22"])/(a^2*c0^2) - (4*pd[Psi, "33"])/(a^2*c0^2) - (9*pd[Psi, "y"])/(c0^2*rc)
+TEXFORM:   \frac{6 H \Phi _0}{\text{c0}^3}+\frac{24 H \Psi _0}{\text{c0}^3}+\frac{6 \Psi _{00}}{\text{c0}^2}+\frac{2 \text{B1}_{01}}{\text{c0}^3}+\frac{2 \text{B2}_{02}}{\text{c0}^3}+\frac{2 \text{B3}_{03}}{\text{c0}^3}+\frac{8 H \text{B1}_1}{\text{c0}^4}+\frac{2 \Phi _{11}}{a^2 \text{c0}^2}-\frac{4 \Psi _{11}}{a^2 \text{c0}^2}+\frac{8 H \text{B2}_2}{\text{c0}^4}+\frac{2 \Phi _{22}}{a^2 \text{c0}^2}-\frac{4 \Psi _{22}}{a^2 \text{c0}^2}+\frac{8 H \text{B3}_3}{\text{c0}^4}+\frac{2 \Phi _{33}}{a^2 \text{c0}^2}-\frac{4 \Psi _{33}}{a^2 \text{c0}^2}-\frac{6 H \Phi }{\text{c0}^3 r_c}+\frac{18 H \Psi }{\text{c0}^3 r_c}+\frac{6 \dot{H} \Psi }{\text{c0}^3 H r_c}+\frac{3 \Phi _{\text{y}}}{\text{c0}^2 r_c}-\frac{9 \Psi _{\text{y}}}{\text{c0}^2 r_c}+\frac{18 H^2 \Phi }{\text{c0}^4}+\frac{18 H^2 \Psi }{\text{c0}^4}+\frac{12 \dot{H} \Phi }{\text{c0}^4}+\frac{12 \dot{H} \Psi }{\text{c0}^4}
+
+=== Israel_trace_combo [epsphi1] ===
+INPUTFORM: (-6*Hd^2*φ)/(c0^3*H) + (12*H^2*φ)/(c0^2*rc) + (6*Hd*φ)/(c0^2*rc) - (3*Hd^2*φ)/(c0^2*H^2*rc) + (18*H^2*pd[varphi, "0"])/c0^2 + (6*Hd*pd[varphi, "0"])/c0^2 + (9*H*pd[varphi, "0"])/(c0*rc) + (6*H*pd[varphi, "00"])/c0 + (3*pd[varphi, "00"])/rc - (6*H*pd[varphi, "11"])/(a^2*c0) - (2*Hd*pd[varphi, "11"])/(a^2*c0*H) - (3*pd[varphi, "11"])/(a^2*rc) - (6*H*pd[varphi, "22"])/(a^2*c0) - (2*Hd*pd[varphi, "22"])/(a^2*c0*H) - (3*pd[varphi, "22"])/(a^2*rc) - (6*H*pd[varphi, "33"])/(a^2*c0) - (2*Hd*pd[varphi, "33"])/(a^2*c0*H) - (3*pd[varphi, "33"])/(a^2*rc)
+TEXFORM:   \frac{9 H \varphi _0}{\text{c0} r_c}+\frac{18 H^2 \varphi _0}{\text{c0}^2}+\frac{6 \dot{H} \varphi _0}{\text{c0}^2}+\frac{3 \varphi _{00}}{r_c}+\frac{6 H \varphi _{00}}{\text{c0}}-\frac{3 \varphi _{11}}{a^2 r_c}-\frac{6 H \varphi _{11}}{a^2 \text{c0}}-\frac{2 \dot{H} \varphi _{11}}{a^2 \text{c0} H}-\frac{3 \varphi _{22}}{a^2 r_c}-\frac{6 H \varphi _{22}}{a^2 \text{c0}}-\frac{2 \dot{H} \varphi _{22}}{a^2 \text{c0} H}-\frac{3 \varphi _{33}}{a^2 r_c}-\frac{6 H \varphi _{33}}{a^2 \text{c0}}-\frac{2 \dot{H} \varphi _{33}}{a^2 \text{c0} H}+\frac{12 H^2 \varphi }{\text{c0}^2 r_c}-\frac{3 \dot{H}^2 \varphi }{\text{c0}^2 H^2 r_c}+\frac{6 \dot{H} \varphi }{\text{c0}^2 r_c}-\frac{6 \dot{H}^2 \varphi }{\text{c0}^3 H}
+
+=== Israel_trace_combo [epsphi2] ===
+INPUTFORM: ((-30*Hd^2*φ^2)/c0^4 - (12*Hd^3*φ^2)/(c0^4*H^2) - (12*Hd^2*φ^2)/(c0^3*H*rc) - (6*Hd^3*φ^2)/(c0^3*H^3*rc) + (36*H^3*φ*pd[varphi, "0"])/c0^3 + (48*H*Hd*φ*pd[varphi, "0"])/c0^3 + (12*Hd^2*φ*pd[varphi, "0"])/(c0^3*H) + (12*Hdd*φ*pd[varphi, "0"])/c0^3 + (12*Hd*φ*pd[varphi, "0"])/(c0^2*rc) - (6*Hd^2*φ*pd[varphi, "0"])/(c0^2*H^2*rc) + (6*Hdd*φ*pd[varphi, "0"])/(c0^2*H*rc) - (18*H^2*pd[varphi, "0"]^2)/c0^2 + (3*Hd*pd[varphi, "0"]^2)/(c0*H*rc) + (12*H^2*φ*pd[varphi, "00"])/c0^2 + (24*Hd*φ*pd[varphi, "00"])/c0^2 + (12*Hd*φ*pd[varphi, "00"])/(c0*H*rc) - (12*H*pd[varphi, "0"]*pd[varphi, "00"])/c0 - (4*pd[varphi, "01"]^2)/a^2 - (4*pd[varphi, "02"]^2)/a^2 - (4*pd[varphi, "03"]^2)/a^2 + (8*H*pd[varphi, "01"]*pd[varphi, "1"])/(a^2*c0) + (2*H^2*pd[varphi, "1"]^2)/(a^2*c0^2) + (4*Hd*pd[varphi, "1"]^2)/(a^2*c0^2) + (Hd*pd[varphi, "1"]^2)/(a^2*c0*H*rc) - (12*H^2*φ*pd[varphi, "11"])/(a^2*c0^2) - (4*Hd^2*φ*pd[varphi, "11"])/(a^2*c0^2*H^2) + (4*Hd*φ*pd[varphi, "11"])/(a^2*c0*H*rc) + (8*H*pd[varphi, "0"]*pd[varphi, "11"])/(a^2*c0) + (4*pd[varphi, "00"]*pd[varphi, "11"])/a^2 + (4*pd[varphi, "12"]^2)/a^4 + (4*pd[varphi, "13"]^2)/a^4 + (8*H*pd[varphi, "02"]*pd[varphi, "2"])/(a^2*c0) + (2*H^2*pd[varphi, "2"]^2)/(a^2*c0^2) + (4*Hd*pd[varphi, "2"]^2)/(a^2*c0^2) + (Hd*pd[varphi, "2"]^2)/(a^2*c0*H*rc) - (12*H^2*φ*pd[varphi, "22"])/(a^2*c0^2) - (4*Hd^2*φ*pd[varphi, "22"])/(a^2*c0^2*H^2) + (4*Hd*φ*pd[varphi, "22"])/(a^2*c0*H*rc) + (8*H*pd[varphi, "0"]*pd[varphi, "22"])/(a^2*c0) + (4*pd[varphi, "00"]*pd[varphi, "22"])/a^2 - (4*pd[varphi, "11"]*pd[varphi, "22"])/a^4 + (4*pd[varphi, "23"]^2)/a^4 + (8*H*pd[varphi, "03"]*pd[varphi, "3"])/(a^2*c0) + (2*H^2*pd[varphi, "3"]^2)/(a^2*c0^2) + (4*Hd*pd[varphi, "3"]^2)/(a^2*c0^2) + (Hd*pd[varphi, "3"]^2)/(a^2*c0*H*rc) - (12*H^2*φ*pd[varphi, "33"])/(a^2*c0^2) - (4*Hd^2*φ*pd[varphi, "33"])/(a^2*c0^2*H^2) + (4*Hd*φ*pd[varphi, "33"])/(a^2*c0*H*rc) + (8*H*pd[varphi, "0"]*pd[varphi, "33"])/(a^2*c0) + (4*pd[varphi, "00"]*pd[varphi, "33"])/a^2 - (4*pd[varphi, "11"]*pd[varphi, "33"])/a^4 - (4*pd[varphi, "22"]*pd[varphi, "33"])/a^4)/2
+TEXFORM:   \frac{1}{2} \left(-\frac{12 H \varphi _0 \varphi _{00}}{\text{c0}}+\frac{8 H \varphi _0 \varphi _{11}}{a^2 \text{c0}}+\frac{8 H \varphi _0 \varphi _{22}}{a^2 \text{c0}}+\frac{8 H \varphi _0 \varphi _{33}}{a^2 \text{c0}}-\frac{6 \dot{H}^2 \varphi  \varphi _0}{\text{c0}^2 H^2 r_c}+\frac{6 \varphi  \varphi _0 \overset{\ddot{ }}{H}}{\text{c0}^2 H r_c}+\frac{12 \dot{H} \varphi  \varphi _0}{\text{c0}^2 r_c}+\frac{3 \dot{H} \varphi _0{}^2}{\text{c0} H r_c}+\frac{36 H^3 \varphi  \varphi _0}{\text{c0}^3}+\frac{12 \varphi  \varphi _0 \overset{\ddot{ }}{H}}{\text{c0}^3}+\frac{48 \dot{H} H \varphi  \varphi _0}{\text{c0}^3}+\frac{12 \dot{H}^2 \varphi  \varphi _0}{\text{c0}^3 H}-\frac{18 H^2 \varphi _0{}^2}{\text{c0}^2}+\frac{4 \varphi _{00} \varphi _{11}}{a^2}+\frac{4 \varphi _{00} \varphi _{22}}{a^2}+\frac{4 \varphi _{00} \varphi _{33}}{a^2}+\frac{12 \dot{H} \varphi  \varphi _{00}}{\text{c0} H r_c}+\frac{12 H^2 \varphi  \varphi _{00}}{\text{c0}^2}+\frac{24 \dot{H} \varphi  \varphi _{00}}{\text{c0}^2}+\frac{8 H \varphi _{01} \varphi _1}{a^2 \text{c0}}-\frac{4 \varphi _{01}{}^2}{a^2}+\frac{8 H \varphi _{02} \varphi _2}{a^2 \text{c0}}-\frac{4 \varphi _{02}{}^2}{a^2}+\frac{8 H \varphi _{03} \varphi _3}{a^2 \text{c0}}-\frac{4 \varphi _{03}{}^2}{a^2}+\frac{\dot{H} \varphi _1{}^2}{a^2 \text{c0} H r_c}+\frac{2 H^2 \varphi _1{}^2}{a^2 \text{c0}^2}+\frac{4 \dot{H} \varphi _1{}^2}{a^2 \text{c0}^2}-\frac{4 \varphi _{11} \varphi _{22}}{a^4}-\frac{4 \varphi _{11} \varphi _{33}}{a^4}+\frac{4 \dot{H} \varphi  \varphi _{11}}{a^2 \text{c0} H r_c}-\frac{12 H^2 \varphi  \varphi _{11}}{a^2 \text{c0}^2}-\frac{4 \dot{H}^2 \varphi  \varphi _{11}}{a^2 \text{c0}^2 H^2}+\frac{4 \varphi _{12}{}^2}{a^4}+\frac{4 \varphi _{13}{}^2}{a^4}+\frac{\dot{H} \varphi _2{}^2}{a^2 \text{c0} H r_c}+\frac{2 H^2 \varphi _2{}^2}{a^2 \text{c0}^2}+\frac{4 \dot{H} \varphi _2{}^2}{a^2 \text{c0}^2}-\frac{4 \varphi _{22} \varphi _{33}}{a^4}+\frac{4 \dot{H} \varphi  \varphi _{22}}{a^2 \text{c0} H r_c}-\frac{12 H^2 \varphi  \varphi _{22}}{a^2 \text{c0}^2}-\frac{4 \dot{H}^2 \varphi  \varphi _{22}}{a^2 \text{c0}^2 H^2}+\frac{4 \varphi _{23}{}^2}{a^4}+\frac{\dot{H} \varphi _3{}^2}{a^2 \text{c0} H r_c}+\frac{2 H^2 \varphi _3{}^2}{a^2 \text{c0}^2}+\frac{4 \dot{H} \varphi _3{}^2}{a^2 \text{c0}^2}+\frac{4 \dot{H} \varphi  \varphi _{33}}{a^2 \text{c0} H r_c}-\frac{12 H^2 \varphi  \varphi _{33}}{a^2 \text{c0}^2}-\frac{4 \dot{H}^2 \varphi  \varphi _{33}}{a^2 \text{c0}^2 H^2}-\frac{6 \dot{H}^3 \varphi ^2}{\text{c0}^3 H^3 r_c}-\frac{12 \dot{H}^2 \varphi ^2}{\text{c0}^3 H r_c}-\frac{12 \dot{H}^3 \varphi ^2}{\text{c0}^4 H^2}-\frac{30 \dot{H}^2 \varphi ^2}{\text{c0}^4}\right)
+
+=== QS_Israel_00 [bg] ===
+INPUTFORM: (3*H*(c0 + H*rc))/(c0^2*rc)
+TEXFORM:   \frac{3 H \left(H r_c+\text{c0}\right)}{\text{c0}^2 r_c}
+
+=== QS_Israel_00 [epsg] ===
+INPUTFORM: (6*a^2*H*Φ + 2*c0*rc*pd[Psi, "11"] + 2*c0*rc*pd[Psi, "22"] + 2*c0*rc*pd[Psi, "33"] + 3*a^2*c0*pd[Psi, "y"])/(a^2*c0^3*rc)
+TEXFORM:   \frac{2 \text{c0} \Psi _{11} r_c+2 \text{c0} \Psi _{22} r_c+2 \text{c0} \Psi _{33} r_c+3 a^2 \text{c0} \Psi _{\text{y}}+6 a^2 H \Phi }{a^2 \text{c0}^3 r_c}
+
+=== QS_Israel_00 [epsphi1] ===
+INPUTFORM: ((c0 + 2*H*rc)*(pd[varphi, "11"] + pd[varphi, "22"] + pd[varphi, "33"]))/(a^2*c0*rc)
+TEXFORM:   \frac{\left(\varphi _{11}+\varphi _{22}+\varphi _{33}\right) \left(2 H r_c+\text{c0}\right)}{a^2 \text{c0} r_c}
+
+=== QS_Israel_00 [epsphi2] ===
+INPUTFORM: -((pd[varphi, "12"]^2 + pd[varphi, "13"]^2 - pd[varphi, "11"]*pd[varphi, "22"] + pd[varphi, "23"]^2 - pd[varphi, "11"]*pd[varphi, "33"] - pd[varphi, "22"]*pd[varphi, "33"])/a^4)
+TEXFORM:   -\frac{-\varphi _{11} \varphi _{22}-\varphi _{11} \varphi _{33}+\varphi _{12}{}^2+\varphi _{13}{}^2-\varphi _{22} \varphi _{33}+\varphi _{23}{}^2}{a^4}
+
+=== QS_Israel_11 [bg] ===
+INPUTFORM: -((a^2*(3*c0*H^2 + c0*Hd + 3*H^3*rc + 2*H*Hd*rc))/(c0^2*H*rc))
+TEXFORM:   -\frac{a^2 \left(3 H^3 r_c+2 \dot{H} H r_c+3 \text{c0} H^2+\text{c0} \dot{H}\right)}{\text{c0}^2 H r_c}
+
+=== QS_Israel_11 [epsg] ===
+INPUTFORM: (6*a^2*H^3*rc*Φ + 4*a^2*H*Hd*rc*Φ + 6*a^2*c0*H^2*Ψ + 2*a^2*c0*Hd*Ψ + 6*a^2*H^3*rc*Ψ + 4*a^2*H*Hd*rc*Ψ + c0^2*H*rc*pd[Phi, "22"] + c0^2*H*rc*pd[Phi, "33"] + a^2*c0^2*H*pd[Phi, "y"] - c0^2*H*rc*pd[Psi, "22"] - c0^2*H*rc*pd[Psi, "33"] - 2*a^2*c0^2*H*pd[Psi, "y"])/(c0^4*H*rc)
+TEXFORM:   \frac{\text{c0}^2 H \Phi _{22} r_c-\text{c0}^2 H \Psi _{22} r_c+\text{c0}^2 H \Phi _{33} r_c-\text{c0}^2 H \Psi _{33} r_c+6 a^2 H^3 \Phi  r_c+6 a^2 H^3 \Psi  r_c+4 a^2 \dot{H} H \Phi  r_c+4 a^2 \dot{H} H \Psi  r_c+a^2 \text{c0}^2 H \Phi _{\text{y}}-2 a^2 \text{c0}^2 H \Psi _{\text{y}}+6 a^2 \text{c0} H^2 \Psi +2 a^2 \text{c0} \dot{H} \Psi }{\text{c0}^4 H r_c}
+
+=== QS_Israel_11 [epsphi1] ===
+INPUTFORM: -(((c0*H + (2*H^2 + Hd)*rc)*(pd[varphi, "22"] + pd[varphi, "33"]))/(c0*H*rc))
+TEXFORM:   -\frac{\left(\varphi _{22}+\varphi _{33}\right) \left(\left(2 H^2+\dot{H}\right) r_c+\text{c0} H\right)}{\text{c0} H r_c}
+
+=== QS_Israel_11 [epsphi2] ===
+INPUTFORM: (pd[varphi, "23"]^2 - pd[varphi, "22"]*pd[varphi, "33"])/a^2
+TEXFORM:   \frac{\varphi _{23}{}^2-\varphi _{22} \varphi _{33}}{a^2}
+
+=== QS_Israel_12 [bg] ===
+INPUTFORM: 0
+TEXFORM:   0
+
+=== QS_Israel_12 [epsg] ===
+INPUTFORM: (-pd[Phi, "12"] + pd[Psi, "12"])/c0^2
+TEXFORM:   \frac{\Psi _{12}-\Phi _{12}}{\text{c0}^2}
+
+=== QS_Israel_12 [epsphi1] ===
+INPUTFORM: ((2*H + Hd/H)/c0 + rc^(-1))*pd[varphi, "12"]
+TEXFORM:   \varphi _{12} \left(\frac{1}{r_c}+\frac{2 H+\frac{\dot{H}}{H}}{\text{c0}}\right)
+
+=== QS_Israel_12 [epsphi2] ===
+INPUTFORM: (-(pd[varphi, "13"]*pd[varphi, "23"]) + pd[varphi, "12"]*pd[varphi, "33"])/a^2
+TEXFORM:   \frac{\varphi _{12} \varphi _{33}-\varphi _{13} \varphi _{23}}{a^2}
+
+=== QS_Israel_trace [bg] ===
+INPUTFORM: (-3*(c0*(4*H^2 + Hd) + 2*H*(2*H^2 + Hd)*rc))/(c0^2*H*rc)
+TEXFORM:   -\frac{3 \left(2 H \left(2 H^2+\dot{H}\right) r_c+\text{c0} \left(4 H^2+\dot{H}\right)\right)}{\text{c0}^2 H r_c}
+
+=== QS_Israel_trace [epsg] ===
+INPUTFORM: (-6*a^2*c0*H^2*Φ + 18*a^2*H^3*rc*Φ + 12*a^2*H*Hd*rc*Φ + 18*a^2*c0*H^2*Ψ + 6*a^2*c0*Hd*Ψ + 18*a^2*H^3*rc*Ψ + 12*a^2*H*Hd*rc*Ψ + 2*c0^2*H*rc*pd[Phi, "11"] + 2*c0^2*H*rc*pd[Phi, "22"] + 2*c0^2*H*rc*pd[Phi, "33"] + 3*a^2*c0^2*H*pd[Phi, "y"] - 4*c0^2*H*rc*pd[Psi, "11"] - 4*c0^2*H*rc*pd[Psi, "22"] - 4*c0^2*H*rc*pd[Psi, "33"] - 9*a^2*c0^2*H*pd[Psi, "y"])/(a^2*c0^4*H*rc)
+TEXFORM:   \frac{2 \text{c0}^2 H \Phi _{11} r_c-4 \text{c0}^2 H \Psi _{11} r_c+2 \text{c0}^2 H \Phi _{22} r_c-4 \text{c0}^2 H \Psi _{22} r_c+2 \text{c0}^2 H \Phi _{33} r_c-4 \text{c0}^2 H \Psi _{33} r_c+18 a^2 H^3 \Phi  r_c+18 a^2 H^3 \Psi  r_c+12 a^2 \dot{H} H \Phi  r_c+12 a^2 \dot{H} H \Psi  r_c+3 a^2 \text{c0}^2 H \Phi _{\text{y}}-9 a^2 \text{c0}^2 H \Psi _{\text{y}}-6 a^2 \text{c0} H^2 \Phi +18 a^2 \text{c0} H^2 \Psi +6 a^2 \text{c0} \dot{H} \Psi }{a^2 \text{c0}^4 H r_c}
+
+=== QS_Israel_trace [epsphi1] ===
+INPUTFORM: -(((3*c0*H + 2*(3*H^2 + Hd)*rc)*(pd[varphi, "11"] + pd[varphi, "22"] + pd[varphi, "33"]))/(a^2*c0*H*rc))
+TEXFORM:   -\frac{\left(\varphi _{11}+\varphi _{22}+\varphi _{33}\right) \left(2 \left(3 H^2+\dot{H}\right) r_c+3 \text{c0} H\right)}{a^2 \text{c0} H r_c}
+
+=== QS_Israel_trace [epsphi2] ===
+INPUTFORM: (2*(pd[varphi, "12"]^2 + pd[varphi, "13"]^2 - pd[varphi, "11"]*pd[varphi, "22"] + pd[varphi, "23"]^2 - pd[varphi, "11"]*pd[varphi, "33"] - pd[varphi, "22"]*pd[varphi, "33"]))/a^4
+TEXFORM:   \frac{2 \left(-\varphi _{11} \varphi _{22}-\varphi _{11} \varphi _{33}+\varphi _{12}{}^2+\varphi _{13}{}^2-\varphi _{22} \varphi _{33}+\varphi _{23}{}^2\right)}{a^4}

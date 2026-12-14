@@ -1,0 +1,135 @@
+\section{Theory nDGP}
+The bulk metric is given by:
+\begin{align}
+    g_{00} &= -N^2(t,y)\qty(1+\frac{2\Phi}{c^2}),\\
+    g_{0i} &= A^2(t,y)\frac{B_i}{c^3},\\
+    g_{ij} &= A^2(t,y)\qty(1-\frac{2\Psi}{c^2})\delta_{ij},\\
+    g_{yy} &= 1,
+\end{align}
+and its inverse:
+\begin{align}
+    g^{00} &= -\frac{1}{N^2(t,y)}\qty(1-\frac{2\Phi}{c^2}),\\
+    g^{0i} &= \frac{1}{N^2(t,y)}\frac{B^i}{c^3},\\
+    g^{ij} &= \frac{1}{A^2(t,y)}\qty(1+\frac{2\Psi}{c^2})\delta^{ij},\\
+    g^{yy} &= 1,
+\end{align}
+such that the induced metric on the brane corresponds to the line element of the post-Friedmann expansion to the FLRW metric.
+
+In order to evaluate Israel's junction:
+\begin{equation}
+    \tensor{G}{^{(4)}_{\mu\nu}} - \frac{1}{r_c}\qty(K_{\mu\nu} - \gamma_{\mu\nu}K) = 8\pi G^{(4)} \tensor{T}{^{(4)}_{\mu\nu}},
+\end{equation}
+we need the extrinsic curvature tensor. It is defined as the Lie derivative of the projection tensor, along the normal vector field:
+\begin{align}
+    K_{\mu\nu} &\equiv \frac{1}{2}\mathcal{L}_n P_{\mu\nu} = \frac{1}{2}\mathcal{L}_n \qty(g_{\mu\nu} -n_\mu n_\nu),\\
+    &= \frac{1}{2}\qty(P_{\mu A} \tensor{n}{^A_{,\nu}} + P_{A\nu} \tensor{n}{^A_{,\mu}} + \tensor{P}{_{\mu\nu,A}}n^A)
+\end{align}
+where the normal vector field of a hypersurface $\Sigma$ is defined as:
+\begin{equation}
+    n_A \equiv \partial_A \Sigma.
+\end{equation}
+In particular, given that our metric uses Gaussian-normal coordinates, we have the brane located at $y=\varphi(t,x^i)$. Thus, the normal vector is given by:
+\begin{equation}
+    n_0 = -\frac{\dot{\varphi}}{c}, \qquad n_i = -\varphi_{,i},\qquad n_y=\mathcal{N}^{-1},
+\end{equation}
+\begin{equation}
+    n^0 = \frac{\dot{\varphi}}{N^2c},\qquad n^i=-\frac{\partial^i\varphi}{A^2}, \qquad n^y=\mathcal{N}^{-1}
+\end{equation}
+where $\mathcal{N}$ is its norm, which is:
+\begin{equation}
+    \mathcal{N}=\sqrt{1+\frac{(\partial_i\varphi)^2}{A^2}-\frac{\dot{\varphi}^2}{N^2c^2}} \simeq 1 + \frac{1}{2} \qty[\frac{(\partial_i\varphi)^2}{A^2}-\frac{\dot{\varphi}^2}{N^2c^2}].
+\end{equation}
+Throughout these notes, we will keep terms up to $\mathcal{O}(\varphi^2)$, meaning that terms of order $\mathcal{O}(\varphi^3)$ are dropped, as well as terms that involve products of the brane bending mode, and any other metric perturbation.
+
+The components of the projection tensor are:
+\begin{align}
+    P_{00} &= -N^2\qty(1+\frac{2\Phi}{c^2})-\frac{\dot{\varphi}^2}{c^2},\\
+    P_{0i} &= \frac{A^2B_i}{c^3}-\frac{\dot{\varphi}\varphi_{,i}}{c},\\
+    P_{ij} &= A^2\qty(1-\frac{2\Psi}{c^2})\delta_{ij}-\varphi_{,i}\varphi_{,j},\\
+    P_{0y} &= \frac{\dot{\varphi}}{c},\\
+    P_{iy} &= \varphi_{,i},\\
+    P_{yy} &= \frac{(\partial_i\varphi)^2}{A^2}-\frac{\dot{\varphi}^2}{N^2c^2}
+\end{align}
+
+The extrinsic curvature tensor is given by:
+\begin{align}
+    K_{00} &= -\partial_yN\qty[\qty(1+\frac{2\Phi}{c^2})+\frac{1}{2}\qty(\frac{\dot{\varphi}^2}{c^2}-\frac{(\partial_i\varphi)^2}{a^2})] - \frac{1}{c^2}\qty(\ddot{\varphi} + \partial_y\Phi), \\
+    K_{0i} &= \frac{1}{c}\qty(H\varphi_{,i}-\dot{\varphi}_{,i}) + \frac{1}{c^3}\qty(a\partial_yA B_i + \frac{a^2\partial_y B_i}{2}),\\
+    K_{ij} &= -\varphi_{,ij} + \frac{a^2}{c^2}\qty(H\dot{\varphi}-\partial_y\Psi)\delta_{ij} + a\partial_y A\qty[\qty(1-\frac{2\Psi}{c^2})+\frac{1}{2}\qty(\frac{\dot{\varphi}^2}{c^2}-\frac{(\partial_i\varphi)^2}{a^2})]\delta_{ij},
+\end{align}
+whereas the trace is
+\begin{align}
+    K &= \partial_y\qty(N+\frac{3A}{a})-\frac{\laplacian\varphi}{a^2}+\frac{3\dot{\varphi}^2}{2c^2}\partial_y\qty(N+\frac{A}{a})\\&\quad-\frac{(\partial_i\varphi)^2}{2a^2}\partial_y\qty(N+5\frac{A}{a})+\frac{1}{c^2}\qty[\ddot{\varphi}+3H\dot{\varphi}+\partial_y(\Phi-3\Psi)]
+\end{align}
+By defining $\delta\mathcal{K}_{\mu\nu}\equiv \delta K_{\mu\nu}-\bar{\gamma}_{\mu\nu}\delta K-\delta\gamma_{\mu\nu}\bar{K}$, we have its components:
+\begin{align}
+    \delta\mathcal{K}_{00}&=-\frac{\laplacian\varphi}{a^2} + 2\partial_yN\qty(\frac{\dot\varphi^2}{c^2}-\frac{\Phi}{c^2})+\partial_y\qty(\frac{A}{a})\qty(\frac{9\dot\varphi^2}{2c^2}-\frac{5(\partial_i\varphi)^2}{2a^2})+\frac{1}{c^2}\qty(3H\dot\varphi-3\partial_y\Psi)\\
+    \delta\mathcal{K}_{0i}&=\frac{1}{c}\qty(H\varphi_{,i}-\dot{\varphi}_{,i}) + \frac{1}{c^3}\qty(a\partial_yA B_i + \frac{a^2\partial_y B_i}{2}) + \frac{6\dot\varphi\varphi_{,i}}{c^3}\qty(\dot H +H^2)\\
+    \delta\mathcal{K}_{ij}&=\\
+\end{align}
+\begin{align}
+\delta\mathcal{K}_{00} &= -\frac{1}{a^2}\laplacian\varphi + \frac{1}{c^2}\qty(3H\dot\varphi - 3\partial_y\Psi + 6\frac{\partial_y A}{a}\Phi) \nonumber\\
+&\quad + \qty(\frac{\partial_y A}{a}) \qty[ \frac{9\dot\varphi^2}{2c^2} - \frac{5(\partial_i\varphi)^2}{2a^2} ]
+\end{align}
+
+Now, we need to evaluate the Einstein tensor with the fully induced metric $h$. So, if we consider $g$ to be the perturbed FLRW metric, we can write:
+\begin{equation}
+    \gamma_{\mu\nu} = g_{\mu\nu} + f_{\mu\nu},
+\end{equation}
+such that in standard GR we compute the Einstein tensor with $g$, so we should restrict ourselves to compute everything with $f$. For concreteness, it is:
+\begin{equation}
+    f_{\mu\nu}=\partial_\mu \varphi\partial_\nu\varphi = \nabla_\mu\varphi\nabla_\nu\varphi,
+\end{equation}
+and the connection that we need is:
+\begin{align}
+    \delta\tensor{\Gamma}{^\rho_{\mu\nu}}&=\frac{1}{2}g^{\rho\sigma}\qty(\nabla_\mu f_{\nu\sigma} + \nabla_\nu f_{\sigma\mu}-\nabla_\sigma f_{\mu\nu}),\\
+    &=\nabla^\rho\varphi\nabla_\mu\nabla_\nu\varphi.
+\end{align}
+The explicit terms that appear in last equation are:
+\begin{equation}
+    \nabla^0\varphi=-\frac{\dot{\varphi}}{c},\quad\nabla^i\varphi=\frac{\partial^i\varphi}{a^2}
+\end{equation}
+\begin{equation}
+    \nabla_0\nabla_0\varphi=\frac{\ddot{\varphi}}{c^2},\quad\nabla_0\nabla_i\varphi=\frac{1}{c}\qty(\dot{\varphi}_{,i}-H\varphi_{,i}),\quad \nabla_i\nabla_j\varphi=\varphi_{,ij}-\frac{a^2H\dot{\varphi}}{c^2}\delta_{ij},
+\end{equation}
+such that the components of the difference of the connections is:
+\begin{align}
+\delta \Gamma^0_{00} &= \left( \frac{\ddot{\varphi}}{c^2} \right) \left(- \frac{\dot{\varphi}}{c} \right) =- \frac{\dot{\varphi}\ddot{\varphi}}{c^3} \\
+\delta \Gamma^i_{00} &= \left( \frac{\ddot{\varphi}}{c^2} \right) \left( \frac{\partial^i \varphi}{a^2} \right)=\frac{\ddot{\varphi}\partial^i\varphi}{a^2c^2} \\
+\delta\Gamma^0_{0i} &= -\frac{1}{c^2}\qty(\dot{\varphi}_{,i}-H\varphi_{,i})\dot\varphi,\\
+\delta \Gamma^k_{0j} &=  \frac{1}{c} \left( \dot{\varphi}_{,j} - H \varphi_{,j} \right) \left( \frac{\partial^k \varphi}{a^2} \right) \\
+\delta \Gamma^0_{ij} &= \left( \varphi_{,ij} - \frac{a^2 H \dot{\varphi}}{c^2} \delta_{ij} \right) \left( -\frac{\dot{\varphi}}{c} \right)\\
+\delta\Gamma^i_{jk}&=\qty(\varphi_{,jk}-\frac{a^2H\dot{\varphi}}{c^2}\delta_{jk})\frac{\partial^i\varphi}{a^2}
+\end{align}
+It is worth recalling that the only non-vanishing Christoffel symbols, computed with the background metric are:
+\begin{equation}
+    \Bar{\Gamma}^0_{ij}=\frac{a^2H}{c}\delta_{ij},\quad \Bar{\Gamma}^i_{0j}=\frac{H}{c}\delta^i_j
+\end{equation}
+
+Now lets focus on the perturbed Ricci tensor, given by the Palatini identity:
+\begin{align}
+    \delta R_{\mu\nu}&=\nabla_\rho\delta\Gamma^\rho_{\mu\nu}-\nabla_\nu\delta\Gamma^\rho_{\mu\rho}\\
+    &= \partial_\rho\delta\Gamma^\rho_{\mu\nu}+\bar{\Gamma}^\sigma_{\rho\sigma}\delta\Gamma^\rho_{\mu\nu}+\bar{\Gamma}^\rho_{\mu\nu}\delta\Gamma^\sigma_{\rho\sigma}-\partial_\nu\delta\Gamma^\rho_{\mu\rho}-\bar{\Gamma}^\rho_{\mu\sigma}\delta\Gamma^\sigma_{\nu\rho}-\bar{\Gamma}^\sigma_{\rho\nu}\delta\Gamma^\rho_{\mu\sigma}
+\end{align}
+\begin{align}
+    \delta R_{00} &=\frac{1}{a^2c^2}\qty[\ddot{\varphi}\laplacian\varphi-(\partial_i\dot{\varphi})^2+\dot{H}(\partial_i\varphi)^2+2H\dot\varphi_{,i}\varphi^{,i}],\\
+    \delta R_{0i} &= \frac{1}{a^2 c} \qty(\laplacian\varphi\qty(\dot\varphi_{,i}-H\varphi_{,i})-\varphi_{,ij}\qty(\dot\varphi_{,j}-H\varphi_{,j}))-\frac{\dot\varphi}{c^3}\qty[2H\dot\varphi_{,i}-\qty(\dot H+3H^2)\varphi_{,i}],\\
+    \delta R_{ij}&=\frac{1}{a^2}\qty(\laplacian\varphi\varphi_{,ij}-\varphi_{,ik}\varphi_{,j}^{\,k}) - \frac{H}{c^2}\qty(\dot\varphi\laplacian\varphi+H\varphi_{,k}\varphi^{,k})\delta_{ij}\nonumber\\
+    &\quad-\frac{1}{c^2}\qty[(\ddot\varphi+H\dot\varphi)\varphi_{,ij}-\dot\varphi_{,i}\dot\varphi_{,j}+H\qty(\dot\varphi_{,i}\varphi_{,j}+\varphi_{,i}\dot\varphi_{,j})-2H^2\varphi_{,i}\varphi_{,j}]
+\end{align}
+The last piece of the puzzle, needed to compute any Einstein equation by using Israel's junction is the perturbed Ricci scalar.
+\begin{align}
+\delta R&=\frac{1}{a^2c^2}\qty[2\ddot{\varphi}\laplacian\varphi-2(\partial_i\dot{\varphi})^2+(\dot{H}+H^2)(\partial_i\varphi)^2+4H\qty(\dot\varphi_{,i}\varphi^{,i}+\dot\varphi\laplacian\varphi)]\nonumber\\
+&\quad+\frac{1}{a^4}\qty[(\partial_ i\partial_j\varphi)^2-(\laplacian\varphi)^2]
+\end{align}
+
+Now we can finally evaluate the various components of Israel's junction.
+
+\begin{align}
+    \delta G_{00} &= \frac{1}{2a^2c^2}\qty[\qty(-\dot H + H^2)\qty(\partial_i\varphi)^2+4H\dot\varphi\laplacian\varphi] + \frac{1}{2a^4}\qty[\qty(\partial_i\partial_j\varphi)^2-(\laplacian\varphi)^2]\\
+    \delta G_{0i} &= \frac{1}{a^2 c} \qty(-\laplacian\varphi\qty(\dot\varphi_{,i}-H\varphi_{,i})+\varphi_{,ij}\qty(\dot\varphi_{,j}-H\varphi_{,j}))+\frac{\dot\varphi}{c^3}\qty[2H\dot\varphi_{,i}+\qty(2\dot H+3H^2)\varphi_{,i}],\\
+    \delta G_{ij}&=\frac{1}{a^2}\qty(\varphi_{,ik}\varphi_{,j}^{\,k}-\laplacian\varphi\varphi_{,ij}) - \frac{1}{2a^2}\delta_{ij}\qty[(\partial_k\partial_m\varphi)^2-(\laplacian\varphi)^2] \nonumber\\
+    &\quad+\frac{1}{c^2}\qty[(\ddot\varphi+H\dot\varphi)\varphi_{,ij}-\dot\varphi_{,i}\dot\varphi_{,j}+H\qty(\dot\varphi_{,i}\varphi_{,j}+\varphi_{,i}\dot\varphi_{,j})+\qty(3\dot H + 4H^2)\varphi_{,i}\varphi_{,j}]\nonumber\\
+    &\quad+\frac{\delta_{ij}}{c^2}\qty[-\ddot\varphi\laplacian\varphi -H\dot\varphi\laplacian\varphi+(\partial_k\varphi)^2-2H\dot\varphi_{,k}\varphi^{,k}+\frac{(-\dot H + H^2)}{2}(\partial_k\varphi)^2]
+\end{align}
+

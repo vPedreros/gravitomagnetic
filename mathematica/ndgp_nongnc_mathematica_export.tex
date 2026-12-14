@@ -1,0 +1,143 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\allowdisplaybreaks
+\begin{document}
+\section*{Extracted nDGP Brane Equations (Non-Gaussian Coordinates)}
+\subsection*{gamma\_00}
+\begin{align*}
+\text{bg: } & -1 \\
+\text{epsg: } & -\frac{2 \Phi }{\text{c0}^2} \\
+\text{epsphi1: } & 0 \\
+\text{epsphi2: } & \varphi _0{}^2 r_c{}^2
+\end{align*}
+
+\subsection*{gamma\_01}
+\begin{align*}
+\text{bg: } & 0 \\
+\text{epsg: } & \frac{a^2 \text{B1}}{\text{c0}^3} \\
+\text{epsphi1: } & 0 \\
+\text{epsphi2: } & \varphi _0 \varphi _1 r_c{}^2
+\end{align*}
+
+\subsection*{gamma\_11}
+\begin{align*}
+\text{bg: } & a^2 \\
+\text{epsg: } & -\frac{2 a^2 \Psi }{\text{c0}^2} \\
+\text{epsphi1: } & 0 \\
+\text{epsphi2: } & \varphi _1{}^2 r_c{}^2
+\end{align*}
+
+\subsection*{gamma\_12}
+\begin{align*}
+\text{bg: } & 0 \\
+\text{epsg: } & 0 \\
+\text{epsphi1: } & 0 \\
+\text{epsphi2: } & \varphi _1 \varphi _2 r_c{}^2
+\end{align*}
+
+\subsection*{K\_00}
+\begin{align*}
+\text{bg: } & -N_{\text{y}} \\
+\text{epsg: } & -\frac{2 \Phi  N_{\text{y}}}{\text{c0}^2}-\frac{\Phi _{\text{y}}}{\text{c0}^2} \\
+\text{epsphi1: } & \varphi _{00} \left(-r_c\right) \\
+\text{epsphi2: } & \frac{1}{2} \left(\varphi _0{}^2 r_c{}^2 N_{\text{y}}-\frac{\varphi _1{}^2 r_c{}^2 N_{\text{y}}}{a^2}-\frac{\varphi _2{}^2 r_c{}^2 N_{\text{y}}}{a^2}-\frac{\varphi _3{}^2 r_c{}^2 N_{\text{y}}}{a^2}\right)
+\end{align*}
+
+\subsection*{K\_01}
+\begin{align*}
+\text{bg: } & 0 \\
+\text{epsg: } & \frac{1}{2} \left(\frac{a^2 \text{B1}_{\text{y}}}{\text{c0}^3}+\frac{2 a \text{B1} A_{\text{y}}}{\text{c0}^3}\right) \\
+\text{epsphi1: } & \frac{A_0 \varphi _1 r_c}{a}-\varphi _{01} r_c \\
+\text{epsphi2: } & 0
+\end{align*}
+
+\subsection*{K\_11}
+\begin{align*}
+\text{bg: } & a A_{\text{y}} \\
+\text{epsg: } & -\frac{a^2 \Psi _{\text{y}}}{\text{c0}^2}-\frac{2 a \Psi  A_{\text{y}}}{\text{c0}^2} \\
+\text{epsphi1: } & a A_0 \varphi _0 r_c-\varphi _{11} r_c \\
+\text{epsphi2: } & \frac{1}{2} \left(-a \varphi _0{}^2 A_{\text{y}} r_c{}^2+\frac{\varphi _1{}^2 A_{\text{y}} r_c{}^2}{a}+\frac{\varphi _2{}^2 A_{\text{y}} r_c{}^2}{a}+\frac{\varphi _3{}^2 A_{\text{y}} r_c{}^2}{a}\right)
+\end{align*}
+
+\subsection*{K\_12}
+\begin{align*}
+\text{bg: } & 0 \\
+\text{epsg: } & 0 \\
+\text{epsphi1: } & \varphi _{12} \left(-r_c\right) \\
+\text{epsphi2: } & 0
+\end{align*}
+
+\subsection*{K\_trace}
+\begin{align*}
+\text{bg: } & \frac{3 A_{\text{y}}}{a}+N_{\text{y}} \\
+\text{epsg: } & \frac{\Phi _{\text{y}}}{\text{c0}^2}-\frac{3 \Psi _{\text{y}}}{\text{c0}^2} \\
+\text{epsphi1: } & \frac{3 A_0 \varphi _0 r_c}{a}+\varphi _{00} r_c-\frac{\varphi _{11} r_c}{a^2}-\frac{\varphi _{22} r_c}{a^2}-\frac{\varphi _{33} r_c}{a^2} \\
+\text{epsphi2: } & \frac{1}{2} \left(-\frac{3 \varphi _0{}^2 A_{\text{y}} r_c{}^2}{a}+\varphi _0{}^2 r_c{}^2 N_{\text{y}}+\frac{\varphi _1{}^2 A_{\text{y}} r_c{}^2}{a^3}+\frac{\varphi _1{}^2 r_c{}^2 N_{\text{y}}}{a^2}+\frac{\varphi _2{}^2 A_{\text{y}} r_c{}^2}{a^3}+\frac{\varphi _2{}^2 r_c{}^2 N_{\text{y}}}{a^2}+\frac{\varphi _3{}^2 A_{\text{y}} r_c{}^2}{a^3}+\frac{\varphi _3{}^2 r_c{}^2 N_{\text{y}}}{a^2}\right)
+\end{align*}
+
+\subsection*{G4\_00}
+\begin{align*}
+\text{bg: } & \frac{3 A_0{}^2}{a^2} \\
+\text{epsg: } & 2 \left(-\frac{A_0 \text{B1}_1}{a \text{c0}^3}-\frac{A_0 \text{B2}_2}{a \text{c0}^3}-\frac{A_0 \text{B3}_3}{a \text{c0}^3}-\frac{3 A_0 \Psi _0}{a \text{c0}^2}+\frac{\Psi _{11}}{a^2 \text{c0}^2}+\frac{\Psi _{22}}{a^2 \text{c0}^2}+\frac{\Psi _{33}}{a^2 \text{c0}^2}\right) \\
+\text{epsphi1: } & 0 \\
+\text{epsphi2: } & -\frac{2 A_0{}^2 \varphi _1{}^2 r_c{}^2}{a^4}-\frac{2 A_0 \varphi _0 \varphi _{11} r_c{}^2}{a^3}-\frac{2 A_0{}^2 \varphi _2{}^2 r_c{}^2}{a^4}-\frac{2 A_0 \varphi _0 \varphi _{22} r_c{}^2}{a^3}-\frac{2 A_0{}^2 \varphi _3{}^2 r_c{}^2}{a^4}-\frac{2 A_0 \varphi _0 \varphi _{33} r_c{}^2}{a^3}+\frac{\varphi _{11} \varphi _{22} r_c{}^2}{a^4}+\frac{\varphi _{11} \varphi _{33} r_c{}^2}{a^4}-\frac{\varphi _{12}{}^2 r_c{}^2}{a^4}-\frac{\varphi _{13}{}^2 r_c{}^2}{a^4}+\frac{\varphi _{22} \varphi _{33} r_c{}^2}{a^4}-\frac{\varphi _{23}{}^2 r_c{}^2}{a^4}
+\end{align*}
+
+\subsection*{G4\_01}
+\begin{align*}
+\text{bg: } & 0 \\
+\text{epsg: } & \frac{1}{2} \left(\frac{4 A_0 \Phi _1}{a \text{c0}^2}-\frac{2 \text{B1} A_0{}^2}{\text{c0}^3}-\frac{4 a \text{B1} A_{00}}{\text{c0}^3}+\frac{4 \Psi _{01}}{\text{c0}^2}+\frac{\text{B2}_{12}}{\text{c0}^3}+\frac{\text{B3}_{13}}{\text{c0}^3}-\frac{\text{B1}_{22}}{\text{c0}^3}-\frac{\text{B1}_{33}}{\text{c0}^3}\right) \\
+\text{epsphi1: } & 0 \\
+\text{epsphi2: } & -\frac{2 \varphi _0 A_{00} \varphi _1 r_c{}^2}{a}-\frac{2 A_0 \varphi _0 \varphi _{01} r_c{}^2}{a}-\frac{A_0 \varphi _1 \varphi _{22} r_c{}^2}{a^3}-\frac{A_0 \varphi _1 \varphi _{33} r_c{}^2}{a^3}-\frac{A_0{}^2 \varphi _0 \varphi _1 r_c{}^2}{a^2}+\frac{A_0 \varphi _{12} \varphi _2 r_c{}^2}{a^3}+\frac{A_0 \varphi _{13} \varphi _3 r_c{}^2}{a^3}+\frac{\varphi _{01} \varphi _{22} r_c{}^2}{a^2}+\frac{\varphi _{01} \varphi _{33} r_c{}^2}{a^2}-\frac{\varphi _{02} \varphi _{12} r_c{}^2}{a^2}-\frac{\varphi _{03} \varphi _{13} r_c{}^2}{a^2}
+\end{align*}
+
+\subsection*{G4\_11}
+\begin{align*}
+\text{bg: } & -A_0{}^2-2 a A_{00} \\
+\text{epsg: } & \frac{3 a A_0 \text{B2}_2}{\text{c0}^3}+\frac{3 a A_0 \text{B3}_3}{\text{c0}^3}+\frac{2 a A_0 \Phi _0}{\text{c0}^2}+\frac{6 a A_0 \Psi _0}{\text{c0}^2}+\frac{2 \Phi  A_0{}^2}{\text{c0}^2}+\frac{2 \Psi  A_0{}^2}{\text{c0}^2}+\frac{2 a^2 \Psi _{00}}{\text{c0}^2}+\frac{4 a \Phi  A_{00}}{\text{c0}^2}+\frac{4 a \Psi  A_{00}}{\text{c0}^2}+\frac{a^2 \text{B2}_{02}}{\text{c0}^3}+\frac{a^2 \text{B3}_{03}}{\text{c0}^3}+\frac{\Phi _{22}}{\text{c0}^2}-\frac{\Psi _{22}}{\text{c0}^2}+\frac{\Phi _{33}}{\text{c0}^2}-\frac{\Psi _{33}}{\text{c0}^2} \\
+\text{epsphi1: } & 0 \\
+\text{epsphi2: } & -2 a \varphi _0{}^2 A_{00} r_c{}^2-2 a A_0 \varphi _0 \varphi _{00} r_c{}^2+\frac{2 A_0 \varphi _{02} \varphi _2 r_c{}^2}{a}+\frac{2 A_0 \varphi _{03} \varphi _3 r_c{}^2}{a}-\frac{A_0{}^2 \varphi _1{}^2 r_c{}^2}{a^2}+\frac{A_0 \varphi _0 \varphi _{22} r_c{}^2}{a}+\frac{A_0 \varphi _0 \varphi _{33} r_c{}^2}{a}-A_0{}^2 \varphi _0{}^2 r_c{}^2-\frac{2 A_{00} \varphi _1{}^2 r_c{}^2}{a}+\frac{A_{00} \varphi _2{}^2 r_c{}^2}{a}+\varphi _{00} \varphi _{22} r_c{}^2+\frac{A_{00} \varphi _3{}^2 r_c{}^2}{a}+\varphi _{00} \varphi _{33} r_c{}^2-\varphi _{02}{}^2 r_c{}^2-\varphi _{03}{}^2 r_c{}^2-\frac{\varphi _{22} \varphi _{33} r_c{}^2}{a^2}+\frac{\varphi _{23}{}^2 r_c{}^2}{a^2}
+\end{align*}
+
+\subsection*{G4\_12}
+\begin{align*}
+\text{bg: } & 0 \\
+\text{epsg: } & \frac{1}{2} \left(-\frac{3 a A_0 \text{B2}_1}{\text{c0}^3}-\frac{3 a A_0 \text{B1}_2}{\text{c0}^3}-\frac{a^2 \text{B2}_{01}}{\text{c0}^3}-\frac{a^2 \text{B1}_{02}}{\text{c0}^3}-\frac{2 \Phi _{12}}{\text{c0}^2}+\frac{2 \Psi _{12}}{\text{c0}^2}\right) \\
+\text{epsphi1: } & 0 \\
+\text{epsphi2: } & -\frac{A_0 \varphi _{01} \varphi _2 r_c{}^2}{a}-\frac{A_0 \varphi _{02} \varphi _1 r_c{}^2}{a}-\frac{A_0{}^2 \varphi _1 \varphi _2 r_c{}^2}{a^2}-\frac{A_0 \varphi _0 \varphi _{12} r_c{}^2}{a}-\frac{3 A_{00} \varphi _1 \varphi _2 r_c{}^2}{a}-\varphi _{00} \varphi _{12} r_c{}^2+\varphi _{01} \varphi _{02} r_c{}^2+\frac{\varphi _{12} \varphi _{33} r_c{}^2}{a^2}-\frac{\varphi _{13} \varphi _{23} r_c{}^2}{a^2}
+\end{align*}
+
+\subsection*{Israel\_00}
+\begin{align*}
+\text{bg: } & 3 \left(\frac{A_0{}^2}{a^2}-\frac{A_{\text{y}}}{a r_c}\right) \\
+\text{epsg: } & -\frac{2 A_0 \text{B1}_1}{a \text{c0}^3}-\frac{2 A_0 \text{B2}_2}{a \text{c0}^3}-\frac{2 A_0 \text{B3}_3}{a \text{c0}^3}-\frac{6 A_0 \Psi _0}{a \text{c0}^2}+\frac{2 \Psi _{11}}{a^2 \text{c0}^2}+\frac{2 \Psi _{22}}{a^2 \text{c0}^2}+\frac{2 \Psi _{33}}{a^2 \text{c0}^2}-\frac{6 \Phi  A_{\text{y}}}{a \text{c0}^2 r_c}+\frac{3 \Psi _{\text{y}}}{\text{c0}^2 r_c} \\
+\text{epsphi1: } & -\frac{3 A_0 \varphi _0}{a}+\frac{\varphi _{11}}{a^2}+\frac{\varphi _{22}}{a^2}+\frac{\varphi _{33}}{a^2} \\
+\text{epsphi2: } & \frac{1}{2} \left(-\frac{4 A_0{}^2 \varphi _1{}^2 r_c{}^2}{a^4}-\frac{4 A_0 \varphi _0 \varphi _{11} r_c{}^2}{a^3}-\frac{4 A_0{}^2 \varphi _2{}^2 r_c{}^2}{a^4}-\frac{4 A_0 \varphi _0 \varphi _{22} r_c{}^2}{a^3}-\frac{4 A_0{}^2 \varphi _3{}^2 r_c{}^2}{a^4}-\frac{4 A_0 \varphi _0 \varphi _{33} r_c{}^2}{a^3}+\frac{9 \varphi _0{}^2 A_{\text{y}} r_c}{a}-\frac{\varphi _1{}^2 A_{\text{y}} r_c}{a^3}+\frac{2 \varphi _{11} \varphi _{22} r_c{}^2}{a^4}+\frac{2 \varphi _{11} \varphi _{33} r_c{}^2}{a^4}-\frac{2 \varphi _{12}{}^2 r_c{}^2}{a^4}-\frac{2 \varphi _{13}{}^2 r_c{}^2}{a^4}-\frac{\varphi _2{}^2 A_{\text{y}} r_c}{a^3}+\frac{2 \varphi _{22} \varphi _{33} r_c{}^2}{a^4}-\frac{2 \varphi _{23}{}^2 r_c{}^2}{a^4}-\frac{\varphi _3{}^2 A_{\text{y}} r_c}{a^3}\right)
+\end{align*}
+
+\subsection*{Israel\_01}
+\begin{align*}
+\text{bg: } & 0 \\
+\text{epsg: } & \frac{1}{2} \left(\frac{4 A_0 \Phi _1}{a \text{c0}^2}-\frac{2 \text{B1} A_0{}^2}{\text{c0}^3}-\frac{4 a \text{B1} A_{00}}{\text{c0}^3}+\frac{4 \Psi _{01}}{\text{c0}^2}+\frac{\text{B2}_{12}}{\text{c0}^3}+\frac{\text{B3}_{13}}{\text{c0}^3}-\frac{\text{B1}_{22}}{\text{c0}^3}-\frac{\text{B1}_{33}}{\text{c0}^3}+\frac{2 a^2 \text{B1} N_{\text{y}}}{\text{c0}^3 r_c}-\frac{a^2 \text{B1}_{\text{y}}}{\text{c0}^3 r_c}+\frac{4 a \text{B1} A_{\text{y}}}{\text{c0}^3 r_c}\right) \\
+\text{epsphi1: } & \varphi _{01}-\frac{A_0 \varphi _1}{a} \\
+\text{epsphi2: } & -\frac{2 \varphi _0 A_{00} \varphi _1 r_c{}^2}{a}-\frac{2 A_0 \varphi _0 \varphi _{01} r_c{}^2}{a}-\frac{A_0 \varphi _1 \varphi _{22} r_c{}^2}{a^3}-\frac{A_0 \varphi _1 \varphi _{33} r_c{}^2}{a^3}-\frac{A_0{}^2 \varphi _0 \varphi _1 r_c{}^2}{a^2}+\frac{3 \varphi _0 \varphi _1 A_{\text{y}} r_c}{a}+\varphi _0 \varphi _1 r_c N_{\text{y}}+\frac{A_0 \varphi _{12} \varphi _2 r_c{}^2}{a^3}+\frac{A_0 \varphi _{13} \varphi _3 r_c{}^2}{a^3}+\frac{\varphi _{01} \varphi _{22} r_c{}^2}{a^2}+\frac{\varphi _{01} \varphi _{33} r_c{}^2}{a^2}-\frac{\varphi _{02} \varphi _{12} r_c{}^2}{a^2}-\frac{\varphi _{03} \varphi _{13} r_c{}^2}{a^2}
+\end{align*}
+
+\subsection*{Israel\_11}
+\begin{align*}
+\text{bg: } & -A_0{}^2-2 a A_{00}+\frac{a^2 N_{\text{y}}}{r_c}+\frac{2 a A_{\text{y}}}{r_c} \\
+\text{epsg: } & \frac{3 a A_0 \text{B2}_2}{\text{c0}^3}+\frac{3 a A_0 \text{B3}_3}{\text{c0}^3}+\frac{2 a A_0 \Phi _0}{\text{c0}^2}+\frac{6 a A_0 \Psi _0}{\text{c0}^2}+\frac{2 \Phi  A_0{}^2}{\text{c0}^2}+\frac{2 \Psi  A_0{}^2}{\text{c0}^2}+\frac{2 a^2 \Psi _{00}}{\text{c0}^2}+\frac{4 a \Phi  A_{00}}{\text{c0}^2}+\frac{4 a \Psi  A_{00}}{\text{c0}^2}+\frac{a^2 \text{B2}_{02}}{\text{c0}^3}+\frac{a^2 \text{B3}_{03}}{\text{c0}^3}+\frac{\Phi _{22}}{\text{c0}^2}-\frac{\Psi _{22}}{\text{c0}^2}+\frac{\Phi _{33}}{\text{c0}^2}-\frac{\Psi _{33}}{\text{c0}^2}-\frac{2 a^2 \Psi  N_{\text{y}}}{\text{c0}^2 r_c}+\frac{a^2 \Phi _{\text{y}}}{\text{c0}^2 r_c}-\frac{2 a^2 \Psi _{\text{y}}}{\text{c0}^2 r_c}-\frac{4 a \Psi  A_{\text{y}}}{\text{c0}^2 r_c} \\
+\text{epsphi1: } & 2 a A_0 \varphi _0+a^2 \varphi _{00}-\varphi _{22}-\varphi _{33} \\
+\text{epsphi2: } & \frac{1}{2} \left(-4 a \varphi _0{}^2 A_{00} r_c{}^2-4 a A_0 \varphi _0 \varphi _{00} r_c{}^2+\frac{4 A_0 \varphi _{02} \varphi _2 r_c{}^2}{a}+\frac{4 A_0 \varphi _{03} \varphi _3 r_c{}^2}{a}-\frac{2 A_0{}^2 \varphi _1{}^2 r_c{}^2}{a^2}+\frac{2 A_0 \varphi _0 \varphi _{22} r_c{}^2}{a}+\frac{2 A_0 \varphi _0 \varphi _{33} r_c{}^2}{a}+a^2 \varphi _0{}^2 r_c N_{\text{y}}-2 a \varphi _0{}^2 A_{\text{y}} r_c-2 A_0{}^2 \varphi _0{}^2 r_c{}^2-\frac{4 A_{00} \varphi _1{}^2 r_c{}^2}{a}+\frac{2 A_{00} \varphi _2{}^2 r_c{}^2}{a}+2 \varphi _{00} \varphi _{22} r_c{}^2+\frac{2 A_{00} \varphi _3{}^2 r_c{}^2}{a}+2 \varphi _{00} \varphi _{33} r_c{}^2-2 \varphi _{02}{}^2 r_c{}^2-2 \varphi _{03}{}^2 r_c{}^2+\frac{6 \varphi _1{}^2 A_{\text{y}} r_c}{a}+3 \varphi _1{}^2 r_c N_{\text{y}}+\varphi _2{}^2 r_c N_{\text{y}}-\frac{2 \varphi _{22} \varphi _{33} r_c{}^2}{a^2}+\frac{2 \varphi _{23}{}^2 r_c{}^2}{a^2}+\varphi _3{}^2 r_c N_{\text{y}}\right)
+\end{align*}
+
+\subsection*{Israel\_12}
+\begin{align*}
+\text{bg: } & 0 \\
+\text{epsg: } & \frac{1}{2} \left(-\frac{3 a A_0 \text{B2}_1}{\text{c0}^3}-\frac{3 a A_0 \text{B1}_2}{\text{c0}^3}-\frac{a^2 \text{B2}_{01}}{\text{c0}^3}-\frac{a^2 \text{B1}_{02}}{\text{c0}^3}-\frac{2 \Phi _{12}}{\text{c0}^2}+\frac{2 \Psi _{12}}{\text{c0}^2}\right) \\
+\text{epsphi1: } & \varphi _{12} \\
+\text{epsphi2: } & -\frac{A_0 \varphi _{01} \varphi _2 r_c{}^2}{a}-\frac{A_0 \varphi _{02} \varphi _1 r_c{}^2}{a}-\frac{A_0{}^2 \varphi _1 \varphi _2 r_c{}^2}{a^2}-\frac{A_0 \varphi _0 \varphi _{12} r_c{}^2}{a}-\frac{3 A_{00} \varphi _1 \varphi _2 r_c{}^2}{a}-\varphi _{00} \varphi _{12} r_c{}^2+\varphi _{01} \varphi _{02} r_c{}^2+\frac{3 \varphi _1 \varphi _2 A_{\text{y}} r_c}{a}+\varphi _1 \varphi _2 r_c N_{\text{y}}+\frac{\varphi _{12} \varphi _{33} r_c{}^2}{a^2}-\frac{\varphi _{13} \varphi _{23} r_c{}^2}{a^2}
+\end{align*}
+
+\end{document}

@@ -1,0 +1,2118 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 13.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       158,          7]
+NotebookDataLength[     74687,       2110]
+NotebookOptionsPosition[     67192,       1975]
+NotebookOutlinePosition[     67590,       1991]
+CellTagsIndexPosition[     67547,       1988]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["\<\
+nDGP: from the bent-brane Israel equations (ndgp.nb) to Koyama & Silva (2007)\
+\
+\>", "Title",ExpressionUUID->"0e7fe3c3-8f61-4add-84e0-aabac67157c1"],
+
+Cell["\<\
+Sections 1-4 are the computational cells of ndgp.nb, unchanged except for \
+formatting (no xAct call was changed). Its existing outputs already contain \
+the correct brane-bending terms, e.g. (1/r_c + 2H/c) lap(phi)/a^2 in \
+Israel_00. Sections 5-8 are new:
+5. Gauss constraint G5_yy = 0 on the brane (vacuum bulk), the equation that \
+closes the system.
+6. Conversion to Post-Friedmann counting: x0 = c t is converted to t, the \
+exact flat-bulk background is substituted (all derivatives of N and A, not a \
+finite list), r_c = c Rc with Rc = r_c/c fixed, and the brane displacement \
+(the 'varphi' of ndgp.nb, a length) is written as r_c phi_KS/c^2 = (Rc/c) \
+vphi, where vphi is Koyama-Silva's phi. Each equation is then kept at its \
+leading order: c^-2 for 00, ij and Gauss, c^-3 for 0i.
+7. Koyama-Silva checks: brane-bending equation 3 beta lap(phi) + Rc^2[(lap \
+phi)^2 - (d_i d_j phi)^2]/a^2 = 8 Pi G a^2 delta rho, beta = 1 - 2 sigma Rc H \
+(1 + Hdot/(3H^2)) (sigma = -1 normal branch), and modified Poisson lap \
+Phi_ind = 4 Pi G a^2 delta rho (1 + 1/(3 beta)).
+8. Gravitomagnetic 0i equation at c^-3.
+Expected outputs, derived independently in sympy, are stated in each check \
+cell. Start from a fresh kernel (Evaluation > Quit Kernel).\
+\>", "Text",ExpressionUUID->"22a44023-d063-45b5-bbae-a5d00327a1bd"],
+
+Cell[CellGroupData[{
+
+Cell["1. Setup and bulk metric (as in ndgp.nb)", "Section",ExpressionUUID->"78bfefba-226a-4b33-9463-63c9a360eb12"],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+Needs[\"xAct`xCoba`\"];
+$DefInfoQ = False;
+$CVVerbose = False;
+(* 5D bulk manifold; coordinates x^0 = c t *)
+DefManifold[M5, 5, {aa, bb, cc, dd, ee, ff}];
+DefChart[bulk, M5, {0, 1, 2, 3, 4}, {x0[], x1[], x2[], x3[], yy[]}];
+DefConstantSymbol[c0, PrintAs -> \"c\"];
+DefScalarFunction /@ {NN, AA, Phi, Psi, B1, B2, B3, varphi};
+DefConstantSymbol[epsg];
+DefConstantSymbol[epsphi];
+args4 = {x0[], x1[], x2[], x3[]};
+vf = varphi @@ args4;
+Nf = NN[x0[], yy[]];
+Af = AA[x0[], yy[]];
+phif = Phi[x0[], x1[], x2[], x3[], yy[]];
+psif = Psi[x0[], x1[], x2[], x3[], yy[]];
+b1 = B1[x0[], x1[], x2[], x3[], yy[]];
+b2 = B2[x0[], x1[], x2[], x3[], yy[]];
+b3 = B3[x0[], x1[], x2[], x3[], yy[]];\
+\>", "Input",
+ CellLabel->"In[1]:=",ExpressionUUID->"87af767d-e365-4559-9351-438e678bdc79"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData["\<\"------------------------------------------------------------\
+\"\>"], "Print",
+ CellChangeTimes->{4.005859861029057*^9, 4.005988640156151*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"7620d68a-b1fa-4ebd-ba67-eafc4cc2734f"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"Package xAct`xPerm`  version \"\>", 
+   "\[InvisibleSpace]", "\<\"1.2.3\"\>", "\[InvisibleSpace]", "\<\", \"\>", 
+   "\[InvisibleSpace]", 
+   RowBox[{"{", 
+    RowBox[{"2015", ",", "8", ",", "23"}], "}"}]}],
+  SequenceForm["Package xAct`xPerm`  version ", "1.2.3", ", ", {2015, 8, 23}],
+  
+  Editable->False]], "Print",
+ CellChangeTimes->{4.005859861029057*^9, 4.005988640157178*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"8882c8aa-c32f-4657-869e-19392f0629f7"],
+
+Cell[BoxData["\<\"CopyRight (C) 2003-2020, Jose M. Martin-Garcia, under the \
+General Public License.\"\>"], "Print",
+ CellChangeTimes->{4.005859861029057*^9, 4.005988640158146*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"728c8f5a-5a54-4b14-81bb-5c471ae2dfb9"],
+
+Cell[BoxData["\<\"Connecting to external mac executable...\"\>"], "Print",
+ CellChangeTimes->{4.005859861029057*^9, 4.0059886402084827`*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"9cecd470-ea71-4e96-8505-18a3aa0b90ae"],
+
+Cell[BoxData["\<\"Connection established.\"\>"], "Print",
+ CellChangeTimes->{4.005859861029057*^9, 4.0059886413193483`*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"ba614e03-0cda-4bd6-afe6-3a04a9e4a541"],
+
+Cell[BoxData["\<\"------------------------------------------------------------\
+\"\>"], "Print",
+ CellChangeTimes->{4.005859861029057*^9, 4.005988641321219*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"bb45b8b3-5c75-45bb-8036-12c8f8ee7fd7"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"Package xAct`xTensor`  version \"\>", 
+   "\[InvisibleSpace]", "\<\"1.2.0\"\>", "\[InvisibleSpace]", "\<\", \"\>", 
+   "\[InvisibleSpace]", 
+   RowBox[{"{", 
+    RowBox[{"2021", ",", "10", ",", "17"}], "}"}]}],
+  SequenceForm[
+  "Package xAct`xTensor`  version ", "1.2.0", ", ", {2021, 10, 17}],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.005859861029057*^9, 4.0059886413217*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"c1ce00f3-9eb6-4dda-b6d3-e24ca87e196e"],
+
+Cell[BoxData["\<\"CopyRight (C) 2002-2021, Jose M. Martin-Garcia, under the \
+General Public License.\"\>"], "Print",
+ CellChangeTimes->{4.005859861029057*^9, 4.005988641322145*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"e2cfd859-dc16-4a92-a8b1-fd54271d79f4"],
+
+Cell[BoxData["\<\"------------------------------------------------------------\
+\"\>"], "Print",
+ CellChangeTimes->{4.005859861029057*^9, 4.005988641437825*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"65452bc1-7262-4362-8c11-391c0d34b0bd"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"Package xAct`xCoba`  version \"\>", 
+   "\[InvisibleSpace]", "\<\"0.8.6\"\>", "\[InvisibleSpace]", "\<\", \"\>", 
+   "\[InvisibleSpace]", 
+   RowBox[{"{", 
+    RowBox[{"2021", ",", "2", ",", "28"}], "}"}]}],
+  SequenceForm["Package xAct`xCoba`  version ", "0.8.6", ", ", {2021, 2, 28}],
+  
+  Editable->False]], "Print",
+ CellChangeTimes->{4.005859861029057*^9, 4.0059886414384117`*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"8226402c-0483-4b5c-a97b-48f71db5272c"],
+
+Cell[BoxData["\<\"CopyRight (C) 2005-2021, David Yllanes and Jose M. \
+Martin-Garcia, under the General Public License.\"\>"], "Print",
+ CellChangeTimes->{4.005859861029057*^9, 4.005988641438854*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"64129a43-356b-4103-9bbf-93b0133850c1"],
+
+Cell[BoxData["\<\"------------------------------------------------------------\
+\"\>"], "Print",
+ CellChangeTimes->{4.005859861029057*^9, 4.005988641447847*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"a1173535-da9e-4b5f-b6f6-016afcdf7e8d"],
+
+Cell[BoxData["\<\"These packages come with ABSOLUTELY NO WARRANTY; for \
+details type Disclaimer[]. This is free software, and you are welcome to \
+redistribute it under certain conditions. See the General Public License for \
+details.\"\>"], "Print",
+ CellChangeTimes->{4.005859861029057*^9, 4.0059886414488363`*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"f08a7901-e952-498d-b79e-0a235b057aac"],
+
+Cell[BoxData["\<\"------------------------------------------------------------\
+\"\>"], "Print",
+ CellChangeTimes->{4.005859861029057*^9, 4.005988641449349*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"56a4347f-0a80-4f6c-bc95-3d8d05b4b5ff"]
+}, Open  ]]
+}, Open  ]],
+
+Cell["\<\
+gmat = {{-Nf^2 (1 + 2 epsg phif/c0^2), epsg Af^2 b1/c0^3, epsg Af^2 b2/c0^3, \
+epsg Af^2 b3/c0^3, 0},
+   {epsg Af^2 b1/c0^3, Af^2 (1 - 2 epsg psif/c0^2), 0, 0, 0},
+   {epsg Af^2 b2/c0^3, 0, Af^2 (1 - 2 epsg psif/c0^2), 0, 0},
+   {epsg Af^2 b3/c0^3, 0, 0, Af^2 (1 - 2 epsg psif/c0^2), 0},
+   {0, 0, 0, 0, 1}};
+g5 = CTensor[gmat, {-bulk, -bulk}];
+SetCMetric[g5, bulk, SignatureOfMetric -> {4, 1, 0}];
+CD5 = CovDOfMetric[g5];\
+\>", "Input",
+ CellLabel->"In[20]:=",ExpressionUUID->"d55092e7-5784-4465-9f48-557855236eb0"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+2. Bent brane y = epsphi varphi: normal, projectors, extrinsic curvature (as \
+in ndgp.nb)\
+\>", "Section",ExpressionUUID->"2a89b8bb-0c50-46d1-8a7f-74a0eeb345a7"],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+Sigma = yy[] - epsphi vf;
+mCovList = {-epsphi Derivative[1, 0, 0, 0][varphi][x0[], x1[], x2[], x3[]],
+   -epsphi Derivative[0, 1, 0, 0][varphi][x0[], x1[], x2[], x3[]],
+   -epsphi Derivative[0, 0, 1, 0][varphi][x0[], x1[], x2[], x3[]],
+   -epsphi Derivative[0, 0, 0, 1][varphi][x0[], x1[], x2[], x3[]], 1};
+mCov = CTensor[mCovList, {-bulk}];
+Trunc[expr_] := Module[{tmp},
+   tmp = Normal[Series[Normal[Series[expr, {epsg, 0, 1}]], {epsphi, 0, 2}]];
+   tmp = Expand[tmp];
+   tmp /. {epsg^a_. epsphi^b_. /; a >= 1 && b >= 1 :> 0} // Simplify];
+m2raw = Total@Flatten@Table[g5[{mu, bulk}, {nu, bulk}]*mCov[{mu, \
+-bulk}]*mCov[{nu, -bulk}], {mu, 0, 4}, {nu, 0, 4}];
+m2 = Trunc[m2raw] // Simplify;
+normm = Trunc[Sqrt[m2]] // Simplify;
+nCovList = Table[Trunc[mCov[{mu, -bulk}]/normm], {mu, 0, 4}] // Simplify;
+nCov = CTensor[nCovList, {-bulk}];
+nConList = Table[Trunc[Sum[g5[{mu, bulk}, {nu, bulk}]*nCov[{nu, -bulk}], {nu, \
+0, 4}]], {mu, 0, 4}] // Simplify;
+nCon = CTensor[nConList, {bulk}];
+normalCheck = Sum[nCov[{mu, -bulk}]*nCon[{mu, bulk}], {mu, 0, 4}] // Trunc // \
+Simplify   (* expect 1 *)\
+\>", "Input",
+ CellLabel->"In[24]:=",ExpressionUUID->"2b21c9fe-b5e1-4668-865e-daa6517c9271"],
+
+Cell[BoxData["1"], "Output",
+ CellChangeTimes->{4.0058598658819437`*^9, 4.005988644474001*^9},
+ CellLabel->"Out[35]=",ExpressionUUID->"bf9574a7-ffb1-4288-96e8-35a7f1ef03ea"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+Dn = TensorDerivative[nCov, CD5];
+PmixedMat = Table[Trunc[KroneckerDelta[mu, nu] - nCov[{mu, -bulk}] nCon[{nu, \
+bulk}]], {mu, 0, 4}, {nu, 0, 4}] // Simplify;
+Pmixed = CTensor[PmixedMat, {-bulk, bulk}];
+tildeKMat = Table[Trunc[Sum[Pmixed[{mu, -bulk}, {rho, bulk}]*Pmixed[{nu, \
+-bulk}, {sg, bulk}]*Dn[{sg, -bulk}, {rho, -bulk}],
+        {rho, 0, 4}, {sg, 0, 4}]] // Simplify, {mu, 0, 4}, {nu, 0, 4}];
+tildeK = CTensor[tildeKMat, {-bulk, -bulk}];
+symmetryCheck = Table[Trunc[tildeK[{mu, -bulk}, {nu, -bulk}] - tildeK[{nu, \
+-bulk}, {mu, -bulk}]], {mu, 0, 4}, {nu, 0, 4}] // Simplify;
+symmetryCheck // MatrixForm   (* expect all zeros *)\
+\>", "Input",
+ CellLabel->"In[36]:=",ExpressionUUID->"ca85fc7a-99ab-491f-b95a-0e64db42bf64"],
+
+Cell[BoxData[
+ TagBox[
+  RowBox[{"(", "\[NoBreak]", GridBox[{
+     {"0", "0", "0", "0", "0"},
+     {"0", "0", "0", "0", "0"},
+     {"0", "0", "0", "0", "0"},
+     {"0", "0", "0", "0", "0"},
+     {"0", "0", "0", "0", "0"}
+    },
+    GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Baseline}}},
+    GridBoxSpacings->{"Columns" -> {
+        Offset[0.27999999999999997`], {
+         Offset[0.7]}, 
+        Offset[0.27999999999999997`]}, "Rows" -> {
+        Offset[0.2], {
+         Offset[0.4]}, 
+        Offset[0.2]}}], "\[NoBreak]", ")"}],
+  Function[BoxForm`e$, 
+   MatrixForm[BoxForm`e$]]]], "Output",
+ CellChangeTimes->{4.005859879400386*^9, 4.005988656354186*^9},
+ CellLabel->
+  "Out[42]//MatrixForm=",ExpressionUUID->"01db85ce-fa76-4030-b423-\
+035a102e4567"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+vDer = -Take[mCovList, 4]/epsphi;
+eMat = Join[IdentityMatrix[4], {epsphi vDer}];
+cosmicTimeRules = {NN[_, 0] -> 1, HoldPattern[Derivative[n_, 0][NN][_, 0]] /; \
+n >= 1 :> 0};
+OnBrane[expr_] := Simplify[Trunc[expr /. yy[] -> epsphi vf] /. \
+cosmicTimeRules];
+KbraneMat = Table[OnBrane[Sum[eMat[[A + 1, mu + 1]]*eMat[[B + 1, nu + \
+1]]*tildeK[{A, -bulk}, {B, -bulk}], {A, 0, 4}, {B, 0, 4}]],
+   {mu, 0, 3}, {nu, 0, 3}];
+gammaMat = Table[OnBrane[Sum[eMat[[A + 1, mu + 1]]*eMat[[B + 1, nu + \
+1]]*g5[{A, -bulk}, {B, -bulk}], {A, 0, 4}, {B, 0, 4}]],
+   {mu, 0, 3}, {nu, 0, 3}];
+Simplify[KbraneMat - Transpose[KbraneMat]] // MatrixForm   (* expect all \
+zeros *)\
+\>", "Input",
+ CellLabel->"In[43]:=",ExpressionUUID->"f61cb4b8-75c4-4eb6-913e-683752b19721"],
+
+Cell[BoxData[
+ TagBox[
+  RowBox[{"(", "\[NoBreak]", GridBox[{
+     {"0", "0", "0", "0"},
+     {"0", "0", "0", "0"},
+     {"0", "0", "0", "0"},
+     {"0", "0", "0", "0"}
+    },
+    GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Baseline}}},
+    GridBoxSpacings->{"Columns" -> {
+        Offset[0.27999999999999997`], {
+         Offset[0.7]}, 
+        Offset[0.27999999999999997`]}, "Rows" -> {
+        Offset[0.2], {
+         Offset[0.4]}, 
+        Offset[0.2]}}], "\[NoBreak]", ")"}],
+  Function[BoxForm`e$, 
+   MatrixForm[BoxForm`e$]]]], "Output",
+ CellChangeTimes->{4.005859880885182*^9, 4.005988657559082*^9},
+ CellLabel->
+  "Out[49]//MatrixForm=",ExpressionUUID->"dc104374-e42c-494b-94ff-\
+4d01ed1dd496"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+3. Induced metric, 4D Einstein tensor, Israel junction (as in ndgp.nb)\
+\>", "Section",ExpressionUUID->"9bff8648-b78f-4e8e-abac-7efdb1762fa9"],
+
+Cell["\<\
+DefManifold[M4, 4, {mm, nn, pp, qq, rr, ss}];
+DefChart[brane, M4, {0, 1, 2, 3}, {u0[], u1[], u2[], u3[]}];
+to4D = {x0[] -> u0[], x1[] -> u1[], x2[] -> u2[], x3[] -> u3[]};
+gamma4Mat = gammaMat /. to4D;
+K4Mat = KbraneMat /. to4D;
+gamma4 = CTensor[gamma4Mat, {-brane, -brane}];
+SetCMetric[gamma4, brane, SignatureOfMetric -> {3, 1, 0}];
+CD4 = CovDOfMetric[gamma4];
+K4 = CTensor[K4Mat, {-brane, -brane}];
+KtraceRaw = Sum[gamma4[{mu, brane}, {nu, brane}]*K4[{mu, -brane}, {nu, \
+-brane}], {mu, 0, 3}, {nu, 0, 3}];
+Ktrace = Trunc[KtraceRaw] // Simplify;
+IsraelKMat = Table[Trunc[K4[{mu, -brane}, {nu, -brane}] - gamma4[{mu, \
+-brane}, {nu, -brane}] Ktrace] // Simplify, {mu, 0, 3}, {nu, 0, 3}];\
+\>", "Input",
+ CellLabel->"In[50]:=",ExpressionUUID->"972a57e5-133e-4e16-b921-737d23c1915a"],
+
+Cell["\<\
+MetricCompute[gamma4, brane, \"Einstein\"[-1, -1], CVSimplify -> Identity];
+G4 = Einstein[CD4];
+G4Mat = Table[Trunc[G4[{mu, -brane}, {nu, -brane}]] // Simplify, {mu, 0, 3}, \
+{nu, 0, 3}];
+(* Israel: G_{mu nu} - (1/r_c)(K_{mu nu} - gamma_{mu nu} K) = (8 Pi G/c^4) \
+T_{mu nu} *)
+IsraelLHS = Table[Trunc[G4Mat[[mu + 1, nu + 1]] - (1/rc) IsraelKMat[[mu + 1, \
+nu + 1]]] // Simplify, {mu, 0, 3}, {nu, 0, 3}];\
+\>", "Input",
+ CellLabel->"In[62]:=",ExpressionUUID->"16adf918-0bb3-45f2-8061-f30badf5001c"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["4. (unchanged from ndgp.nb) quick look at the raw orders", "Section",ExpressionUUID->"727d9661-6595-4622-830f-b7efc93c6584"],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+I00 = Expand[IsraelLHS[[1, 1]]];
+I00phi1 = Simplify[Coefficient[I00 /. epsg -> 0, epsphi, 1]]\
+\>", "Input",
+ CellLabel->"In[67]:=",ExpressionUUID->"ef10f093-482d-4e2b-ac5f-bac40b6f04ed"],
+
+Cell[BoxData[
+ RowBox[{
+  FractionBox["1", 
+   RowBox[{"rc", " ", 
+    SuperscriptBox[
+     RowBox[{
+      InterpretationBox[
+       StyleBox["AA",
+        ShowAutoStyles->False,
+        AutoSpacing->False],
+       $CellContext`AA,
+       Editable->False], "[", 
+      RowBox[{
+       InterpretationBox[
+        StyleBox["u0",
+         ShowAutoStyles->False,
+         AutoSpacing->False],
+        $CellContext`u0[],
+        Editable->False], ",", "0"}], "]"}], "3"]}]], 
+  RowBox[{"(", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"-", "2"}], " ", "rc", " ", 
+     RowBox[{
+      SuperscriptBox[
+       InterpretationBox[
+        StyleBox["AA",
+         ShowAutoStyles->False,
+         AutoSpacing->False],
+        $CellContext`AA,
+        Editable->False], 
+       TagBox[
+        RowBox[{"(", 
+         RowBox[{"0", ",", "1"}], ")"}],
+        Derivative],
+       MultilineFunction->None], "[", 
+      RowBox[{
+       InterpretationBox[
+        StyleBox["u0",
+         ShowAutoStyles->False,
+         AutoSpacing->False],
+        $CellContext`u0[],
+        Editable->False], ",", "0"}], "]"}], " ", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"3", " ", 
+        RowBox[{
+         InterpretationBox[
+          StyleBox["varphi",
+           ShowAutoStyles->False,
+           AutoSpacing->False],
+          $CellContext`varphi,
+          Editable->False], "[", 
+         RowBox[{
+          InterpretationBox[
+           StyleBox["u0",
+            ShowAutoStyles->False,
+            AutoSpacing->False],
+           $CellContext`u0[],
+           Editable->False], ",", 
+          InterpretationBox[
+           StyleBox["u1",
+            ShowAutoStyles->False,
+            AutoSpacing->False],
+           $CellContext`u1[],
+           Editable->False], ",", 
+          InterpretationBox[
+           StyleBox["u2",
+            ShowAutoStyles->False,
+            AutoSpacing->False],
+           $CellContext`u2[],
+           Editable->False], ",", 
+          InterpretationBox[
+           StyleBox["u3",
+            ShowAutoStyles->False,
+            AutoSpacing->False],
+           $CellContext`u3[],
+           Editable->False]}], "]"}], " ", 
+        SuperscriptBox[
+         RowBox[{
+          SuperscriptBox[
+           InterpretationBox[
+            StyleBox["AA",
+             ShowAutoStyles->False,
+             AutoSpacing->False],
+            $CellContext`AA,
+            Editable->False], 
+           TagBox[
+            RowBox[{"(", 
+             RowBox[{"1", ",", "0"}], ")"}],
+            Derivative],
+           MultilineFunction->None], "[", 
+          RowBox[{
+           InterpretationBox[
+            StyleBox["u0",
+             ShowAutoStyles->False,
+             AutoSpacing->False],
+            $CellContext`u0[],
+            Editable->False], ",", "0"}], "]"}], "2"]}], "+", 
+       RowBox[{
+        SuperscriptBox[
+         InterpretationBox[
+          StyleBox["varphi",
+           ShowAutoStyles->False,
+           AutoSpacing->False],
+          $CellContext`varphi,
+          Editable->False], 
+         TagBox[
+          RowBox[{"(", 
+           RowBox[{"0", ",", "0", ",", "0", ",", "2"}], ")"}],
+          Derivative],
+         MultilineFunction->None], "[", 
+        RowBox[{
+         InterpretationBox[
+          StyleBox["u0",
+           ShowAutoStyles->False,
+           AutoSpacing->False],
+          $CellContext`u0[],
+          Editable->False], ",", 
+         InterpretationBox[
+          StyleBox["u1",
+           ShowAutoStyles->False,
+           AutoSpacing->False],
+          $CellContext`u1[],
+          Editable->False], ",", 
+         InterpretationBox[
+          StyleBox["u2",
+           ShowAutoStyles->False,
+           AutoSpacing->False],
+          $CellContext`u2[],
+          Editable->False], ",", 
+         InterpretationBox[
+          StyleBox["u3",
+           ShowAutoStyles->False,
+           AutoSpacing->False],
+          $CellContext`u3[],
+          Editable->False]}], "]"}], "+", 
+       RowBox[{
+        SuperscriptBox[
+         InterpretationBox[
+          StyleBox["varphi",
+           ShowAutoStyles->False,
+           AutoSpacing->False],
+          $CellContext`varphi,
+          Editable->False], 
+         TagBox[
+          RowBox[{"(", 
+           RowBox[{"0", ",", "0", ",", "2", ",", "0"}], ")"}],
+          Derivative],
+         MultilineFunction->None], "[", 
+        RowBox[{
+         InterpretationBox[
+          StyleBox["u0",
+           ShowAutoStyles->False,
+           AutoSpacing->False],
+          $CellContext`u0[],
+          Editable->False], ",", 
+         InterpretationBox[
+          StyleBox["u1",
+           ShowAutoStyles->False,
+           AutoSpacing->False],
+          $CellContext`u1[],
+          Editable->False], ",", 
+         InterpretationBox[
+          StyleBox["u2",
+           ShowAutoStyles->False,
+           AutoSpacing->False],
+          $CellContext`u2[],
+          Editable->False], ",", 
+         InterpretationBox[
+          StyleBox["u3",
+           ShowAutoStyles->False,
+           AutoSpacing->False],
+          $CellContext`u3[],
+          Editable->False]}], "]"}], "+", 
+       RowBox[{
+        SuperscriptBox[
+         InterpretationBox[
+          StyleBox["varphi",
+           ShowAutoStyles->False,
+           AutoSpacing->False],
+          $CellContext`varphi,
+          Editable->False], 
+         TagBox[
+          RowBox[{"(", 
+           RowBox[{"0", ",", "2", ",", "0", ",", "0"}], ")"}],
+          Derivative],
+         MultilineFunction->None], "[", 
+        RowBox[{
+         InterpretationBox[
+          StyleBox["u0",
+           ShowAutoStyles->False,
+           AutoSpacing->False],
+          $CellContext`u0[],
+          Editable->False], ",", 
+         InterpretationBox[
+          StyleBox["u1",
+           ShowAutoStyles->False,
+           AutoSpacing->False],
+          $CellContext`u1[],
+          Editable->False], ",", 
+         InterpretationBox[
+          StyleBox["u2",
+           ShowAutoStyles->False,
+           AutoSpacing->False],
+          $CellContext`u2[],
+          Editable->False], ",", 
+         InterpretationBox[
+          StyleBox["u3",
+           ShowAutoStyles->False,
+           AutoSpacing->False],
+          $CellContext`u3[],
+          Editable->False]}], "]"}]}], ")"}]}], "-", 
+    RowBox[{"3", " ", 
+     SuperscriptBox[
+      RowBox[{
+       InterpretationBox[
+        StyleBox["AA",
+         ShowAutoStyles->False,
+         AutoSpacing->False],
+        $CellContext`AA,
+        Editable->False], "[", 
+       RowBox[{
+        InterpretationBox[
+         StyleBox["u0",
+          ShowAutoStyles->False,
+          AutoSpacing->False],
+         $CellContext`u0[],
+         Editable->False], ",", "0"}], "]"}], "2"], " ", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{
+        RowBox[{
+         InterpretationBox[
+          StyleBox["varphi",
+           ShowAutoStyles->False,
+           AutoSpacing->False],
+          $CellContext`varphi,
+          Editable->False], "[", 
+         RowBox[{
+          InterpretationBox[
+           StyleBox["u0",
+            ShowAutoStyles->False,
+            AutoSpacing->False],
+           $CellContext`u0[],
+           Editable->False], ",", 
+          InterpretationBox[
+           StyleBox["u1",
+            ShowAutoStyles->False,
+            AutoSpacing->False],
+           $CellContext`u1[],
+           Editable->False], ",", 
+          InterpretationBox[
+           StyleBox["u2",
+            ShowAutoStyles->False,
+            AutoSpacing->False],
+           $CellContext`u2[],
+           Editable->False], ",", 
+          InterpretationBox[
+           StyleBox["u3",
+            ShowAutoStyles->False,
+            AutoSpacing->False],
+           $CellContext`u3[],
+           Editable->False]}], "]"}], " ", 
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"2", " ", 
+           RowBox[{
+            SuperscriptBox[
+             InterpretationBox[
+              StyleBox["AA",
+               ShowAutoStyles->False,
+               AutoSpacing->False],
+              $CellContext`AA,
+              Editable->False], 
+             TagBox[
+              RowBox[{"(", 
+               RowBox[{"0", ",", "1"}], ")"}],
+              Derivative],
+             MultilineFunction->None], "[", 
+            RowBox[{
+             InterpretationBox[
+              StyleBox["u0",
+               ShowAutoStyles->False,
+               AutoSpacing->False],
+              $CellContext`u0[],
+              Editable->False], ",", "0"}], "]"}], " ", 
+           RowBox[{
+            SuperscriptBox[
+             InterpretationBox[
+              StyleBox["NN",
+               ShowAutoStyles->False,
+               AutoSpacing->False],
+              $CellContext`NN,
+              Editable->False], 
+             TagBox[
+              RowBox[{"(", 
+               RowBox[{"0", ",", "1"}], ")"}],
+              Derivative],
+             MultilineFunction->None], "[", 
+            RowBox[{
+             InterpretationBox[
+              StyleBox["u0",
+               ShowAutoStyles->False,
+               AutoSpacing->False],
+              $CellContext`u0[],
+              Editable->False], ",", "0"}], "]"}]}], "+", 
+          RowBox[{
+           SuperscriptBox[
+            InterpretationBox[
+             StyleBox["AA",
+              ShowAutoStyles->False,
+              AutoSpacing->False],
+             $CellContext`AA,
+             Editable->False], 
+            TagBox[
+             RowBox[{"(", 
+              RowBox[{"0", ",", "2"}], ")"}],
+             Derivative],
+            MultilineFunction->None], "[", 
+           RowBox[{
+            InterpretationBox[
+             StyleBox["u0",
+              ShowAutoStyles->False,
+              AutoSpacing->False],
+             $CellContext`u0[],
+             Editable->False], ",", "0"}], "]"}]}], ")"}]}], "+", 
+       RowBox[{
+        RowBox[{
+         SuperscriptBox[
+          InterpretationBox[
+           StyleBox["AA",
+            ShowAutoStyles->False,
+            AutoSpacing->False],
+           $CellContext`AA,
+           Editable->False], 
+          TagBox[
+           RowBox[{"(", 
+            RowBox[{"1", ",", "0"}], ")"}],
+           Derivative],
+          MultilineFunction->None], "[", 
+         RowBox[{
+          InterpretationBox[
+           StyleBox["u0",
+            ShowAutoStyles->False,
+            AutoSpacing->False],
+           $CellContext`u0[],
+           Editable->False], ",", "0"}], "]"}], " ", 
+        RowBox[{
+         SuperscriptBox[
+          InterpretationBox[
+           StyleBox["varphi",
+            ShowAutoStyles->False,
+            AutoSpacing->False],
+           $CellContext`varphi,
+           Editable->False], 
+          TagBox[
+           RowBox[{"(", 
+            RowBox[{"1", ",", "0", ",", "0", ",", "0"}], ")"}],
+           Derivative],
+          MultilineFunction->None], "[", 
+         RowBox[{
+          InterpretationBox[
+           StyleBox["u0",
+            ShowAutoStyles->False,
+            AutoSpacing->False],
+           $CellContext`u0[],
+           Editable->False], ",", 
+          InterpretationBox[
+           StyleBox["u1",
+            ShowAutoStyles->False,
+            AutoSpacing->False],
+           $CellContext`u1[],
+           Editable->False], ",", 
+          InterpretationBox[
+           StyleBox["u2",
+            ShowAutoStyles->False,
+            AutoSpacing->False],
+           $CellContext`u2[],
+           Editable->False], ",", 
+          InterpretationBox[
+           StyleBox["u3",
+            ShowAutoStyles->False,
+            AutoSpacing->False],
+           $CellContext`u3[],
+           Editable->False]}], "]"}]}]}], ")"}]}], "+", 
+    RowBox[{
+     RowBox[{
+      InterpretationBox[
+       StyleBox["AA",
+        ShowAutoStyles->False,
+        AutoSpacing->False],
+       $CellContext`AA,
+       Editable->False], "[", 
+      RowBox[{
+       InterpretationBox[
+        StyleBox["u0",
+         ShowAutoStyles->False,
+         AutoSpacing->False],
+        $CellContext`u0[],
+        Editable->False], ",", "0"}], "]"}], " ", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"3", " ", 
+        RowBox[{
+         InterpretationBox[
+          StyleBox["varphi",
+           ShowAutoStyles->False,
+           AutoSpacing->False],
+          $CellContext`varphi,
+          Editable->False], "[", 
+         RowBox[{
+          InterpretationBox[
+           StyleBox["u0",
+            ShowAutoStyles->False,
+            AutoSpacing->False],
+           $CellContext`u0[],
+           Editable->False], ",", 
+          InterpretationBox[
+           StyleBox["u1",
+            ShowAutoStyles->False,
+            AutoSpacing->False],
+           $CellContext`u1[],
+           Editable->False], ",", 
+          InterpretationBox[
+           StyleBox["u2",
+            ShowAutoStyles->False,
+            AutoSpacing->False],
+           $CellContext`u2[],
+           Editable->False], ",", 
+          InterpretationBox[
+           StyleBox["u3",
+            ShowAutoStyles->False,
+            AutoSpacing->False],
+           $CellContext`u3[],
+           Editable->False]}], "]"}], " ", 
+        RowBox[{"(", 
+         RowBox[{
+          SuperscriptBox[
+           RowBox[{
+            SuperscriptBox[
+             InterpretationBox[
+              StyleBox["AA",
+               ShowAutoStyles->False,
+               AutoSpacing->False],
+              $CellContext`AA,
+              Editable->False], 
+             TagBox[
+              RowBox[{"(", 
+               RowBox[{"0", ",", "1"}], ")"}],
+              Derivative],
+             MultilineFunction->None], "[", 
+            RowBox[{
+             InterpretationBox[
+              StyleBox["u0",
+               ShowAutoStyles->False,
+               AutoSpacing->False],
+              $CellContext`u0[],
+              Editable->False], ",", "0"}], "]"}], "2"], "+", 
+          RowBox[{"2", " ", "rc", " ", 
+           RowBox[{
+            SuperscriptBox[
+             InterpretationBox[
+              StyleBox["AA",
+               ShowAutoStyles->False,
+               AutoSpacing->False],
+              $CellContext`AA,
+              Editable->False], 
+             TagBox[
+              RowBox[{"(", 
+               RowBox[{"1", ",", "0"}], ")"}],
+              Derivative],
+             MultilineFunction->None], "[", 
+            RowBox[{
+             InterpretationBox[
+              StyleBox["u0",
+               ShowAutoStyles->False,
+               AutoSpacing->False],
+              $CellContext`u0[],
+              Editable->False], ",", "0"}], "]"}], " ", 
+           RowBox[{
+            SuperscriptBox[
+             InterpretationBox[
+              StyleBox["AA",
+               ShowAutoStyles->False,
+               AutoSpacing->False],
+              $CellContext`AA,
+              Editable->False], 
+             TagBox[
+              RowBox[{"(", 
+               RowBox[{"1", ",", "1"}], ")"}],
+              Derivative],
+             MultilineFunction->None], "[", 
+            RowBox[{
+             InterpretationBox[
+              StyleBox["u0",
+               ShowAutoStyles->False,
+               AutoSpacing->False],
+              $CellContext`u0[],
+              Editable->False], ",", "0"}], "]"}]}]}], ")"}]}], "+", 
+       RowBox[{
+        SuperscriptBox[
+         InterpretationBox[
+          StyleBox["varphi",
+           ShowAutoStyles->False,
+           AutoSpacing->False],
+          $CellContext`varphi,
+          Editable->False], 
+         TagBox[
+          RowBox[{"(", 
+           RowBox[{"0", ",", "0", ",", "0", ",", "2"}], ")"}],
+          Derivative],
+         MultilineFunction->None], "[", 
+        RowBox[{
+         InterpretationBox[
+          StyleBox["u0",
+           ShowAutoStyles->False,
+           AutoSpacing->False],
+          $CellContext`u0[],
+          Editable->False], ",", 
+         InterpretationBox[
+          StyleBox["u1",
+           ShowAutoStyles->False,
+           AutoSpacing->False],
+          $CellContext`u1[],
+          Editable->False], ",", 
+         InterpretationBox[
+          StyleBox["u2",
+           ShowAutoStyles->False,
+           AutoSpacing->False],
+          $CellContext`u2[],
+          Editable->False], ",", 
+         InterpretationBox[
+          StyleBox["u3",
+           ShowAutoStyles->False,
+           AutoSpacing->False],
+          $CellContext`u3[],
+          Editable->False]}], "]"}], "+", 
+       RowBox[{
+        SuperscriptBox[
+         InterpretationBox[
+          StyleBox["varphi",
+           ShowAutoStyles->False,
+           AutoSpacing->False],
+          $CellContext`varphi,
+          Editable->False], 
+         TagBox[
+          RowBox[{"(", 
+           RowBox[{"0", ",", "0", ",", "2", ",", "0"}], ")"}],
+          Derivative],
+         MultilineFunction->None], "[", 
+        RowBox[{
+         InterpretationBox[
+          StyleBox["u0",
+           ShowAutoStyles->False,
+           AutoSpacing->False],
+          $CellContext`u0[],
+          Editable->False], ",", 
+         InterpretationBox[
+          StyleBox["u1",
+           ShowAutoStyles->False,
+           AutoSpacing->False],
+          $CellContext`u1[],
+          Editable->False], ",", 
+         InterpretationBox[
+          StyleBox["u2",
+           ShowAutoStyles->False,
+           AutoSpacing->False],
+          $CellContext`u2[],
+          Editable->False], ",", 
+         InterpretationBox[
+          StyleBox["u3",
+           ShowAutoStyles->False,
+           AutoSpacing->False],
+          $CellContext`u3[],
+          Editable->False]}], "]"}], "+", 
+       RowBox[{
+        SuperscriptBox[
+         InterpretationBox[
+          StyleBox["varphi",
+           ShowAutoStyles->False,
+           AutoSpacing->False],
+          $CellContext`varphi,
+          Editable->False], 
+         TagBox[
+          RowBox[{"(", 
+           RowBox[{"0", ",", "2", ",", "0", ",", "0"}], ")"}],
+          Derivative],
+         MultilineFunction->None], "[", 
+        RowBox[{
+         InterpretationBox[
+          StyleBox["u0",
+           ShowAutoStyles->False,
+           AutoSpacing->False],
+          $CellContext`u0[],
+          Editable->False], ",", 
+         InterpretationBox[
+          StyleBox["u1",
+           ShowAutoStyles->False,
+           AutoSpacing->False],
+          $CellContext`u1[],
+          Editable->False], ",", 
+         InterpretationBox[
+          StyleBox["u2",
+           ShowAutoStyles->False,
+           AutoSpacing->False],
+          $CellContext`u2[],
+          Editable->False], ",", 
+         InterpretationBox[
+          StyleBox["u3",
+           ShowAutoStyles->False,
+           AutoSpacing->False],
+          $CellContext`u3[],
+          Editable->False]}], "]"}], "+", 
+       RowBox[{"6", " ", "rc", " ", 
+        RowBox[{
+         SuperscriptBox[
+          InterpretationBox[
+           StyleBox["AA",
+            ShowAutoStyles->False,
+            AutoSpacing->False],
+           $CellContext`AA,
+           Editable->False], 
+          TagBox[
+           RowBox[{"(", 
+            RowBox[{"0", ",", "1"}], ")"}],
+           Derivative],
+          MultilineFunction->None], "[", 
+         RowBox[{
+          InterpretationBox[
+           StyleBox["u0",
+            ShowAutoStyles->False,
+            AutoSpacing->False],
+           $CellContext`u0[],
+           Editable->False], ",", "0"}], "]"}], " ", 
+        RowBox[{
+         SuperscriptBox[
+          InterpretationBox[
+           StyleBox["AA",
+            ShowAutoStyles->False,
+            AutoSpacing->False],
+           $CellContext`AA,
+           Editable->False], 
+          TagBox[
+           RowBox[{"(", 
+            RowBox[{"1", ",", "0"}], ")"}],
+           Derivative],
+          MultilineFunction->None], "[", 
+         RowBox[{
+          InterpretationBox[
+           StyleBox["u0",
+            ShowAutoStyles->False,
+            AutoSpacing->False],
+           $CellContext`u0[],
+           Editable->False], ",", "0"}], "]"}], " ", 
+        RowBox[{
+         SuperscriptBox[
+          InterpretationBox[
+           StyleBox["varphi",
+            ShowAutoStyles->False,
+            AutoSpacing->False],
+           $CellContext`varphi,
+           Editable->False], 
+          TagBox[
+           RowBox[{"(", 
+            RowBox[{"1", ",", "0", ",", "0", ",", "0"}], ")"}],
+           Derivative],
+          MultilineFunction->None], "[", 
+         RowBox[{
+          InterpretationBox[
+           StyleBox["u0",
+            ShowAutoStyles->False,
+            AutoSpacing->False],
+           $CellContext`u0[],
+           Editable->False], ",", 
+          InterpretationBox[
+           StyleBox["u1",
+            ShowAutoStyles->False,
+            AutoSpacing->False],
+           $CellContext`u1[],
+           Editable->False], ",", 
+          InterpretationBox[
+           StyleBox["u2",
+            ShowAutoStyles->False,
+            AutoSpacing->False],
+           $CellContext`u2[],
+           Editable->False], ",", 
+          InterpretationBox[
+           StyleBox["u3",
+            ShowAutoStyles->False,
+            AutoSpacing->False],
+           $CellContext`u3[],
+           Editable->False]}], "]"}]}]}], ")"}]}]}], ")"}]}]], "Output",
+ CellChangeTimes->{4.005862337158083*^9, 4.0059906774494963`*^9},
+ CellLabel->"Out[68]=",ExpressionUUID->"47d5ca30-021f-4344-81c6-4555543a7bea"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["5. NEW: Gauss constraint on the brane", "Section",ExpressionUUID->"6f998457-f598-48cc-ae03-8af480fc24f1"],
+
+Cell["\<\
+For a vacuum bulk, G5_yy = -1/2 (R4 - K^2 + K_{mu nu} K^{mu nu}) = 0 on the \
+brane. R4 is obtained from the Einstein tensor already computed: in 4D, \
+gamma^{mu nu} G_{mu nu} = -R4.\
+\>", "Text",ExpressionUUID->"0e94e073-3adc-49be-b207-6404c3eeda18"],
+
+Cell["\<\
+gi4Mat = Table[Trunc[gamma4[{mu, brane}, {nu, brane}]], {mu, 0, 3}, {nu, 0, \
+3}];
+R4 = Trunc[-Sum[gi4Mat[[i1, j1]] G4Mat[[i1, j1]], {i1, 4}, {j1, 4}]];
+KupMat = Table[Trunc[Sum[gi4Mat[[mu, al]] gi4Mat[[nu, be]] K4Mat[[al, be]], \
+{al, 4}, {be, 4}]], {mu, 4}, {nu, 4}];
+KKcontr = Trunc[Sum[KupMat[[i1, j1]] K4Mat[[i1, j1]], {i1, 4}, {j1, 4}]];
+GaussRaw = Trunc[R4 - Ktrace^2 + KKcontr];\
+\>", "Input",
+ CellLabel->"In[69]:=",ExpressionUUID->"51bb1de8-edbe-478f-8898-f87680e1436a"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+6. NEW: Post-Friedmann conversion with the exact flat-bulk background\
+\>", "Section",ExpressionUUID->"4da0f9f5-88e9-4621-a57d-84e7af9650a4"],
+
+Cell["\<\
+Rules applied to the raw expressions (brane chart u0..u3, u0 = c t):
+- background: Deffayet's exact solution A(t,y) = a(t)(1 + sigma y H/c), \
+N(t,y) = 1 + sigma y (a''/a')/c; every derivative is generated, not looked up \
+in a list;
+- perturbations: each x0-derivative becomes (1/c) d/dt; Phi and Psi already \
+carry 1/c^2 and B carries 1/c^3 in the metric;
+- brane displacement: varphi (a length) = (Rc/c) vphi, i.e. r_c \
+phi_dimensionless with phi_dimensionless = vphi/c^2. vphi is Koyama-Silva's \
+phi;
+- r_c = c Rc, with Rc = r_c/c held fixed as c -> infinity (r_c H0/c = O(1)).
+lam = 1/c. Functions on the brane are written f[t, X1, X2, X3, 0] for f = \
+Phi, Psi, B1, B2, B3; the last slot keeps any normal derivative visible.\
+\>", "Text",ExpressionUUID->"cccd5483-9acc-4e58-b19b-5b3d7ba9c45f"],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+ClearAll[ascale, vphi, lam, pfRules, toPF, LO];
+pfRules = {
+   NN[u0[], 0] -> 1,
+   AA[u0[], 0] -> ascale[t],
+   Derivative[k0_, ky_][AA][u0[], 0] :> Which[ky == 0, D[ascale[t], {t, \
+k0}]/c0^k0,
+      ky == 1, sigma D[ascale[t], {t, k0 + 1}]/c0^(k0 + 1), True, 0],
+   Derivative[k0_, ky_][NN][u0[], 0] :> Which[ky == 0, 0,
+      ky == 1, sigma D[D[ascale[t], {t, 2}]/D[ascale[t], t], {t, k0}]/c0^(k0 \
++ 1), True, 0],
+   Derivative[k0_, i1_, i2_, i3_, ky_][f : (Phi | Psi | B1 | B2 | B3)][u0[], \
+u1[], u2[], u3[], 0] :>
+     c0^(-k0) Derivative[k0, i1, i2, i3, ky][f][t, X1, X2, X3, 0],
+   (f : (Phi | Psi | B1 | B2 | B3))[u0[], u1[], u2[], u3[], 0] :> f[t, X1, \
+X2, X3, 0],
+   Derivative[k0_, i1_, i2_, i3_][varphi][u0[], u1[], u2[], u3[]] :>
+     c0^(-k0) (Rc/c0) Derivative[k0, i1, i2, i3][vphi][t, X1, X2, X3],
+   varphi[u0[], u1[], u2[], u3[]] :> (Rc/c0) vphi[t, X1, X2, X3],
+   rc -> c0 Rc, epsg -> 1, epsphi -> 1};
+evenSigma = {sigma^n_ /; EvenQ[n] :> 1, sigma^n_ /; OddQ[n] :> sigma};
+toPF[expr_] := expr /. pfRules;
+(* leading Post-Friedmann coefficient: the coefficient of lam^n (lam = 1/c), \
+together with a check that lower orders vanish *)
+LO[expr_, n_] := Module[{ser},
+   ser = Normal[Series[toPF[expr] /. c0 -> 1/lam, {lam, 0, n}]];
+   {Simplify[Coefficient[ser, lam, n] /. evenSigma],
+    Union[Simplify[(Coefficient[ser, lam, #] /. evenSigma)] & /@ Range[-4, n \
+- 1]]}];
+(* leftover check: no u-coordinates, AA or NN should survive.  Expect {} *)
+Union[Cases[toPF[{IsraelLHS, GaussRaw}], (AA | NN | varphi)[__] | u0[] | \
+Derivative[__][AA | NN | varphi][__], Infinity]]\
+\>", "Input",
+ CellLabel->"In[74]:=",ExpressionUUID->"48358192-1fce-4950-a9a2-7981c707ae8a"],
+
+Cell[BoxData[
+ RowBox[{"{", "}"}]], "Output",
+ CellChangeTimes->{4.005862345561471*^9, 4.005990684901903*^9},
+ CellLabel->"Out[81]=",ExpressionUUID->"df992cbe-fe2a-4099-8b35-b22c0a9cd123"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+{I00LO, I00low} = LO[IsraelLHS[[1, 1]], 2];
+{I12LO, I12low} = LO[IsraelLHS[[2, 3]], 2];
+{IiiLO, Iiilow} = Transpose[Table[LO[IsraelLHS[[k1, k1]], 2], {k1, 2, 4}]];
+{GaussLO, Gausslow} = LO[GaussRaw, 2];
+{I0iLO, I0ilow} = Transpose[Table[LO[IsraelLHS[[1, k1]], 3], {k1, 2, 4}]];
+(* lower orders must vanish: expect {{0},{0},{{0},{0},{0}},{0},{{0},{0},{0}}} \
+*)
+{I00low, I12low, Iiilow, Gausslow, I0ilow}\
+\>", "Input",
+ CellLabel->"In[82]:=",ExpressionUUID->"432ca7a4-1efa-428a-8237-c26791eb97bf"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"{", "0", "}"}], ",", 
+   RowBox[{"{", "0", "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", "0", "}"}], ",", 
+     RowBox[{"{", "0", "}"}], ",", 
+     RowBox[{"{", "0", "}"}]}], "}"}], ",", 
+   RowBox[{"{", "0", "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", "0", "}"}], ",", 
+     RowBox[{"{", "0", "}"}], ",", 
+     RowBox[{"{", "0", "}"}]}], "}"}]}], "}"}]], "Output",
+ CellChangeTimes->{4.005862346745914*^9, 4.0059906859366703`*^9},
+ CellLabel->"Out[88]=",ExpressionUUID->"4f5af759-6e37-483d-8fda-216e4f9a133e"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+(* normal derivatives d_y Phi, d_y Psi, d_y B are suppressed by c/(k r_c) and \
+must not survive. Expect {} *)
+yDerivs[e_] := Cases[e, Derivative[o__][_][__] /; Length[{o}] == 5 && \
+Last[{o}] > 0, Infinity];
+Union[yDerivs[{I00LO, I12LO, IiiLO, GaussLO, I0iLO}]]\
+\>", "Input",
+ CellLabel->"In[89]:=",ExpressionUUID->"a92d8ee6-1608-485d-b137-dd50da0e9548"],
+
+Cell[BoxData[
+ RowBox[{"{", "}"}]], "Output",
+ CellChangeTimes->{4.005862346758134*^9, 4.005990685948354*^9},
+ CellLabel->"Out[91]=",ExpressionUUID->"73323189-ee18-4493-b2b5-cb854d19feb9"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["7. NEW: Koyama & Silva (2007)", "Section",ExpressionUUID->"ae54c9bf-b57b-4b01-81e0-240a3c6d5bf2"],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+xsK = {X1, X2, X3};
+lap[f_] := Sum[D[f, {xi, 2}], {xi, xsK}];
+vp = vphi[t, X1, X2, X3];
+P0 = Phi[t, X1, X2, X3, 0];  S0 = Psi[t, X1, X2, X3, 0];
+Hb = ascale'[t]/ascale[t];  Hdb = D[Hb, t];  aK = ascale[t];
+Qgal = lap[vp]^2 - Sum[D[vp, p1, q1]^2, {p1, xsK}, {q1, xsK}];
+betaKS = 1 - 2 sigma Rc Hb (1 + Hdb/(3 Hb^2));
+alphaS = 1 - sigma Rc (2 Hb + Hdb/Hb);
+noPertK = {Phi -> (0 &), Psi -> (0 &), B1 -> (0 &), B2 -> (0 &), B3 -> (0 &), \
+vphi -> (0 &)};
+
+(* background. Expected: {3H^2 - 3 sigma H/Rc,  a^2(-(2Hdot + 3H^2) + \
+sigma(3H + Hdot/H)/Rc),  0} *)
+Simplify[{I00LO, IiiLO[[1]], GaussLO} /. noPertK]\
+\>", "Input",
+ CellLabel->"In[92]:=",ExpressionUUID->"bcd75563-62d2-412b-8fd9-3bdd7b10aade"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   FractionBox[
+    RowBox[{"3", " ", 
+     RowBox[{
+      SuperscriptBox["ascale", "\[Prime]",
+       MultilineFunction->None], "[", "t", "]"}], " ", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"-", "sigma"}], " ", 
+        RowBox[{"ascale", "[", "t", "]"}]}], "+", 
+       RowBox[{"Rc", " ", 
+        RowBox[{
+         SuperscriptBox["ascale", "\[Prime]",
+          MultilineFunction->None], "[", "t", "]"}]}]}], ")"}]}], 
+    RowBox[{"Rc", " ", 
+     SuperscriptBox[
+      RowBox[{"ascale", "[", "t", "]"}], "2"]}]], ",", 
+   RowBox[{
+    RowBox[{"-", 
+     SuperscriptBox[
+      RowBox[{
+       SuperscriptBox["ascale", "\[Prime]",
+        MultilineFunction->None], "[", "t", "]"}], "2"]}], "+", 
+    RowBox[{
+     RowBox[{"ascale", "[", "t", "]"}], " ", 
+     RowBox[{"(", 
+      RowBox[{
+       FractionBox[
+        RowBox[{"2", " ", "sigma", " ", 
+         RowBox[{
+          SuperscriptBox["ascale", "\[Prime]",
+           MultilineFunction->None], "[", "t", "]"}]}], "Rc"], "-", 
+       RowBox[{"2", " ", 
+        RowBox[{
+         SuperscriptBox["ascale", "\[Prime]\[Prime]",
+          MultilineFunction->None], "[", "t", "]"}]}]}], ")"}]}], "+", 
+    FractionBox[
+     RowBox[{"sigma", " ", 
+      SuperscriptBox[
+       RowBox[{"ascale", "[", "t", "]"}], "2"], " ", 
+      RowBox[{
+       SuperscriptBox["ascale", "\[Prime]\[Prime]",
+        MultilineFunction->None], "[", "t", "]"}]}], 
+     RowBox[{"Rc", " ", 
+      RowBox[{
+       SuperscriptBox["ascale", "\[Prime]",
+        MultilineFunction->None], "[", "t", "]"}]}]]}], ",", "0"}], 
+  "}"}]], "Output",
+ CellChangeTimes->{4.005862346767314*^9, 4.005990685957415*^9},
+ CellLabel->
+  "Out[103]=",ExpressionUUID->"cac6604f-cdc2-46a3-91d5-1070fc1d3423"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+I00pert = Simplify[I00LO - (I00LO /. noPertK)];
+(* expected 0:  I00 = 2 lap(Psi)/a^2 + (1 - 2 sigma Rc H) lap(phi)/a^2 + Rc^2 \
+Q/(2 a^4)  [= 8 Pi G delta rho] *)
+Simplify[I00pert - (2 lap[S0]/aK^2 + (1 - 2 sigma Rc Hb) lap[vp]/aK^2 + Rc^2 \
+Qgal/(2 aK^4))]\
+\>", "Input",
+ CellLabel->
+  "In[104]:=",ExpressionUUID->"863f08ed-5312-4627-882f-a1fcfe3a45a5"],
+
+Cell[BoxData["0"], "Output",
+ CellChangeTimes->{4.005862346785771*^9, 4.0059906859757633`*^9},
+ CellLabel->
+  "Out[106]=",ExpressionUUID->"8e62920c-c6cb-4913-89a0-36664d48a60b"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+(* expected 0:  I12 = -d1 d2 (Phi - Psi - alpha phi) + (Rc^2/a^2)(phi_33 \
+phi_12 - phi_13 phi_23) *)
+Simplify[I12LO - (-D[P0 - S0 - alphaS vp, X1, X2] +
+     Rc^2/aK^2 (D[vp, {X3, 2}] D[vp, X1, X2] - D[vp, X1, X3] D[vp, X2, X3]))]\
+\
+\>", "Input",
+ CellLabel->
+  "In[107]:=",ExpressionUUID->"c2f47ada-00d0-4fc6-8eac-8f61482d4fca"],
+
+Cell[BoxData["0"], "Output",
+ CellChangeTimes->{4.005862346788341*^9, 4.005990685978643*^9},
+ CellLabel->
+  "Out[108]=",ExpressionUUID->"a0d98c76-bb53-4d23-b36f-570a9037a8d2"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+(* expected 0:  Gauss = 2 lap(2 Psi - Phi)/a^2, i.e. Phi = 2 Psi for the bulk \
+potentials at the brane *)
+Simplify[GaussLO - 2 lap[2 S0 - P0]/aK^2]\
+\>", "Input",
+ CellLabel->
+  "In[109]:=",ExpressionUUID->"67874d80-38df-4d3d-9676-1b79e7209401"],
+
+Cell[BoxData["0"], "Output",
+ CellChangeTimes->{4.0058623467945967`*^9, 4.005990685983836*^9},
+ CellLabel->
+  "Out[110]=",ExpressionUUID->"6cfb0275-ec84-49e4-b67d-e6efdf70cdf6"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+(* Brane-bending equation: (Israel 00) - (1/a^2) Sum_i (Israel ii) - Gauss.  \
+For dust T_ij = 0 at this order,
+   so the RHS is 8 Pi G delta rho.  Expected 0: *)
+IiiPert = Total[IiiLO] - (Total[IiiLO] /. noPertK);
+combo = I00pert - IiiPert/aK^2 - GaussLO;
+Simplify[Expand[combo - (3 betaKS lap[vp]/aK^2 + Rc^2 Qgal/aK^4)] /. \
+evenSigma]\
+\>", "Input",
+ CellLabel->
+  "In[111]:=",ExpressionUUID->"5d3e94f9-c21e-4557-86a9-90a7db0056f3"],
+
+Cell[BoxData["0"], "Output",
+ CellChangeTimes->{4.005862346798088*^9, 4.005990685987219*^9},
+ CellLabel->
+  "Out[114]=",ExpressionUUID->"afca6bf4-ea9b-4d5d-9ce2-bda52494acf9"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+(* Induced (physical) potentials: gamma_00 = -(1 + 2 Phi_ind/c^2), gamma_ij = \
+a^2 (1 - 2 Psi_ind/c^2) delta_ij + Rc^2 d_i vphi d_j vphi/c^2 *)
+PhiInd = First@LO[-(gamma4Mat[[1, 1]] + 1)/2, 2];
+PsiInd = Simplify[-First@LO[(gamma4Mat[[3, 3]]/AA[u0[], 0]^2 - 1)/2, 2] + \
+Rc^2 D[vp, X2]^2/(2 aK^2)];
+(* expected: {Phi + sigma Rc (H + Hdot/H) phi,  Psi - sigma Rc H phi} *)
+{PhiInd, PsiInd}\
+\>", "Input",
+ CellLabel->
+  "In[115]:=",ExpressionUUID->"54c5a9f2-9e55-4e54-91ff-3919c487af47"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{
+    RowBox[{
+     InterpretationBox[
+      StyleBox["Phi",
+       ShowAutoStyles->False,
+       AutoSpacing->False],
+      $CellContext`Phi,
+      Editable->False], "[", 
+     RowBox[{"t", ",", "X1", ",", "X2", ",", "X3", ",", "0"}], "]"}], "+", 
+    FractionBox[
+     RowBox[{"Rc", " ", "sigma", " ", 
+      RowBox[{"vphi", "[", 
+       RowBox[{"t", ",", "X1", ",", "X2", ",", "X3"}], "]"}], " ", 
+      RowBox[{
+       SuperscriptBox["ascale", "\[Prime]\[Prime]",
+        MultilineFunction->None], "[", "t", "]"}]}], 
+     RowBox[{
+      SuperscriptBox["ascale", "\[Prime]",
+       MultilineFunction->None], "[", "t", "]"}]]}], ",", 
+   RowBox[{
+    RowBox[{
+     InterpretationBox[
+      StyleBox["Psi",
+       ShowAutoStyles->False,
+       AutoSpacing->False],
+      $CellContext`Psi,
+      Editable->False], "[", 
+     RowBox[{"t", ",", "X1", ",", "X2", ",", "X3", ",", "0"}], "]"}], "-", 
+    FractionBox[
+     RowBox[{"Rc", " ", "sigma", " ", 
+      RowBox[{"vphi", "[", 
+       RowBox[{"t", ",", "X1", ",", "X2", ",", "X3"}], "]"}], " ", 
+      RowBox[{
+       SuperscriptBox["ascale", "\[Prime]",
+        MultilineFunction->None], "[", "t", "]"}]}], 
+     RowBox[{"ascale", "[", "t", "]"}]]}]}], "}"}]], "Output",
+ CellChangeTimes->{4.005862346814699*^9, 4.0059906860021343`*^9},
+ CellLabel->
+  "Out[119]=",ExpressionUUID->"1b4dc4f3-084d-439d-b725-f04eec0d8a24"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+(* Linear solution: Gauss -> Phi = 2 Psi; ij -> Phi - Psi = alpha phi.  Then \
+Phi_ind = (1 + 3 beta) phi/2 and, with
+   3 beta lap(phi) = 8 Pi G a^2 delta rho:  lap Phi_ind = 4 Pi G a^2 delta \
+rho (1 + 1/(3 beta)).  Expected 0: *)
+linSol = {Psi -> (alphaS vphi[#1, #2, #3, #4] &), Phi -> (2 alphaS vphi[#1, \
+#2, #3, #4] &)};
+Simplify[Expand[(PhiInd /. linSol) - (1 + 3 betaKS)/2 vp] /. evenSigma]\
+\>", "Input",
+ CellLabel->
+  "In[120]:=",ExpressionUUID->"3b281b14-1164-4871-8dfd-c067cda9111c"],
+
+Cell[BoxData["0"], "Output",
+ CellChangeTimes->{4.0058623468176947`*^9, 4.005990686005032*^9},
+ CellLabel->
+  "Out[122]=",ExpressionUUID->"5793cbe7-c99b-4e55-bbd2-591c7bc9d168"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["8. NEW: gravitomagnetic 0i equation at O(c^-3)", "Section",ExpressionUUID->"a5ac8c3f-37fa-42bf-8a86-14056a3da0b1"],
+
+Cell["\<\
+RHS: (8 Pi G/c^4) T_0i = -8 Pi G rho a v_i/c^3 for dust. Expected coefficient \
+of c^-3, with u = d_t phi - H phi:
+1/2 (d_i d_k B_k - lap B_i) + d_i[2(d_t Psi + H Phi) + (1 - 2 sigma Rc H) u] \
++ (Rc^2/a^2)(d_i u lap phi - d_j u d_i d_j phi).
+In terms of induced potentials the gradient term is d_i[2(d_t Psi_ind + H \
+Phi_ind) + u].\
+\>", "Text",ExpressionUUID->"86f037b6-902a-4069-bde8-906edd230b92"],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+uS = D[vp, t] - Hb vp;
+Bb = {B1[t, X1, X2, X3, 0], B2[t, X1, X2, X3, 0], B3[t, X1, X2, X3, 0]};
+expected0i[i_] := 1/2 (Sum[D[Bb[[k1]], xsK[[i]], xsK[[k1]]], {k1, 3}] - \
+lap[Bb[[i]]]) +
+   D[2 (D[S0, t] + Hb P0) + (1 - 2 sigma Rc Hb) uS, xsK[[i]]] +
+   Rc^2/aK^2 (D[uS, xsK[[i]]] lap[vp] - Sum[D[uS, xsK[[j1]]] D[vp, xsK[[i]], \
+xsK[[j1]]], {j1, 3}]);
+Table[Simplify[Expand[I0iLO[[i]] - expected0i[i]] /. evenSigma], {i, 3}]   (* \
+expect {0, 0, 0} *)\
+\>", "Input",
+ CellLabel->
+  "In[123]:=",ExpressionUUID->"cebf78e1-2205-4e44-9142-07442f1c86e8"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"0", ",", "0", ",", "0"}], "}"}]], "Output",
+ CellChangeTimes->{4.005862346823921*^9, 4.005990686010017*^9},
+ CellLabel->
+  "Out[126]=",ExpressionUUID->"bb243690-4d1f-4a04-a232-49bb9db0346f"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+curlZ = Simplify[D[I0iLO[[2]], X1] - D[I0iLO[[1]], X2]]   (* -1/2 lap(curl \
+B)_z + Galileon vortical source *)\
+\>", "Input",
+ CellLabel->
+  "In[127]:=",ExpressionUUID->"99fef662-04aa-4346-84fb-e7f5cbeb4183"],
+
+Cell[BoxData[
+ RowBox[{
+  FractionBox["1", 
+   RowBox[{"2", " ", 
+    SuperscriptBox[
+     RowBox[{"ascale", "[", "t", "]"}], "3"]}]], 
+  RowBox[{"(", 
+   RowBox[{
+    RowBox[{"2", " ", 
+     SuperscriptBox["Rc", "2"], " ", 
+     RowBox[{
+      SuperscriptBox["ascale", "\[Prime]",
+       MultilineFunction->None], "[", "t", "]"}], " ", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{
+        RowBox[{
+         SuperscriptBox["vphi", 
+          TagBox[
+           RowBox[{"(", 
+            RowBox[{"0", ",", "0", ",", "1", ",", "2"}], ")"}],
+           Derivative],
+          MultilineFunction->None], "[", 
+         RowBox[{"t", ",", "X1", ",", "X2", ",", "X3"}], "]"}], " ", 
+        RowBox[{
+         SuperscriptBox["vphi", 
+          TagBox[
+           RowBox[{"(", 
+            RowBox[{"0", ",", "1", ",", "0", ",", "0"}], ")"}],
+           Derivative],
+          MultilineFunction->None], "[", 
+         RowBox[{"t", ",", "X1", ",", "X2", ",", "X3"}], "]"}]}], "+", 
+       RowBox[{
+        RowBox[{
+         SuperscriptBox["vphi", 
+          TagBox[
+           RowBox[{"(", 
+            RowBox[{"0", ",", "0", ",", "3", ",", "0"}], ")"}],
+           Derivative],
+          MultilineFunction->None], "[", 
+         RowBox[{"t", ",", "X1", ",", "X2", ",", "X3"}], "]"}], " ", 
+        RowBox[{
+         SuperscriptBox["vphi", 
+          TagBox[
+           RowBox[{"(", 
+            RowBox[{"0", ",", "1", ",", "0", ",", "0"}], ")"}],
+           Derivative],
+          MultilineFunction->None], "[", 
+         RowBox[{"t", ",", "X1", ",", "X2", ",", "X3"}], "]"}]}], "-", 
+       RowBox[{
+        RowBox[{
+         SuperscriptBox["vphi", 
+          TagBox[
+           RowBox[{"(", 
+            RowBox[{"0", ",", "0", ",", "1", ",", "0"}], ")"}],
+           Derivative],
+          MultilineFunction->None], "[", 
+         RowBox[{"t", ",", "X1", ",", "X2", ",", "X3"}], "]"}], " ", 
+        RowBox[{
+         SuperscriptBox["vphi", 
+          TagBox[
+           RowBox[{"(", 
+            RowBox[{"0", ",", "1", ",", "0", ",", "2"}], ")"}],
+           Derivative],
+          MultilineFunction->None], "[", 
+         RowBox[{"t", ",", "X1", ",", "X2", ",", "X3"}], "]"}]}], "-", 
+       RowBox[{
+        RowBox[{
+         SuperscriptBox["vphi", 
+          TagBox[
+           RowBox[{"(", 
+            RowBox[{"0", ",", "0", ",", "1", ",", "0"}], ")"}],
+           Derivative],
+          MultilineFunction->None], "[", 
+         RowBox[{"t", ",", "X1", ",", "X2", ",", "X3"}], "]"}], " ", 
+        RowBox[{
+         SuperscriptBox["vphi", 
+          TagBox[
+           RowBox[{"(", 
+            RowBox[{"0", ",", "1", ",", "2", ",", "0"}], ")"}],
+           Derivative],
+          MultilineFunction->None], "[", 
+         RowBox[{"t", ",", "X1", ",", "X2", ",", "X3"}], "]"}]}], "+", 
+       RowBox[{
+        RowBox[{
+         SuperscriptBox["vphi", 
+          TagBox[
+           RowBox[{"(", 
+            RowBox[{"0", ",", "1", ",", "0", ",", "0"}], ")"}],
+           Derivative],
+          MultilineFunction->None], "[", 
+         RowBox[{"t", ",", "X1", ",", "X2", ",", "X3"}], "]"}], " ", 
+        RowBox[{
+         SuperscriptBox["vphi", 
+          TagBox[
+           RowBox[{"(", 
+            RowBox[{"0", ",", "2", ",", "1", ",", "0"}], ")"}],
+           Derivative],
+          MultilineFunction->None], "[", 
+         RowBox[{"t", ",", "X1", ",", "X2", ",", "X3"}], "]"}]}], "-", 
+       RowBox[{
+        RowBox[{
+         SuperscriptBox["vphi", 
+          TagBox[
+           RowBox[{"(", 
+            RowBox[{"0", ",", "0", ",", "1", ",", "0"}], ")"}],
+           Derivative],
+          MultilineFunction->None], "[", 
+         RowBox[{"t", ",", "X1", ",", "X2", ",", "X3"}], "]"}], " ", 
+        RowBox[{
+         SuperscriptBox["vphi", 
+          TagBox[
+           RowBox[{"(", 
+            RowBox[{"0", ",", "3", ",", "0", ",", "0"}], ")"}],
+           Derivative],
+          MultilineFunction->None], "[", 
+         RowBox[{"t", ",", "X1", ",", "X2", ",", "X3"}], "]"}]}]}], ")"}]}], 
+    "+", 
+    RowBox[{
+     RowBox[{"ascale", "[", "t", "]"}], " ", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"2", " ", 
+        SuperscriptBox["Rc", "2"], " ", 
+        RowBox[{
+         SuperscriptBox["vphi", 
+          TagBox[
+           RowBox[{"(", 
+            RowBox[{"0", ",", "1", ",", "0", ",", "2"}], ")"}],
+           Derivative],
+          MultilineFunction->None], "[", 
+         RowBox[{"t", ",", "X1", ",", "X2", ",", "X3"}], "]"}], " ", 
+        RowBox[{
+         SuperscriptBox["vphi", 
+          TagBox[
+           RowBox[{"(", 
+            RowBox[{"1", ",", "0", ",", "1", ",", "0"}], ")"}],
+           Derivative],
+          MultilineFunction->None], "[", 
+         RowBox[{"t", ",", "X1", ",", "X2", ",", "X3"}], "]"}]}], "+", 
+       RowBox[{"2", " ", 
+        SuperscriptBox["Rc", "2"], " ", 
+        RowBox[{
+         SuperscriptBox["vphi", 
+          TagBox[
+           RowBox[{"(", 
+            RowBox[{"0", ",", "1", ",", "2", ",", "0"}], ")"}],
+           Derivative],
+          MultilineFunction->None], "[", 
+         RowBox[{"t", ",", "X1", ",", "X2", ",", "X3"}], "]"}], " ", 
+        RowBox[{
+         SuperscriptBox["vphi", 
+          TagBox[
+           RowBox[{"(", 
+            RowBox[{"1", ",", "0", ",", "1", ",", "0"}], ")"}],
+           Derivative],
+          MultilineFunction->None], "[", 
+         RowBox[{"t", ",", "X1", ",", "X2", ",", "X3"}], "]"}]}], "+", 
+       RowBox[{"2", " ", 
+        SuperscriptBox["Rc", "2"], " ", 
+        RowBox[{
+         SuperscriptBox["vphi", 
+          TagBox[
+           RowBox[{"(", 
+            RowBox[{"0", ",", "3", ",", "0", ",", "0"}], ")"}],
+           Derivative],
+          MultilineFunction->None], "[", 
+         RowBox[{"t", ",", "X1", ",", "X2", ",", "X3"}], "]"}], " ", 
+        RowBox[{
+         SuperscriptBox["vphi", 
+          TagBox[
+           RowBox[{"(", 
+            RowBox[{"1", ",", "0", ",", "1", ",", "0"}], ")"}],
+           Derivative],
+          MultilineFunction->None], "[", 
+         RowBox[{"t", ",", "X1", ",", "X2", ",", "X3"}], "]"}]}], "+", 
+       RowBox[{"2", " ", 
+        SuperscriptBox["Rc", "2"], " ", 
+        RowBox[{
+         SuperscriptBox["vphi", 
+          TagBox[
+           RowBox[{"(", 
+            RowBox[{"0", ",", "1", ",", "0", ",", "1"}], ")"}],
+           Derivative],
+          MultilineFunction->None], "[", 
+         RowBox[{"t", ",", "X1", ",", "X2", ",", "X3"}], "]"}], " ", 
+        RowBox[{
+         SuperscriptBox["vphi", 
+          TagBox[
+           RowBox[{"(", 
+            RowBox[{"1", ",", "0", ",", "1", ",", "1"}], ")"}],
+           Derivative],
+          MultilineFunction->None], "[", 
+         RowBox[{"t", ",", "X1", ",", "X2", ",", "X3"}], "]"}]}], "+", 
+       RowBox[{"2", " ", 
+        SuperscriptBox["Rc", "2"], " ", 
+        RowBox[{
+         SuperscriptBox["vphi", 
+          TagBox[
+           RowBox[{"(", 
+            RowBox[{"0", ",", "1", ",", "1", ",", "0"}], ")"}],
+           Derivative],
+          MultilineFunction->None], "[", 
+         RowBox[{"t", ",", "X1", ",", "X2", ",", "X3"}], "]"}], " ", 
+        RowBox[{
+         SuperscriptBox["vphi", 
+          TagBox[
+           RowBox[{"(", 
+            RowBox[{"1", ",", "0", ",", "2", ",", "0"}], ")"}],
+           Derivative],
+          MultilineFunction->None], "[", 
+         RowBox[{"t", ",", "X1", ",", "X2", ",", "X3"}], "]"}]}], "-", 
+       RowBox[{"2", " ", 
+        SuperscriptBox["Rc", "2"], " ", 
+        RowBox[{
+         SuperscriptBox["vphi", 
+          TagBox[
+           RowBox[{"(", 
+            RowBox[{"0", ",", "0", ",", "1", ",", "2"}], ")"}],
+           Derivative],
+          MultilineFunction->None], "[", 
+         RowBox[{"t", ",", "X1", ",", "X2", ",", "X3"}], "]"}], " ", 
+        RowBox[{
+         SuperscriptBox["vphi", 
+          TagBox[
+           RowBox[{"(", 
+            RowBox[{"1", ",", "1", ",", "0", ",", "0"}], ")"}],
+           Derivative],
+          MultilineFunction->None], "[", 
+         RowBox[{"t", ",", "X1", ",", "X2", ",", "X3"}], "]"}]}], "-", 
+       RowBox[{"2", " ", 
+        SuperscriptBox["Rc", "2"], " ", 
+        RowBox[{
+         SuperscriptBox["vphi", 
+          TagBox[
+           RowBox[{"(", 
+            RowBox[{"0", ",", "0", ",", "3", ",", "0"}], ")"}],
+           Derivative],
+          MultilineFunction->None], "[", 
+         RowBox[{"t", ",", "X1", ",", "X2", ",", "X3"}], "]"}], " ", 
+        RowBox[{
+         SuperscriptBox["vphi", 
+          TagBox[
+           RowBox[{"(", 
+            RowBox[{"1", ",", "1", ",", "0", ",", "0"}], ")"}],
+           Derivative],
+          MultilineFunction->None], "[", 
+         RowBox[{"t", ",", "X1", ",", "X2", ",", "X3"}], "]"}]}], "-", 
+       RowBox[{"2", " ", 
+        SuperscriptBox["Rc", "2"], " ", 
+        RowBox[{
+         SuperscriptBox["vphi", 
+          TagBox[
+           RowBox[{"(", 
+            RowBox[{"0", ",", "2", ",", "1", ",", "0"}], ")"}],
+           Derivative],
+          MultilineFunction->None], "[", 
+         RowBox[{"t", ",", "X1", ",", "X2", ",", "X3"}], "]"}], " ", 
+        RowBox[{
+         SuperscriptBox["vphi", 
+          TagBox[
+           RowBox[{"(", 
+            RowBox[{"1", ",", "1", ",", "0", ",", "0"}], ")"}],
+           Derivative],
+          MultilineFunction->None], "[", 
+         RowBox[{"t", ",", "X1", ",", "X2", ",", "X3"}], "]"}]}], "-", 
+       RowBox[{"2", " ", 
+        SuperscriptBox["Rc", "2"], " ", 
+        RowBox[{
+         SuperscriptBox["vphi", 
+          TagBox[
+           RowBox[{"(", 
+            RowBox[{"0", ",", "0", ",", "1", ",", "1"}], ")"}],
+           Derivative],
+          MultilineFunction->None], "[", 
+         RowBox[{"t", ",", "X1", ",", "X2", ",", "X3"}], "]"}], " ", 
+        RowBox[{
+         SuperscriptBox["vphi", 
+          TagBox[
+           RowBox[{"(", 
+            RowBox[{"1", ",", "1", ",", "0", ",", "1"}], ")"}],
+           Derivative],
+          MultilineFunction->None], "[", 
+         RowBox[{"t", ",", "X1", ",", "X2", ",", "X3"}], "]"}]}], "-", 
+       RowBox[{"2", " ", 
+        SuperscriptBox["Rc", "2"], " ", 
+        RowBox[{
+         SuperscriptBox["vphi", 
+          TagBox[
+           RowBox[{"(", 
+            RowBox[{"0", ",", "0", ",", "2", ",", "0"}], ")"}],
+           Derivative],
+          MultilineFunction->None], "[", 
+         RowBox[{"t", ",", "X1", ",", "X2", ",", "X3"}], "]"}], " ", 
+        RowBox[{
+         SuperscriptBox["vphi", 
+          TagBox[
+           RowBox[{"(", 
+            RowBox[{"1", ",", "1", ",", "1", ",", "0"}], ")"}],
+           Derivative],
+          MultilineFunction->None], "[", 
+         RowBox[{"t", ",", "X1", ",", "X2", ",", "X3"}], "]"}]}], "+", 
+       RowBox[{"2", " ", 
+        SuperscriptBox["Rc", "2"], " ", 
+        RowBox[{
+         SuperscriptBox["vphi", 
+          TagBox[
+           RowBox[{"(", 
+            RowBox[{"0", ",", "2", ",", "0", ",", "0"}], ")"}],
+           Derivative],
+          MultilineFunction->None], "[", 
+         RowBox[{"t", ",", "X1", ",", "X2", ",", "X3"}], "]"}], " ", 
+        RowBox[{
+         SuperscriptBox["vphi", 
+          TagBox[
+           RowBox[{"(", 
+            RowBox[{"1", ",", "1", ",", "1", ",", "0"}], ")"}],
+           Derivative],
+          MultilineFunction->None], "[", 
+         RowBox[{"t", ",", "X1", ",", "X2", ",", "X3"}], "]"}]}], "-", 
+       RowBox[{"2", " ", 
+        SuperscriptBox["Rc", "2"], " ", 
+        RowBox[{
+         SuperscriptBox["vphi", 
+          TagBox[
+           RowBox[{"(", 
+            RowBox[{"0", ",", "1", ",", "1", ",", "0"}], ")"}],
+           Derivative],
+          MultilineFunction->None], "[", 
+         RowBox[{"t", ",", "X1", ",", "X2", ",", "X3"}], "]"}], " ", 
+        RowBox[{
+         SuperscriptBox["vphi", 
+          TagBox[
+           RowBox[{"(", 
+            RowBox[{"1", ",", "2", ",", "0", ",", "0"}], ")"}],
+           Derivative],
+          MultilineFunction->None], "[", 
+         RowBox[{"t", ",", "X1", ",", "X2", ",", "X3"}], "]"}]}], "+", 
+       RowBox[{
+        SuperscriptBox[
+         RowBox[{"ascale", "[", "t", "]"}], "2"], " ", 
+        RowBox[{
+         SuperscriptBox[
+          InterpretationBox[
+           StyleBox["B1",
+            ShowAutoStyles->False,
+            AutoSpacing->False],
+           $CellContext`B1,
+           Editable->False], 
+          TagBox[
+           RowBox[{"(", 
+            RowBox[{"0", ",", "0", ",", "1", ",", "2", ",", "0"}], ")"}],
+           Derivative],
+          MultilineFunction->None], "[", 
+         RowBox[{"t", ",", "X1", ",", "X2", ",", "X3", ",", "0"}], "]"}]}], 
+       "+", 
+       RowBox[{
+        SuperscriptBox[
+         RowBox[{"ascale", "[", "t", "]"}], "2"], " ", 
+        RowBox[{
+         SuperscriptBox[
+          InterpretationBox[
+           StyleBox["B1",
+            ShowAutoStyles->False,
+            AutoSpacing->False],
+           $CellContext`B1,
+           Editable->False], 
+          TagBox[
+           RowBox[{"(", 
+            RowBox[{"0", ",", "0", ",", "3", ",", "0", ",", "0"}], ")"}],
+           Derivative],
+          MultilineFunction->None], "[", 
+         RowBox[{"t", ",", "X1", ",", "X2", ",", "X3", ",", "0"}], "]"}]}], 
+       "-", 
+       RowBox[{
+        SuperscriptBox[
+         RowBox[{"ascale", "[", "t", "]"}], "2"], " ", 
+        RowBox[{
+         SuperscriptBox[
+          InterpretationBox[
+           StyleBox["B2",
+            ShowAutoStyles->False,
+            AutoSpacing->False],
+           $CellContext`B2,
+           Editable->False], 
+          TagBox[
+           RowBox[{"(", 
+            RowBox[{"0", ",", "1", ",", "0", ",", "2", ",", "0"}], ")"}],
+           Derivative],
+          MultilineFunction->None], "[", 
+         RowBox[{"t", ",", "X1", ",", "X2", ",", "X3", ",", "0"}], "]"}]}], 
+       "-", 
+       RowBox[{
+        SuperscriptBox[
+         RowBox[{"ascale", "[", "t", "]"}], "2"], " ", 
+        RowBox[{
+         SuperscriptBox[
+          InterpretationBox[
+           StyleBox["B2",
+            ShowAutoStyles->False,
+            AutoSpacing->False],
+           $CellContext`B2,
+           Editable->False], 
+          TagBox[
+           RowBox[{"(", 
+            RowBox[{"0", ",", "1", ",", "2", ",", "0", ",", "0"}], ")"}],
+           Derivative],
+          MultilineFunction->None], "[", 
+         RowBox[{"t", ",", "X1", ",", "X2", ",", "X3", ",", "0"}], "]"}]}], 
+       "+", 
+       RowBox[{
+        SuperscriptBox[
+         RowBox[{"ascale", "[", "t", "]"}], "2"], " ", 
+        RowBox[{
+         SuperscriptBox[
+          InterpretationBox[
+           StyleBox["B1",
+            ShowAutoStyles->False,
+            AutoSpacing->False],
+           $CellContext`B1,
+           Editable->False], 
+          TagBox[
+           RowBox[{"(", 
+            RowBox[{"0", ",", "2", ",", "1", ",", "0", ",", "0"}], ")"}],
+           Derivative],
+          MultilineFunction->None], "[", 
+         RowBox[{"t", ",", "X1", ",", "X2", ",", "X3", ",", "0"}], "]"}]}], 
+       "-", 
+       RowBox[{
+        SuperscriptBox[
+         RowBox[{"ascale", "[", "t", "]"}], "2"], " ", 
+        RowBox[{
+         SuperscriptBox[
+          InterpretationBox[
+           StyleBox["B2",
+            ShowAutoStyles->False,
+            AutoSpacing->False],
+           $CellContext`B2,
+           Editable->False], 
+          TagBox[
+           RowBox[{"(", 
+            RowBox[{"0", ",", "3", ",", "0", ",", "0", ",", "0"}], ")"}],
+           Derivative],
+          MultilineFunction->None], "[", 
+         RowBox[{"t", ",", "X1", ",", "X2", ",", "X3", ",", "0"}], "]"}]}]}], 
+      ")"}]}]}], ")"}]}]], "Output",
+ CellChangeTimes->{4.005862346875972*^9, 4.0059906860579863`*^9},
+ CellLabel->
+  "Out[127]=",ExpressionUUID->"d0c373dc-15b7-4025-9124-14ca707b4dfd"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["9. Export", "Section",ExpressionUUID->"98a19f35-e3e5-4bd4-899e-a4c302f5f378"],
+
+Cell["\<\
+ksResults = <|\"Israel00\" -> I00LO, \"Israel12\" -> I12LO, \
+\"IsraelTraceSpatial\" -> Total[IiiLO], \"Gauss\" -> GaussLO,
+   \"Israel0i\" -> I0iLO, \"PhiInd\" -> PhiInd, \"PsiInd\" -> PsiInd, \"curlZ\
+\" -> curlZ|>;
+Export[FileNameJoin[{NotebookDirectory[], \"ndgp_ks_results.txt\"}], \
+ToString[ksResults, InputForm], \"Text\"];\
+\>", "Input",
+ CellLabel->
+  "In[128]:=",ExpressionUUID->"b63ab8fd-317c-4952-8690-15f639a6a78c"]
+}, Open  ]]
+}, Open  ]]
+},
+WindowSize->{2024, 1230},
+WindowMargins->{{16, Automatic}, {Automatic, 16}},
+FrontEndVersion->"13.0 for Mac OS X ARM (64-bit) (February 4, 2022)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"df38a573-44e5-4f17-9b23-af76440470e3"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[580, 22, 159, 3, 316, "Title",ExpressionUUID->"0e7fe3c3-8f61-4add-84e0-aabac67157c1"],
+Cell[742, 27, 1328, 20, 474, "Text",ExpressionUUID->"22a44023-d063-45b5-bbae-a5d00327a1bd"],
+Cell[CellGroupData[{
+Cell[2095, 51, 114, 0, 134, "Section",ExpressionUUID->"78bfefba-226a-4b33-9463-63c9a360eb12"],
+Cell[CellGroupData[{
+Cell[2234, 55, 779, 21, 730, "Input",ExpressionUUID->"87af767d-e365-4559-9351-438e678bdc79"],
+Cell[CellGroupData[{
+Cell[3038, 80, 264, 5, 47, "Print",ExpressionUUID->"7620d68a-b1fa-4ebd-ba67-eafc4cc2734f"],
+Cell[3305, 87, 536, 13, 47, "Print",ExpressionUUID->"8882c8aa-c32f-4657-869e-19392f0629f7"],
+Cell[3844, 102, 285, 5, 47, "Print",ExpressionUUID->"728c8f5a-5a54-4b14-81bb-5c471ae2dfb9"],
+Cell[4132, 109, 244, 4, 47, "Print",ExpressionUUID->"9cecd470-ea71-4e96-8505-18a3aa0b90ae"],
+Cell[4379, 115, 227, 4, 47, "Print",ExpressionUUID->"ba614e03-0cda-4bd6-afe6-3a04a9e4a541"],
+Cell[4609, 121, 264, 5, 47, "Print",ExpressionUUID->"bb45b8b3-5c75-45bb-8036-12c8f8ee7fd7"],
+Cell[4876, 128, 540, 13, 47, "Print",ExpressionUUID->"c1ce00f3-9eb6-4dda-b6d3-e24ca87e196e"],
+Cell[5419, 143, 285, 5, 47, "Print",ExpressionUUID->"e2cfd859-dc16-4a92-a8b1-fd54271d79f4"],
+Cell[5707, 150, 264, 5, 47, "Print",ExpressionUUID->"65452bc1-7262-4362-8c11-391c0d34b0bd"],
+Cell[5974, 157, 538, 13, 47, "Print",ExpressionUUID->"8226402c-0483-4b5c-a97b-48f71db5272c"],
+Cell[6515, 172, 303, 5, 47, "Print",ExpressionUUID->"64129a43-356b-4103-9bbf-93b0133850c1"],
+Cell[6821, 179, 264, 5, 47, "Print",ExpressionUUID->"a1173535-da9e-4b5f-b6f6-016afcdf7e8d"],
+Cell[7088, 186, 421, 7, 86, "Print",ExpressionUUID->"f08a7901-e952-498d-b79e-0a235b057aac"],
+Cell[7512, 195, 264, 5, 47, "Print",ExpressionUUID->"56a4347f-0a80-4f6c-bc95-3d8d05b4b5ff"]
+}, Open  ]]
+}, Open  ]],
+Cell[7803, 204, 526, 11, 334, "Input",ExpressionUUID->"d55092e7-5784-4465-9f48-557855236eb0"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[8366, 220, 172, 3, 210, "Section",ExpressionUUID->"2a89b8bb-0c50-46d1-8a7f-74a0eeb345a7"],
+Cell[CellGroupData[{
+Cell[8563, 227, 1195, 23, 694, "Input",ExpressionUUID->"2b21c9fe-b5e1-4668-865e-daa6517c9271"],
+Cell[9761, 252, 173, 2, 89, "Output",ExpressionUUID->"bf9574a7-ffb1-4288-96e8-35a7f1ef03ea"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[9971, 259, 739, 13, 334, "Input",ExpressionUUID->"ca85fc7a-99ab-491f-b95a-0e64db42bf64"],
+Cell[10713, 274, 768, 22, 218, "Output",ExpressionUUID->"01db85ce-fa76-4030-b423-035a102e4567"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[11518, 301, 760, 16, 370, "Input",ExpressionUUID->"f61cb4b8-75c4-4eb6-913e-683752b19721"],
+Cell[12281, 319, 716, 21, 184, "Output",ExpressionUUID->"dc104374-e42c-494b-94ff-4d01ed1dd496"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[13046, 346, 152, 2, 134, "Section",ExpressionUUID->"9bff8648-b78f-4e8e-abac-7efdb1762fa9"],
+Cell[13201, 350, 793, 16, 478, "Input",ExpressionUUID->"972a57e5-133e-4e16-b921-737d23c1915a"],
+Cell[13997, 368, 508, 10, 226, "Input",ExpressionUUID->"16adf918-0bb3-45f2-8061-f30badf5001c"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[14542, 383, 130, 0, 134, "Section",ExpressionUUID->"727d9661-6595-4622-830f-b7efc93c6584"],
+Cell[CellGroupData[{
+Cell[14697, 387, 197, 4, 118, "Input",ExpressionUUID->"ef10f093-482d-4e2b-ac5f-bac40b6f04ed"],
+Cell[14897, 393, 21149, 694, 392, "Output",ExpressionUUID->"47d5ca30-021f-4344-81c6-4555543a7bea"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[36095, 1093, 111, 0, 134, "Section",ExpressionUUID->"6f998457-f598-48cc-ae03-8af480fc24f1"],
+Cell[36209, 1095, 261, 4, 114, "Text",ExpressionUUID->"0e94e073-3adc-49be-b207-6404c3eeda18"],
+Cell[36473, 1101, 490, 9, 226, "Input",ExpressionUUID->"51bb1de8-edbe-478f-8898-f87680e1436a"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[37000, 1115, 151, 2, 134, "Section",ExpressionUUID->"4da0f9f5-88e9-4621-a57d-84e7af9650a4"],
+Cell[37154, 1119, 812, 13, 339, "Text",ExpressionUUID->"cccd5483-9acc-4e58-b19b-5b3d7ba9c45f"],
+Cell[CellGroupData[{
+Cell[37991, 1136, 1697, 33, 910, "Input",ExpressionUUID->"48358192-1fce-4950-a9a2-7981c707ae8a"],
+Cell[39691, 1171, 188, 3, 89, "Output",ExpressionUUID->"df992cbe-fe2a-4099-8b35-b22c0a9cd123"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[39916, 1179, 507, 10, 298, "Input",ExpressionUUID->"432ca7a4-1efa-428a-8237-c26791eb97bf"],
+Cell[40426, 1191, 594, 17, 89, "Output",ExpressionUUID->"4f5af759-6e37-483d-8fda-216e4f9a133e"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[41057, 1213, 366, 7, 154, "Input",ExpressionUUID->"a92d8ee6-1608-485d-b137-dd50da0e9548"],
+Cell[41426, 1222, 188, 3, 89, "Output",ExpressionUUID->"73323189-ee18-4493-b2b5-cb854d19feb9"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[41663, 1231, 103, 0, 134, "Section",ExpressionUUID->"ae54c9bf-b57b-4b01-81e0-240a3c6d5bf2"],
+Cell[CellGroupData[{
+Cell[41791, 1235, 708, 16, 478, "Input",ExpressionUUID->"bcd75563-62d2-412b-8fd9-3bdd7b10aade"],
+Cell[42502, 1253, 1782, 53, 197, "Output",ExpressionUUID->"cac6604f-cdc2-46a3-91d5-1070fc1d3423"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[44321, 1311, 365, 8, 154, "Input",ExpressionUUID->"863f08ed-5312-4627-882f-a1fcfe3a45a5"],
+Cell[44689, 1321, 177, 3, 89, "Output",ExpressionUUID->"8e62920c-c6cb-4913-89a0-36664d48a60b"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[44903, 1329, 341, 8, 154, "Input",ExpressionUUID->"c2f47ada-00d0-4fc6-8eac-8f61482d4fca"],
+Cell[45247, 1339, 175, 3, 89, "Output",ExpressionUUID->"a0d98c76-bb53-4d23-b36f-570a9037a8d2"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[45459, 1347, 256, 6, 118, "Input",ExpressionUUID->"67874d80-38df-4d3d-9676-1b79e7209401"],
+Cell[45718, 1355, 177, 3, 89, "Output",ExpressionUUID->"6cfb0275-ec84-49e4-b67d-e6efdf70cdf6"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[45932, 1363, 446, 10, 226, "Input",ExpressionUUID->"5d3e94f9-c21e-4557-86a9-90a7db0056f3"],
+Cell[46381, 1375, 175, 3, 89, "Output",ExpressionUUID->"afca6bf4-ea9b-4d5d-9ce2-bda52494acf9"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[46593, 1383, 496, 10, 226, "Input",ExpressionUUID->"54c5a9f2-9e55-4e54-91ff-3919c487af47"],
+Cell[47092, 1395, 1423, 41, 189, "Output",ExpressionUUID->"1b4dc4f3-084d-439d-b725-f04eec0d8a24"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[48552, 1441, 507, 10, 190, "Input",ExpressionUUID->"3b281b14-1164-4871-8dfd-c067cda9111c"],
+Cell[49062, 1453, 177, 3, 89, "Output",ExpressionUUID->"5793cbe7-c99b-4e55-bbd2-591c7bc9d168"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[49288, 1462, 120, 0, 134, "Section",ExpressionUUID->"a5ac8c3f-37fa-42bf-8a86-14056a3da0b1"],
+Cell[49411, 1464, 412, 7, 159, "Text",ExpressionUUID->"86f037b6-902a-4069-bde8-906edd230b92"],
+Cell[CellGroupData[{
+Cell[49848, 1475, 559, 12, 262, "Input",ExpressionUUID->"cebf78e1-2205-4e44-9142-07442f1c86e8"],
+Cell[50410, 1489, 230, 5, 89, "Output",ExpressionUUID->"bb243690-4d1f-4a04-a232-49bb9db0346f"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[50677, 1499, 219, 5, 82, "Input",ExpressionUUID->"99fef662-04aa-4346-84fb-e7f5cbeb4183"],
+Cell[50899, 1506, 15691, 448, 632, "Output",ExpressionUUID->"d0c373dc-15b7-4025-9124-14ca707b4dfd"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[66639, 1960, 83, 0, 134, "Section",ExpressionUUID->"98a19f35-e3e5-4bd4-899e-a4c302f5f378"],
+Cell[66725, 1962, 439, 9, 154, "Input",ExpressionUUID->"b63ab8fd-317c-4952-8690-15f639a6a78c"]
+}, Open  ]]
+}, Open  ]]
+}
+]
+*)
+

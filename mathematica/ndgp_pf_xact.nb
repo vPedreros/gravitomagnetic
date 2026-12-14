@@ -1,0 +1,195 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+Notebook[{
+Cell["nDGP brane equations in Post-Friedmann counting - xAct/xCoba version", "Title"],
+Cell["Same physics as ndgp_pf.nb (plain Mathematica), written with the xCoba calls used in ndgp.nb: DefManifold/DefChart, CTensor, SetCMetric, CovDOfMetric, MetricCompute with CVSimplify, TensorDerivative, Einstein[CD4]. The two notebooks should give identical results, which makes running both a useful cross-check.
+
+Post-Friedmann counting: coordinate t, lam = 1/c is the only expansion parameter, Phi and Psi enter as lam^2 Phi, the shift as lam^2 a^2 B_i in g_ti, r_c = Rc/lam with Rc = r_c/c fixed, phi = lam^2 vphi, and the brane is bent at y_GN = r_c phi = lam Rc vphi. Every y-dependent function is evaluated on the bent brane.
+
+Expected outputs are stated in each check cell; they were derived independently with sympy. ALWAYS start from a fresh kernel (Evaluation > Quit Kernel). ClearAll[\"Global`*\"] does not remove xAct definitions, and re-running DefManifold/DefChart in a used kernel produces the 'not a valid index' errors seen in ndgp.nb.", "Text"],
+Cell["0. Setup", "Section"],
+Cell["Needs[\"xAct`xCoba`\"];
+$DefInfoQ = False;
+$CVVerbose = False;
+
+(* 5D bulk, Gaussian-normal coordinates (t, x1, x2, x3, y) *)
+DefManifold[M5, 5, {aa, bb, cc, dd, ee, ff}];
+DefChart[bulk, M5, {0, 1, 2, 3, 4}, {tt[], x1[], x2[], x3[], yy[]}];
+
+DefConstantSymbol[lam, PrintAs -> \"\\[Lambda]\"];   (* lam = 1/c *)
+DefConstantSymbol[Rc, PrintAs -> \"R_c\"];          (* Rc = r_c/c *)
+DefConstantSymbol[sigma, PrintAs -> \"\\[Sigma]\"];  (* -1 normal branch, +1 self-accelerating *)
+DefScalarFunction /@ {a, Phi, Psi, B1, B2, B3, vphi};
+
+X4 = {tt[], x1[], x2[], x3[]};
+
+PF[expr_, n_] := Normal[Series[expr, {lam, 0, n}]];
+PFmat[m_, n_] := Map[PF[#, n] &, m, {ArrayDepth[m]}];
+zeroCheck[m_, n_] := Union[Simplify /@ Flatten[{PFmat[m, n]}]];   (* expect {0} *)
+evenSigma = {sigma^n_ /; EvenQ[n] :> 1, sigma^n_ /; OddQ[n] :> sigma};", "Input"],
+Cell["1. Bulk metric (flat nDGP background + PF perturbations)", "Section"],
+Cell["Hb  = a'[tt[]]/a[tt[]];
+Hdb = D[Hb, tt[]];
+NNf = 1 + sigma lam yy[] (Hb + Hdb/Hb);
+AAf = a[tt[]] (1 + sigma lam yy[] Hb);
+
+Phi5 = Phi[tt[], x1[], x2[], x3[], yy[]];
+Psi5 = Psi[tt[], x1[], x2[], x3[], yy[]];
+Bv = {B1[tt[], x1[], x2[], x3[], yy[]], B2[tt[], x1[], x2[], x3[], yy[]], B3[tt[], x1[], x2[], x3[], yy[]]};
+
+gmat = ConstantArray[0, {5, 5}];
+gmat[[1, 1]] = -NNf^2 (1 + 2 lam^2 Phi5)/lam^2;
+Do[
+  gmat[[1, i + 1]] = lam^2 AAf^2 Bv[[i]];
+  gmat[[i + 1, 1]] = lam^2 AAf^2 Bv[[i]];
+  gmat[[i + 1, i + 1]] = AAf^2 (1 - 2 lam^2 Psi5),
+  {i, 3}];
+gmat[[5, 5]] = 1;
+
+g5 = CTensor[gmat, {-bulk, -bulk}];
+SetCMetric[g5, bulk, SignatureOfMetric -> {4, 1, 0}];
+CD5 = CovDOfMetric[g5];
+
+(* Christoffels truncated in lam at every step *)
+MetricCompute[g5, bulk, \"Christoffel\"[1, -1, -1], CVSimplify -> (PF[#, 4] &)];", "Input"],
+Cell["(* check of the inverse metric xCoba uses, which may have been truncated by CVSimplify: expect {0} *)
+ginvList = Table[g5[{A1, bulk}, {B1, bulk}], {A1, 0, 4}, {B1, 0, 4}];
+zeroCheck[ginvList.gmat - IdentityMatrix[5], 2]", "Input"],
+Cell["2. Bent brane: normal, extrinsic curvature, induced metric", "Section"],
+Cell["fGN = lam Rc vphi[tt[], x1[], x2[], x3[]];      (* y_GN = r_c phi *)
+df = D[fGN, #] & /@ X4;
+
+(* normal 1-form to the family y - f(x) = const, so n is defined off the brane too, as TensorDerivative needs *)
+mList = Append[-df, 1];
+m2 = PF[Sum[g5[{A1, bulk}, {B1, bulk}] mList[[A1 + 1]] mList[[B1 + 1]], {A1, 0, 4}, {B1, 0, 4}], 5];
+nCovList = PF[#/Sqrt[m2], 5] & /@ mList;
+nCov = CTensor[nCovList, {-bulk}];
+
+Dn = TensorDerivative[nCov, CD5];
+
+(* tangent vectors e^A_mu = delta^A_mu + delta^A_y d_mu f.  Because e is tangent, P.e = e, so
+   K_{mu nu} = e^A_mu e^B_nu nabla_A n_B.  The tangential projection of nabla n is symmetric, so the
+   slot order of Dn does not matter; the symmetry is checked below. *)
+eMat = Table[KroneckerDelta[mu, A1] + KroneckerDelta[A1, 4] df[[mu + 1]], {mu, 0, 3}, {A1, 0, 4}];
+OnBrane[expr_, n_] := PF[expr /. yy[] -> fGN, n];
+
+KbraneMat = Table[OnBrane[Sum[eMat[[mu + 1, A1 + 1]] eMat[[nu + 1, B1 + 1]] Dn[{A1, -bulk}, {B1, -bulk}],
+      {A1, 0, 4}, {B1, 0, 4}], 3], {mu, 0, 3}, {nu, 0, 3}];
+gammaMat = Table[OnBrane[Sum[eMat[[mu + 1, A1 + 1]] eMat[[nu + 1, B1 + 1]] g5[{A1, -bulk}, {B1, -bulk}],
+      {A1, 0, 4}, {B1, 0, 4}], 4], {mu, 0, 3}, {nu, 0, 3}];
+
+zeroCheck[KbraneMat - Transpose[KbraneMat], 3]   (* expect {0} *)", "Input"],
+Cell["noPert = Thread[{Phi, Psi, B1, B2, B3, vphi} -> (0 &)];
+(* expected: K_00 = -sigma a''/(lam a'),  K_ij = sigma lam a a' delta_ij, off-diagonal 0 *)
+Simplify[KbraneMat /. noPert] // MatrixForm", "Input"],
+Cell["3. Induced 4D metric, Einstein tensor, Israel junction and Gauss constraint", "Section"],
+Cell["DefManifold[M4, 4, {mm, nn, pp, qq, rr, ss}];
+DefChart[brane, M4, {0, 1, 2, 3}, {u0[], u1[], u2[], u3[]}];
+to4D = {tt[] -> u0[], x1[] -> u1[], x2[] -> u2[], x3[] -> u3[]};
+
+gamma4Mat = gammaMat /. to4D;
+K4Mat = KbraneMat /. to4D;
+
+gamma4 = CTensor[gamma4Mat, {-brane, -brane}];
+SetCMetric[gamma4, brane, SignatureOfMetric -> {3, 1, 0}];
+CD4 = CovDOfMetric[gamma4];
+MetricCompute[gamma4, brane, \"Einstein\"[-1, -1], CVSimplify -> (PF[#, 4] &)];
+G4 = Einstein[CD4];
+
+G4Mat = Table[PF[G4[{mu, -brane}, {nu, -brane}], 4], {mu, 0, 3}, {nu, 0, 3}];
+gi4 = Table[PF[gamma4[{mu, brane}, {nu, brane}], 4], {mu, 0, 3}, {nu, 0, 3}];
+zeroCheck[gi4.gamma4Mat - IdentityMatrix[4], 2]   (* expect {0} *)", "Input"],
+Cell["Ktr = PF[Sum[gi4[[i1, j1]] K4Mat[[i1, j1]], {i1, 4}, {j1, 4}], 3];
+Rs4 = PF[-Sum[gi4[[i1, j1]] G4Mat[[i1, j1]], {i1, 4}, {j1, 4}], 2];   (* 4D: G^mu_mu = -R *)
+
+(* I_{mu nu} = G_{mu nu} - (1/r_c)(K_{mu nu} - gamma_{mu nu} K) = (8 Pi G/c^4) T_{mu nu},  1/r_c = lam/Rc *)
+ordI = {{0, 2, 2, 2}, {2, 2, 2, 2}, {2, 2, 2, 2}, {2, 2, 2, 2}};
+IsraelLHS = Table[PF[G4Mat[[i1, j1]] - (lam/Rc) (K4Mat[[i1, j1]] - gamma4Mat[[i1, j1]] Ktr), ordI[[i1, j1]]],
+   {i1, 4}, {j1, 4}];
+
+(* Gauss constraint G5_yy = -1/2 (R4 - K^2 + K_{mu nu} K^{mu nu}) = 0 *)
+Kup = PFmat[gi4.K4Mat.gi4, 3];
+Gauss = PF[Rs4 - Ktr^2 + Sum[Kup[[i1, j1]] K4Mat[[i1, j1]], {i1, 4}, {j1, 4}], 2];", "Input"],
+Cell["3a. Brane values; normal derivatives should be absent", "Subsection"],
+Cell["braneName = {Phi -> Phi0, Psi -> Psi0, B1 -> B10, B2 -> B20, B3 -> B30};
+toBrane = {
+   Derivative[o1_, o2_, o3_, o4_, 0][f : (Phi | Psi | B1 | B2 | B3)][u0[], u1[], u2[], u3[], 0] :>
+     Derivative[o1, o2, o3, o4][f /. braneName][u0[], u1[], u2[], u3[]],
+   (f : (Phi | Psi | B1 | B2 | B3))[u0[], u1[], u2[], u3[], 0] :> (f /. braneName)[u0[], u1[], u2[], u3[]]};
+
+yDerivs[e_] := Cases[e, Derivative[o__][_][__] /; Length[{o}] == 5 && Last[{o}] > 0, Infinity];
+Union[yDerivs[IsraelLHS], yDerivs[Gauss]]   (* expect {} : d_y terms are O(c/(k r_c)) and drop out *)", "Input"],
+Cell["IsrB = Map[Expand[# /. toBrane] /. evenSigma &, IsraelLHS, {2}];
+GaussB = Expand[Gauss /. toBrane] /. evenSigma;
+noPert4 = Thread[{Phi0, Psi0, B10, B20, B30, vphi} -> (0 &)];
+(* expected: { 3H^2 - 3 sigma H/Rc,  lam^2 a^2 ( -(2 Hdot + 3 H^2) + sigma (3H + Hdot/H)/Rc ),  0 } *)
+Simplify[{IsrB[[1, 1]], IsrB[[2, 2]], GaussB} /. noPert4]", "Input"],
+Cell["4. Brane equations at O(c^-2)", "Section"],
+Cell["xs4 = {u1[], u2[], u3[]};
+lap[f_] := Sum[D[f, {xi, 2}], {xi, xs4}];
+vp = vphi[u0[], u1[], u2[], u3[]];
+Hb4 = Hb /. to4D;  Hdb4 = Hdb /. to4D;  a4 = a[u0[]];
+Qgal = lap[vp]^2 - Sum[D[vp, u1v, v1v]^2, {u1v, xs4}, {v1v, xs4}];
+betaKS = 1 - 2 sigma Rc Hb4 (1 + Hdb4/(3 Hb4^2));
+alphaS = 1 - sigma Rc (2 Hb4 + Hdb4/Hb4);
+P0 = Phi0[u0[], u1[], u2[], u3[]];  S0 = Psi0[u0[], u1[], u2[], u3[]];
+
+I00pert = Simplify[IsrB[[1, 1]] - (IsrB[[1, 1]] /. noPert4)];
+Simplify[I00pert - (2 lap[S0]/a4^2 + (1 - 2 sigma Rc Hb4) lap[vp]/a4^2 + Rc^2 Qgal/(2 a4^4))]   (* expect 0 *)", "Input"],
+Cell["I12 = Simplify[IsrB[[2, 3]]/lam^2];
+Simplify[I12 - (-D[P0 - S0 - alphaS vp, u1[], u2[]] +
+     Rc^2/a4^2 (D[vp, {u3[], 2}] D[vp, u1[], u2[]] - D[vp, u1[], u3[]] D[vp, u2[], u3[]]))]   (* expect 0 *)
+
+Simplify[GaussB/lam^2 - 2 lap[2 S0 - P0]/a4^2]   (* expect 0: Phi = 2 Psi for the bulk potentials at the brane *)", "Input"],
+Cell["PhiInd = Simplify[PF[-(lam^2 gamma4Mat[[1, 1]] + 1)/(2 lam^2), 0] /. toBrane];
+PsiInd = Simplify[PF[-((gamma4Mat[[3, 3]] - lam^2 Rc^2 D[vp, u2[]]^2)/a4^2 - 1)/(2 lam^2), 0] /. toBrane];
+(* expected: { Phi0 + sigma Rc (H + Hdot/H) phi,  Psi0 - sigma Rc H phi } *)
+{PhiInd, PsiInd}", "Input"],
+Cell["5. Closure: brane-bending equation and modified Poisson equation", "Section"],
+Cell["IiiPert = Sum[IsrB[[k1, k1]] - (IsrB[[k1, k1]] /. noPert4), {k1, 2, 4}]/lam^2;
+combo = I00pert - IiiPert/a4^2 - GaussB/lam^2;
+(* Koyama-Silva: 3 beta lap(phi) + (r_c/c)^2 [(lap phi)^2 - (d_i d_j phi)^2]/a^2 = 8 Pi G a^2 delta rho. Expect 0: *)
+Simplify[Expand[combo - (3 betaKS lap[vp]/a4^2 + Rc^2 Qgal/a4^4)] /. evenSigma]", "Input"],
+Cell["(* linear: Psi0 = alpha phi, Phi0 = 2 alpha phi  ->  PhiInd = (1 + 3 beta) phi/2  ->
+   lap PhiInd = 4 Pi G a^2 delta rho (1 + 1/(3 beta)).  Expect 0: *)
+linSol = {Psi0 -> (alphaS vphi[#1, #2, #3, #4] &), Phi0 -> (2 alphaS vphi[#1, #2, #3, #4] &)};
+Simplify[Expand[(PhiInd /. linSol) - (1 + 3 betaKS)/2 vp] /. evenSigma]", "Input"],
+Cell["6. Gravitomagnetic 0i equation at O(c^-3)", "Section"],
+Cell["RHS: (8 Pi G/c^4) T_0i = -lam^2 8 Pi G rho a v_i for dust. Expected LHS divided by lam^2, with u = d_t phi - H phi:
+1/2 (d_i d_k B_k - lap B_i) + d_i[2(d_t Psi0 + H Phi0) + (1 - 2 sigma Rc H) u] + (Rc^2/a^2)(d_i u lap phi - d_j u d_i d_j phi).", "Text"],
+Cell["uS = D[vp, u0[]] - Hb4 vp;
+Bb = {B10[u0[], u1[], u2[], u3[]], B20[u0[], u1[], u2[], u3[]], B30[u0[], u1[], u2[], u3[]]};
+expected0i[i_] := 1/2 (Sum[D[Bb[[k1]], xs4[[i]], xs4[[k1]]], {k1, 3}] - lap[Bb[[i]]]) +
+   D[2 (D[S0, u0[]] + Hb4 P0) + (1 - 2 sigma Rc Hb4) uS, xs4[[i]]] +
+   Rc^2/a4^2 (D[uS, xs4[[i]]] lap[vp] - Sum[D[uS, xs4[[j1]]] D[vp, xs4[[i]], xs4[[j1]]], {j1, 3}]);
+I0i = Table[Expand[IsrB[[1, i + 1]]/lam^2], {i, 3}];
+Table[Simplify[Expand[I0i[[i]] - expected0i[i]] /. evenSigma], {i, 3}]   (* expect {0, 0, 0} *)", "Input"],
+Cell["curlZ = Simplify[D[I0i[[2]], u1[]] - D[I0i[[1]], u2[]]];   (* gradients drop; B-curl + Galileon vortical source remain *)
+curlZ", "Input"],
+Cell["7. Optional: straight-brane coordinates from the TRUE coordinate change", "Section"],
+Cell["y_GN = y_s + r_c phi. Uses a second bulk manifold, with its own coordinate names (xAct needs them distinct). gamma and K must equal those of Section 2. Set doStraightCheck = True to run it; it roughly doubles the run time.", "Text"],
+Cell["doStraightCheck = False;
+If[doStraightCheck,
+  DefManifold[M5s, 5, {as1, bs1, cs1, ds1, es1, fs1}];
+  DefChart[bulkS, M5s, {0, 1, 2, 3, 4}, {ts[], xs1[], xs2[], xs3[], ys[]}];
+  toS = {tt[] -> ts[], x1[] -> xs1[], x2[] -> xs2[], x3[] -> xs3[]};
+  fS = fGN /. toS;
+  dfS = D[fS, #] & /@ {ts[], xs1[], xs2[], xs3[]};
+  Jm = IdentityMatrix[5]; Do[Jm[[5, mu]] = dfS[[mu]], {mu, 4}];
+  gSmat = PFmat[Transpose[Jm].((gmat /. toS) /. yy[] -> ys[] + fS).Jm, 6];
+  gS = CTensor[gSmat, {-bulkS, -bulkS}];
+  SetCMetric[gS, bulkS, SignatureOfMetric -> {4, 1, 0}];
+  CDS = CovDOfMetric[gS];
+  MetricCompute[gS, bulkS, \"Christoffel\"[1, -1, -1], CVSimplify -> (PF[#, 4] &)];
+  m2S = PF[gS[{4, bulkS}, {4, bulkS}], 5];                       (* brane at ys = 0, m = (0,0,0,0,1) *)
+  nS = CTensor[PF[#/Sqrt[m2S], 5] & /@ {0, 0, 0, 0, 1}, {-bulkS}];
+  DnS = TensorDerivative[nS, CDS];
+  KS = Table[PF[DnS[{mu, -bulkS}, {nu, -bulkS}] /. ys[] -> 0, 3], {mu, 0, 3}, {nu, 0, 3}];
+  gammaS = Table[PF[gSmat[[mu, nu]] /. ys[] -> 0, 4], {mu, 4}, {nu, 4}];
+  backS = {ts[] -> tt[], xs1[] -> x1[], xs2[] -> x2[], xs3[] -> x3[]};
+  {zeroCheck[(gammaS /. backS) - gammaMat, 4], zeroCheck[(KS /. backS) - KbraneMat, 3]},   (* expect {{0},{0}} *)
+  \"skipped\"]", "Input"],
+Cell["8. Export", "Section"],
+Cell["results = <|\"I00pert\" -> I00pert, \"I12\" -> I12, \"I0i\" -> I0i, \"Gauss\" -> GaussB/lam^2,
+   \"PhiInd\" -> PhiInd, \"PsiInd\" -> PsiInd, \"curlZ\" -> curlZ|>;
+Export[FileNameJoin[{NotebookDirectory[], \"ndgp_pf_xact_results.txt\"}], ToString[results, InputForm], \"Text\"];", "Input"]
+}]
