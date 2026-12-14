@@ -23,7 +23,7 @@ QUANTITIES = ("Phi", "B", "kSZ", "B_X_kSZ")
 CELL_LABELS = {
     "Phi": r"$C_\ell^{\kappa\kappa}$",
     "B": r"$C_\ell^{BB}$",
-    "kSZ": r"$C_\ell^{\mathrm{kSZ}\,\mathrm{kSZ}}$",
+    "kSZ": r"$C_\ell^{\mathrm{kSZ} \times \mathrm{kSZ}}$",
     "B_X_kSZ": r"$C_\ell^{B \times \mathrm{kSZ}}$",
 }
 
@@ -198,6 +198,62 @@ def plot_absolute(data, z_sources, models, quantities, out_dir, show):
     plt.close(fig)
 
 
+def plot_absolute_1panel(data, z_sources, models, quantities, out_dir, show):
+    z_colors = list(z_colormap(z_sources).items())[::-1]
+    fig, ax = plt.subplots(1, 1, figsize=set_size(columns=1, subplots=(1, 1)))
+
+    for qty_idx, qty in enumerate(quantities):
+        color = z_colors[qty_idx][1]
+        labeled = False
+
+        for model in models:
+            z = z_sources[2]
+            if z not in data[model]:
+                continue
+            d = data[model][z]
+            ax.loglog(
+                d["ell"],
+                d["ell"] * (d["ell"] + 1) * np.abs(d[qty]),
+                ls=MODEL_LS[model],
+                color=color,
+                alpha=0.9,
+            )
+            if not labeled and qty_idx < len(CELL_LABELS):
+                idx = int(len(d['ell']) * 0.1)
+                ax.annotate(
+                    CELL_LABELS[qty],
+                    xy=(d['ell'][idx], d['ell'][idx] * (d['ell'][idx] + 1) * np.abs(d[qty])[idx]),
+                    xytext=(0,6),
+                    textcoords='offset points',
+                    fontsize=8,
+                )
+                labeled = True
+        ax.set_xlabel(r"$\ell$")
+        ax.set_ylabel(r"$C_\ell^{X\times Y}$")
+        ax.set_title('Angular power spectra at $z=1.5$')
+
+    if models:
+        ax.legend(
+            handles=_model_legend_handles(models),
+            loc="upper right",
+            bbox_to_anchor=(1.0, 0.85),
+            title="Model",
+            framealpha=0.9,
+            handlelength=1.2,
+            labelspacing=0.2,
+            borderpad=0.3,
+            fontsize=8.0,
+        )
+
+    plt.tight_layout()
+    out = Path(out_dir) / "cells_absolute_1panel.pdf"
+    fig.savefig(out)
+    print(f"Saved {out}")
+    if show:
+        plt.show()
+    plt.close(fig)
+
+
 def plot_ratio(data, z_sources, models, quantities, out_dir, show):
     if "lcdm" not in models:
         print("Skipping ratio plot — lcdm not in selected models.")
@@ -287,7 +343,7 @@ def main():
 
     plot_absolute(data, z_sources, args.models, args.quantities, out_dir, args.show)
     plot_ratio(data, z_sources, args.models, args.quantities, out_dir, args.show)
-
+    plot_absolute_1panel(data, z_sources, args.models, args.quantities, out_dir, args.show)
 
 if __name__ == "__main__":
     main()

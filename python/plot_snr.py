@@ -21,15 +21,15 @@ from pathlib import Path
 
 from plot_utils import MODEL_LABELS, MODEL_LS, MODEL_COLORS, apply_style, set_size
 
-SURVEYS = ["Euclid", "LSST"]
+SURVEYS = ["LSST"]
 EXPERIMENTS = ["Planck", "SO"]
 COMBOS = [f"{s}_{e}" for s in SURVEYS for e in EXPERIMENTS]
 
 COMBO_LABELS = {
-    "Euclid_Planck": "Euclid × Planck",
-    "Euclid_SO": "Euclid × SO",
-    "LSST_Planck": "LSST × Planck",
-    "LSST_SO": "LSST × SO",
+    # "Euclid_Planck": "Euclid × Planck",
+    # "Euclid_SO": "Euclid × SO",
+    "LSST_Planck": "LSST-like × Planck",
+    "LSST_SO": "LSST-like × SO",
 }
 
 
@@ -82,7 +82,7 @@ def load_snr_per_ell(base, model, combo, z_ref, node):
 
 def plot_cumulative_snr(base, models, out_dir, show, node):
     """2×2 grid: one panel per survey×experiment, cumulative SNR vs z_source."""
-    fig, axes = plt.subplots(2, 2, figsize=set_size(columns=2, subplots=(2, 2)), sharex=True)
+    fig, axes = plt.subplots(1, 2, figsize=set_size(columns=2, subplots=(1, 2)), sharex=True)
     axes_flat = axes.flatten()
 
     handles = []
@@ -103,11 +103,11 @@ def plot_cumulative_snr(base, models, out_dir, show, node):
         ax.set_title(COMBO_LABELS[combo])
         ax.set_ylabel(r"Cumulative SNR")
 
-    for ax in axes[1]:
+    for ax in axes:
         ax.set_xlabel(r"Source redshift $z_s$")
 
     axes_flat[0].legend(handles=handles, loc="upper left")
-    plt.suptitle(r"Cumulative SNR $= \sqrt{\sum_\ell \mathrm{SNR}_\ell^2}$", y=1.01)
+    plt.suptitle(r"Cumulative SNR $= \sqrt{\sum_\ell \mathrm{SNR}_\ell^2}$", y=0.95)
     plt.tight_layout()
     out = Path(out_dir) / "snr_cumulative.pdf"
     fig.savefig(out)
@@ -119,7 +119,7 @@ def plot_cumulative_snr(base, models, out_dir, show, node):
 
 def plot_snr_per_ell(base, models, z_ref, out_dir, show, node):
     """2×2 grid: per-ell SNR at z_ref for each survey×experiment."""
-    fig, axes = plt.subplots(2, 2, figsize=set_size(columns=2, subplots=(2, 2)), sharex=True)
+    fig, axes = plt.subplots(1, 2, figsize=set_size(columns=2, subplots=(1, 2)), sharex=True)
     axes_flat = axes.flatten()
 
     handles = []
@@ -141,12 +141,12 @@ def plot_snr_per_ell(base, models, z_ref, out_dir, show, node):
         ax.set_title(COMBO_LABELS[combo])
         ax.set_ylabel(r"SNR$_\ell$")
 
-    for ax in axes[1]:
+    for ax in axes:
         ax.set_xlabel(r"$\ell$")
 
     axes_flat[0].legend(handles=handles, loc="upper left")
     ztitle = f"$z_s = {z_used:.1f}$" if z_used is not None else f"$z_s \\approx {z_ref}$"
-    plt.suptitle(rf"Per-$\ell$ SNR at {ztitle}", y=1.01)
+    plt.suptitle(rf"Per-$\ell$ SNR at {ztitle}", y=0.95)
     plt.tight_layout()
     out = Path(out_dir) / "snr_per_ell.pdf"
     fig.savefig(out)

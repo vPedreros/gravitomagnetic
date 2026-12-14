@@ -244,9 +244,14 @@ def plot_ratio(data, z_targets, models, out_dir, show):
     )
     ax_curl.set_title("Curl power spectrum ratio")
 
-    leg1 = ax_m.legend(handles=model_handles, loc="best", title="Model")
+    leg1 = ax_m.legend(handles=z_handles, loc="upper left", fontsize=6)
+    leg2 = ax_curl.legend(handles=z_handles, loc="lower left", bbox_to_anchor=(0.0, 0.04), fontsize=6)
+    
+    ax_m.legend(handles=model_handles, loc="upper left", bbox_to_anchor=(0.22, 1.0), fontsize=6)
+    ax_curl.legend(handles=model_handles, loc="upper right", fontsize=6)
+    
     ax_m.add_artist(leg1)
-    ax_curl.legend(handles=z_handles, loc="best", title="Redshift")
+    ax_curl.add_artist(leg2)
 
     plt.tight_layout()
     out_m = Path(out_dir) / "powerspectra_ratio_m.pdf"
