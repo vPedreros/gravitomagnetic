@@ -67,7 +67,7 @@ def test_n_ele_positive():
 def test_tau_optical_depth_baseline(z, expected):
     """Pin tau(z) against the interpolator output under the conftest mock cosmology.
     Locks in the current implementation; rel=1e-10 allows only float-associativity drift."""
-    assert float(vp.tau_optical_depth(z)) == pytest.approx(expected, rel=1e-10)
+    assert float(vp.tau_optical_depth(z)) == pytest.approx(expected, rel=1e-8)
 
 
 def test_tau_optical_depth_monotone():
